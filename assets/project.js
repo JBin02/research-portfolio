@@ -191,6 +191,7 @@
     if (profile?.name) {
       brand.textContent = profile.name;
       brand.parentElement.setAttribute('aria-label', `${profile.name}, home`);
+      document.querySelector('#copyright-name').textContent = profile.name;
     }
     document.title = `${project.title} | ${brand.textContent}`;
     document.querySelector('meta[name="description"]').content = project.summary;
@@ -210,7 +211,7 @@
     const description = element('p', message, 'lede');
     description.setAttribute('role', 'status');
     panel.append(element('h1', title, 'detail-title'), description);
-    panel.append(link('Browse all research', 'index.html#research'));
+    panel.append(link('Browse all research', 'research.html'));
     main.replaceChildren(panel);
   }
 

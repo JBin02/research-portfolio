@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jongbin Kim studies automotive engineering at Keimyung University and works on autonomous mobility and robotics at AMSL.">
   <title>Jongbin Kim — Autonomous Mobility &amp; Robotics</title>
-  <link rel="stylesheet" href="assets/styles.css?v=3">
+  <link rel="stylesheet" href="assets/styles.css?v=4">
   <link rel="preload" href="assets/rover-horizon.webp" as="image">
   <script src="assets/site.js" defer></script>
-  <script src="assets/home.js?v=2" defer></script>
+  <script src="assets/home.js?v=3" defer></script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -75,10 +75,10 @@
           <div class="module-heading" data-reveal><h2 id="research-title">Research</h2></div>
           <p id="project-status" class="content-status" role="status">Loading research…</p>
           <div class="project-grid" id="featured-projects" data-reveal></div>
-          <section class="project-archive" id="project-archive" aria-labelledby="archive-title" data-reveal hidden>
-            <h3 id="archive-title">More research</h3>
-            <ul id="additional-projects"></ul>
-          </section>
+          <div class="research-more" data-reveal>
+            <h3>More research</h3>
+            <a class="research-more-link" href="research.html" aria-label="View all research">View all</a>
+          </div>
         </section>
 
         <section class="module publications" id="publications" aria-labelledby="publications-title">
@@ -100,7 +100,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="shell footer-inner"><a class="footer-name" href="index.html" data-name>Jongbin Kim</a><a class="text-link" id="contact-link" href="mailto:kjb121000@gmail.com">kjb121000@gmail.com</a></div>
+    <div class="shell footer-inner"><small class="copyright">© 2026 <span data-name>Jongbin Kim</span></small><a class="text-link" id="contact-link" href="mailto:kjb121000@gmail.com">kjb121000@gmail.com</a></div>
   </footer>
   <noscript><p class="shell content-status">Enable JavaScript to view the research catalog and full profile.</p></noscript>
 </body>

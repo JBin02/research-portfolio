@@ -133,18 +133,8 @@ function createProjectCard(project) {
 }
 
 function showProjects(projects) {
-  const [first, second, third, ...more] = projects;
   const grid = document.querySelector('#featured-projects');
-  for (const project of [first, second, third].filter(Boolean)) grid.append(createProjectCard(project));
-  const list = document.querySelector('#additional-projects');
-  for (const project of more) {
-    const row = element('li');
-    const link = makeLink('', projectUrl(project));
-    link.append(element('span', 'archive-title', project.cardTitle), element('span', 'archive-category', project.category), element('span', 'archive-year', project.year));
-    row.append(link);
-    list.append(row);
-  }
-  document.querySelector('#project-archive').hidden = more.length === 0;
+  projects.slice(0, 3).forEach(project => grid.append(createProjectCard(project)));
   const status = document.querySelector('#project-status');
   status.hidden = projects.length > 0;
   status.textContent = 'No projects are listed yet.';
