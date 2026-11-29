@@ -17,69 +17,69 @@ async function readContent(path) {
   return response.json();
 }
 
+function fillTimeline(id, entries) {
+  const timeline = document.getElementById(id);
+  for (const entry of entries) {
+    const item = element('li');
+    const copy = element('div');
+    const title = entry.url ? makeLink(entry.title, entry.url) : element('strong', '', entry.title);
+    copy.append(title, element('p', '', entry.description));
+    item.append(element('span', '', entry.period), copy);
+    timeline.append(item);
+  }
+}
+
 function showProfile(profile) {
   const { links, photo } = profile;
-  document.title = `${profile.name} — ${profile.headline}`;
+  document.title = `${profile.name} — Autonomous Mobility & Robotics`;
   document.querySelectorAll('[data-name]').forEach(node => { node.textContent = profile.name; });
-  document.querySelectorAll('[data-initials]').forEach(node => { node.textContent = profile.initials; });
-  document.querySelector('#hero-role').textContent = profile.role;
+  document.querySelector('.home .brand').setAttribute('aria-label', `${profile.name}, home`);
   document.querySelector('#hero-focus').textContent = profile.headline;
-  document.querySelector('#hero-bio').textContent = profile.introduction;
-  document.querySelector('#hero-location').textContent = `${profile.university} · ${profile.location}`;
-  const lab = document.querySelector('#hero-lab');
+  const lab = document.querySelector('#profile-lab');
   lab.textContent = profile.laboratory;
   if (profile.laboratoryUrl) lab.href = profile.laboratoryUrl;
-  else lab.removeAttribute('href');
+  else lab.hidden = true;
 
-  const profileLinks = document.querySelector('#profile-links');
-  for (const [key, label] of [['cv', 'CV (PDF)'], ['github', 'GitHub'], ['scholar', 'Google Scholar'], ['linkedin', 'LinkedIn']]) {
-    if (!links[key] && key !== 'linkedin') continue;
-    const item = element('li');
-    if (links[key]) item.append(makeLink(label, links[key]));
-    else {
-      const placeholder = element('span', 'profile-link-pending', label);
-      placeholder.append(element('small', '', 'pending'));
-      item.append(placeholder);
-    }
-    profileLinks.append(item);
-  }
+  const emailUrl = links.email ? `mailto:${links.email}` : '';
+  document.querySelectorAll('[data-profile-link]').forEach(link => {
+    const key = link.dataset.profileLink;
+    const url = key === 'email' ? emailUrl : links[key];
+    link.parentElement.hidden = !url;
+    if (url) link.href = url;
+  });
   const scholar = document.querySelector('#publications-link');
   if (links.scholar) scholar.href = links.scholar;
   else scholar.hidden = true;
   const contact = document.querySelector('#contact-link');
-  if (links.email) {
-    contact.href = `mailto:${links.email}`;
-    contact.hidden = false;
-  }
+  contact.hidden = !emailUrl;
+  if (emailUrl) contact.href = emailUrl;
 
   if (photo?.src) {
     const image = new Image();
     image.src = photo.src;
     image.alt = photo.alt || '';
-    image.width = 410;
-    image.height = 460;
+    image.width = 354;
+    image.height = 354;
     image.loading = 'lazy';
-    const thumbnail = image.cloneNode();
-    thumbnail.loading = 'eager';
-    thumbnail.alt = '';
-    document.querySelector('#hero-portrait').replaceChildren(thumbnail);
+    image.decoding = 'async';
     const figure = document.querySelector('#profile-photo');
     figure.append(image);
     if (photo.caption) figure.append(element('figcaption', '', photo.caption));
     figure.hidden = false;
   }
 
-  document.querySelector('#profile-lead').textContent = profile.bio;
-  for (const experience of profile.experience) {
-    const item = element('li');
-    const copy = element('div');
-    copy.append(element('strong', '', experience.title), element('p', '', experience.description));
-    item.append(element('span', '', experience.period), copy);
-    document.querySelector('#experience').append(item);
-  }
+  document.querySelector('#profile-lead').textContent = profile.introduction;
+  document.querySelector('#profile-bio').textContent = profile.bio;
+  fillTimeline('education', profile.education);
+  fillTimeline('experience', profile.experience);
+  fillTimeline('talk-list', profile.talks);
   for (const skill of profile.skills) {
     const item = element('div');
-    item.append(element('dt', '', skill.title), element('dd', '', skill.items.join(' · ')));
+    const tags = element('ul', 'skill-tags');
+    for (const name of skill.items) tags.append(element('li', '', name));
+    const description = element('dd');
+    description.append(tags);
+    item.append(element('dt', '', skill.title), description);
     document.querySelector('#skills').append(item);
   }
   for (const award of profile.awards) {
@@ -148,8 +148,19 @@ function showProjects(projects) {
 }
 
 readContent('content/profile.json').then(showProfile).catch(() => {
-  document.querySelector('#profile-lead').textContent = 'The full profile could not be loaded.';
+  document.querySelector('#profile-bio').textContent = 'The full profile could not be loaded. Refresh to try again.';
 });
 readContent('content/projects.json').then(showProjects).catch(() => {
-  document.querySelector('#project-status').textContent = 'The project catalog could not be loaded. Refresh to try again.';
+  document.querySelector('#project-status').textContent = 'The research catalog could not be loaded. Refresh to try again.';
 });
+
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const modules = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('module-entered');
+      modules.unobserve(entry.target);
+    }
+  }, { threshold: .08 });
+  document.querySelectorAll('.module').forEach(section => modules.observe(section));
+}

@@ -151,7 +151,7 @@
     const view = template.content.cloneNode(true);
     const slot = (name) => view.querySelector(`[data-slot="${name}"]`);
     const content = {
-      category: `Projects / ${project.category}`,
+      category: `Research / ${project.category}`,
       title: project.title,
       lede: project.lede || project.summary,
       overview: project.overview,
@@ -188,14 +188,16 @@
     if (canvas) paintDiagram(canvas);
 
     const brand = document.querySelector('#brand-name');
-    if (profile?.name) brand.textContent = profile.name;
-    if (profile?.initials) document.querySelector('#brand-initials').textContent = profile.initials;
+    if (profile?.name) {
+      brand.textContent = profile.name;
+      brand.parentElement.setAttribute('aria-label', `${profile.name}, home`);
+    }
     document.title = `${project.title} | ${brand.textContent}`;
     document.querySelector('meta[name="description"]').content = project.summary;
     const nextLink = document.querySelector('#next-project');
     if (nextProject && nextProject !== project) {
       nextLink.href = projectHref(nextProject);
-      nextLink.textContent = `Next project · ${nextProject.cardTitle || nextProject.title}`;
+      nextLink.textContent = `Next study · ${nextProject.cardTitle || nextProject.title}`;
       nextLink.hidden = false;
     }
 
@@ -208,13 +210,13 @@
     const description = element('p', message, 'lede');
     description.setAttribute('role', 'status');
     panel.append(element('h1', title, 'detail-title'), description);
-    panel.append(link('Browse all projects', 'index.html#work'));
+    panel.append(link('Browse all research', 'index.html#research'));
     main.replaceChildren(panel);
   }
 
   async function loadProject() {
     if (!slug) {
-      showError('Choose a project', 'Browse the project list to open a case study.');
+      showError('Choose a study', 'Browse the research collection to open a case study.');
       return;
     }
     try {
@@ -226,12 +228,12 @@
       const projects = await response.json();
       const index = projects.findIndex((project) => project.slug === slug);
       if (index < 0) {
-        showError('Project not found', 'The project may have moved. Choose another case study from the project list.');
+        showError('Study not found', 'The study may have moved. Browse the research collection to find another case study.');
         return;
       }
       renderProject(projects[index], projects[(index + 1) % projects.length], await profileRequest);
     } catch {
-      showError('Project unavailable', 'Refresh the page or return to the project list.');
+      showError('Study unavailable', 'Refresh the page or return to the research collection.');
     }
   }
 

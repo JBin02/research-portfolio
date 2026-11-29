@@ -3,113 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The research portfolio of Jongbin Kim, a graduate researcher in autonomous mobility, field robotics, and sensor fusion at Keimyung University.">
+  <meta name="description" content="Jongbin Kim studies automotive engineering at Keimyung University and works on autonomous mobility and robotics at AMSL.">
   <title>Jongbin Kim — Autonomous Mobility &amp; Robotics</title>
   <link rel="stylesheet" href="assets/styles.css">
+  <link rel="preload" href="assets/rover-horizon.webp" as="image">
   <script src="assets/site.js" defer></script>
   <script src="assets/home.js" defer></script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="index.html"><span class="brand-mark" data-initials aria-hidden="true">JK</span><span data-name>Jongbin Kim</span></a>
+      <a class="brand" href="index.html" aria-label="Jongbin Kim, home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="7.5" width="15" height="12" rx="2.5"/><path d="M12 7.5V4m-1.5 0h3M2.5 12v3m19-3v3m-12.5.5h6"/><path d="M9 11.5h.01m6 0h.01" stroke-width="2.5"/></svg></span></a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="#work">Projects</a>
-        <a href="#profile">Profile</a>
+        <a href="#about">About</a>
+        <a href="#research">Research</a>
         <a href="#publications">Publications</a>
+        <a href="#talks">Talks</a>
+        <a href="#honors">Honors</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="shell hero" aria-labelledby="hero-title">
-      <div class="hero-intro">
-        <p class="eyebrow" id="hero-role">Graduate researcher</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-inner">
         <h1 id="hero-title" data-name>Jongbin Kim</h1>
-        <p class="hero-focus" id="hero-focus">Autonomous mobility &amp; robotics</p>
-        <p class="hero-bio" id="hero-bio">I work on how mobile robots estimate where they are and navigate when sensors become unreliable.</p>
-        <div class="identity">
-          <span class="portrait" id="hero-portrait"><span data-initials aria-hidden="true">JK</span></span>
-          <p><strong><a id="hero-lab" href="https://sites.google.com/view/amsl4all/">Autonomous Mobility Systems Laboratory</a></strong><br><span id="hero-location">Keimyung University · Daegu, South Korea</span></p>
-        </div>
-        <ul class="profile-links" id="profile-links" aria-label="Professional profiles and CV"></ul>
+        <p id="hero-focus" class="hero-focus">I build robots that find their way.</p>
+        <ul class="profile-links" aria-label="Contact and professional profiles">
+          <li><a data-profile-link="email" href="mailto:kjb121000@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg>Contact</a></li>
+          <li><a data-profile-link="github" href="https://github.com/JBin02"><img class="github-icon" src="assets/github-mark.svg" alt="" width="17" height="17">GitHub</a></li>
+          <li><a data-profile-link="linkedin" href="https://www.linkedin.com/in/%EC%A2%85%EB%B9%88-%EA%B9%80-21b71636b/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.7 2 2 2.67 2 3.5v17c0 .83.7 1.5 1.55 1.5h16.9c.85 0 1.55-.67 1.55-1.5v-17c0-.83-.7-1.5-1.55-1.5ZM8 19H5V9.5h3V19ZM6.5 8.2a1.73 1.73 0 1 1 0-3.46 1.73 1.73 0 0 1 0 3.46ZM19 19h-3v-4.65c0-1.11-.02-2.54-1.55-2.54-1.56 0-1.8 1.22-1.8 2.46V19h-3V9.5h2.88v1.3h.04c.4-.75 1.38-1.55 2.85-1.55 3.05 0 3.58 2 3.58 4.6V19Z"/></svg>LinkedIn</a></li>
+          <li><a data-profile-link="cv" href="assets/CV.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 4h6m-6 4h6"/></svg>CV</a></li>
+          <li><a data-profile-link="scholar" href="https://scholar.google.com/citations?user=PV-HVREAAAAJ&amp;hl=ko"><img src="assets/google-scholar.ico" alt="" width="17" height="17">Google Scholar</a></li>
+        </ul>
       </div>
+    </section>
 
-      <figure class="test-bench" aria-labelledby="demo-title">
-        <div class="test-window">
-          <div class="test-header">
-            <h2 id="demo-title"><span class="test-indicator" aria-hidden="true"></span>Rover Test Course</h2>
-            <span>Illustrative simulation</span>
-          </div>
-          <div class="test-map">
-            <canvas id="rover-canvas" width="690" height="350" role="img" aria-label="Overhead test course with a rover, a planned path and an estimated position that changes with GPS conditions">A rover follows a loop and switches to dead reckoning when GPS quality degrades.</canvas>
-            <span class="map-note" aria-hidden="true">LOCAL MAP <span>+</span> XY</span>
-            <div class="map-legend" aria-hidden="true"><span><i></i>Planned path</span><span><i></i>Estimated pose</span></div>
-          </div>
-          <div class="test-controls">
-            <div class="test-mode" aria-live="polite"><span>Position source</span><strong id="position-source">GNSS + odometry</strong></div>
-            <div class="test-actions">
-              <div class="signal-controls" role="group" aria-label="Simulated GPS signal">
-                <button type="button" data-signal="good" aria-pressed="true">Good GPS</button>
-                <button type="button" data-signal="degraded" aria-pressed="false">Weak GPS</button>
-              </div>
-              <button class="play-control" type="button" id="play-control" aria-label="Pause simulation" title="Pause simulation"><span aria-hidden="true"></span></button>
+    <div class="module-surface">
+      <div class="shell modules">
+        <section class="module" id="about" aria-labelledby="about-title">
+          <span id="profile" class="legacy-anchor" aria-hidden="true"></span>
+          <div class="module-heading"><h2 id="about-title">About</h2></div>
+          <div class="about-overview">
+            <figure class="profile-photo" id="profile-photo" hidden></figure>
+            <div class="about-copy">
+              <h3 data-name>Jongbin Kim</h3>
+              <p class="profile-lead" id="profile-lead">I study automotive engineering at Keimyung University and work on autonomous mobility and robotics at AMSL.</p>
+              <p id="profile-bio"></p>
+              <a class="text-link" id="profile-lab" href="https://sites.google.com/view/amsl4all/">Autonomous Mobility Systems Laboratory</a>
             </div>
           </div>
-        </div>
-        <figcaption>Try <strong>Weak GPS</strong> to see the rover switch to dead reckoning.</figcaption>
-      </figure>
-    </section>
-
-    <section class="shell work section" id="work" aria-labelledby="work-title">
-      <div class="section-heading">
-        <h2 id="work-title">Selected projects</h2>
-        <p>Field robotics, localization, and motion planning.</p>
-      </div>
-      <p id="project-status" class="content-status" role="status">Loading projects…</p>
-      <div class="project-grid" id="featured-projects"></div>
-      <section class="project-archive" id="project-archive" aria-labelledby="archive-title" hidden>
-        <h3 id="archive-title">More projects</h3>
-        <ul id="additional-projects"></ul>
-      </section>
-    </section>
-
-    <section class="profile-section" id="profile" aria-labelledby="profile-title">
-      <div class="shell section profile-grid">
-        <div class="profile-main">
-          <h2 id="profile-title">Profile</h2>
-          <div class="profile-overview">
-            <figure class="profile-photo" id="profile-photo" hidden></figure>
-            <p class="profile-lead" id="profile-lead"></p>
+          <div class="about-background">
+            <section class="about-block" aria-labelledby="education-title">
+              <h3 id="education-title">Education</h3>
+              <ol class="timeline" id="education"></ol>
+            </section>
+            <section class="about-block" aria-labelledby="activities-title">
+              <h3 id="activities-title">Activities</h3>
+              <ol class="timeline" id="experience"></ol>
+            </section>
           </div>
-          <h3>Research experience</h3>
-          <ol class="timeline" id="experience"></ol>
-        </div>
-        <div class="profile-side">
-          <h3>Technical skills</h3>
-          <dl class="skill-list" id="skills"></dl>
-          <h3>Honors &amp; awards</h3>
-          <ul class="award-list" id="awards"></ul>
-        </div>
-      </div>
-    </section>
+          <section class="about-block tech-block" aria-labelledby="tech-title">
+            <h3 id="tech-title">Tech</h3>
+            <dl class="skill-list" id="skills"></dl>
+          </section>
+        </section>
 
-    <section class="shell section publications" id="publications" aria-labelledby="publications-title">
-      <div class="section-heading">
-        <h2 id="publications-title">Selected publications</h2>
-        <a class="text-link" id="publications-link" href="https://scholar.google.com/citations?user=PV-HVREAAAAJ&amp;hl=en">Google Scholar</a>
+        <section class="module" id="research" aria-labelledby="research-title">
+          <span id="work" class="legacy-anchor" aria-hidden="true"></span>
+          <div class="module-heading"><h2 id="research-title">Research</h2></div>
+          <p id="project-status" class="content-status" role="status">Loading research…</p>
+          <div class="project-grid" id="featured-projects"></div>
+          <section class="project-archive" id="project-archive" aria-labelledby="archive-title" hidden>
+            <h3 id="archive-title">More research</h3>
+            <ul id="additional-projects"></ul>
+          </section>
+        </section>
+
+        <section class="module publications" id="publications" aria-labelledby="publications-title">
+          <div class="module-heading"><h2 id="publications-title">Publications</h2><a class="text-link" id="publications-link" href="https://scholar.google.com/citations?user=PV-HVREAAAAJ&amp;hl=ko">Google Scholar</a></div>
+          <ul class="publication-list" id="publication-list"></ul>
+        </section>
+
+        <section class="module" id="talks" aria-labelledby="talks-title">
+          <div class="module-heading"><h2 id="talks-title">Talks</h2></div>
+          <ol class="timeline" id="talk-list"></ol>
+        </section>
+
+        <section class="module" id="honors" aria-labelledby="honors-title">
+          <div class="module-heading"><h2 id="honors-title">Honors</h2></div>
+          <ul class="award-list" id="awards"></ul>
+        </section>
       </div>
-      <ul class="publication-list" id="publication-list"></ul>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="shell footer-inner">
-      <a class="brand" href="index.html"><span class="brand-mark" data-initials aria-hidden="true">JK</span><span data-name>Jongbin Kim</span></a>
-      <a class="text-link" id="contact-link" hidden>Email</a>
-    </div>
+    <div class="shell footer-inner"><a class="footer-name" href="index.html" data-name>Jongbin Kim</a><a class="text-link" id="contact-link" href="mailto:kjb121000@gmail.com">Contact</a></div>
   </footer>
-  <noscript><p class="shell content-status">Enable JavaScript to view the project catalog and profile.</p></noscript>
+  <noscript><p class="shell content-status">Enable JavaScript to view the research catalog and full profile.</p></noscript>
 </body>
 </html>

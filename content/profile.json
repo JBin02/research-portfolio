@@ -1,42 +1,59 @@
 {
   "name": "Jongbin Kim",
   "initials": "JK",
-  "headline": "Autonomous mobility & robotics",
-  "role": "Graduate researcher",
+  "headline": "I build robots that find their way.",
+  "role": "Robotics researcher",
   "laboratory": "Autonomous Mobility Systems Laboratory",
   "laboratoryUrl": "https://sites.google.com/view/amsl4all/",
   "university": "Keimyung University",
   "location": "Daegu, South Korea",
-  "introduction": "I work on how mobile robots estimate where they are and navigate when sensors become unreliable.",
-  "bio": "My research connects sensor fusion and control with experiments on mobile robots and autonomous vehicles. I am especially interested in how autonomous systems use onboard sensors when GNSS is unreliable, and how those systems behave outside the lab.",
+  "introduction": "I’m a B.S. student in Automotive Engineering and an undergraduate researcher in the Autonomous Mobility Systems Laboratory (AMSL) at Keimyung University.",
+  "bio": "My research focuses on localization, sensor fusion, and control for mobile robots and autonomous vehicles. I combine measurements from LiDAR, inertial sensors, wheel encoders, and GNSS to help robots estimate their motion, then test how those estimates hold up on real routes and uneven terrain.",
   "photo": {
-    "src": "assets/sample-profile.webp",
-    "alt": "Sample image of a LiDAR-equipped mobile robot on a laboratory workbench",
-    "caption": "Sample profile image"
+    "src": "assets/jongbin-kim.jpg",
+    "alt": "Jongbin Kim",
+    "caption": ""
   },
   "links": {
     "cv": "assets/CV.pdf",
     "github": "https://github.com/JBin02",
-    "scholar": "https://scholar.google.com/citations?user=PV-HVREAAAAJ&hl=en",
-    "linkedin": "",
+    "scholar": "https://scholar.google.com/citations?user=PV-HVREAAAAJ&hl=ko",
+    "linkedin": "https://www.linkedin.com/in/%EC%A2%85%EB%B9%88-%EA%B9%80-21b71636b/",
     "email": "kjb121000@gmail.com"
   },
+  "education": [
+    {
+      "period": "Mar 2021 – Feb 2027 (expected)",
+      "title": "B.S. in Automotive Engineering",
+      "description": "Keimyung University, Daegu, South Korea"
+    }
+  ],
   "experience": [
     {
-      "period": "Current",
-      "title": "Graduate Researcher",
+      "period": "Jun 2024 – Present",
+      "title": "Undergraduate Researcher",
       "description": "Autonomous Mobility Systems Laboratory (AMSL), Keimyung University"
     },
     {
+      "period": "Jun 2024 – Present",
+      "title": "Autonomous Driving Club Member",
+      "description": "Keimyung University"
+    }
+  ],
+  "talks": [
+    {
       "period": "Feb 2026",
-      "title": "Invited talk and research visit",
-      "description": "Mechatronics and Vehicle Systems Laboratory, The University of Texas at Austin. Presented IROVA SWIVO, a worker-following utility robot."
+      "title": "IROVA SWIVO: A Street-Sweeper Worker–Following and Load-Carrying Assist Robot",
+      "description": "Invited talk and research visit at the Mechatronics and Vehicle Systems Laboratory, The University of Texas at Austin.",
+      "url": null
     }
   ],
   "skills": [
-    { "title": "Perception & estimation", "items": ["2D LiDAR", "LiDAR–IMU odometry", "Extended Kalman filters", "GNSS"] },
-    { "title": "Navigation & planning", "items": ["Waypoint tracking", "Occupancy grids", "V2X SPaT/MAP", "MORAI simulation"] },
-    { "title": "Control & field testing", "items": ["PID control", "Model-following control", "Wheel encoders", "Field validation"] }
+    { "title": "Programming & robotics", "items": ["Python", "C", "C++", "ROS 1/2"] },
+    { "title": "Perception & state estimation", "items": ["OpenCV", "PyTorch", "2D LiDAR", "LiDAR–IMU odometry", "Extended Kalman filters", "GNSS"] },
+    { "title": "Navigation & control", "items": ["Waypoint tracking", "Occupancy grids", "V2X SPaT/MAP", "PID control", "Model-following control", "Wheel encoders", "Field validation"] },
+    { "title": "Simulation & vehicle dynamics", "items": ["MATLAB", "MORAI", "CarSim", "CarMaker"] },
+    { "title": "Design & engineering tools", "items": ["CATIA", "3D Printing", "CIDA"] }
   ],
   "awards": [
     { "event": "KAIST Mobility Challenge", "award": "Excellence Award" },
