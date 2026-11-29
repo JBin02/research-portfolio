@@ -12,7 +12,7 @@ function makeLink(label, url, className) {
 }
 
 async function readContent(path) {
-  const response = await fetch(path);
+  const response = await fetch(path, { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Unable to load ${path}`);
   return response.json();
 }
@@ -52,7 +52,10 @@ function showProfile(profile) {
   else scholar.hidden = true;
   const contact = document.querySelector('#contact-link');
   contact.hidden = !emailUrl;
-  if (emailUrl) contact.href = emailUrl;
+  if (emailUrl) {
+    contact.href = emailUrl;
+    contact.textContent = links.email;
+  }
 
   if (photo?.src) {
     const image = new Image();
@@ -155,12 +158,16 @@ readContent('content/projects.json').then(showProjects).catch(() => {
 });
 
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const modules = new IntersectionObserver(entries => {
+  const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      entry.target.classList.add('module-entered');
-      modules.unobserve(entry.target);
+      entry.target.classList.remove('reveal-pending');
+      reveal.unobserve(entry.target);
     }
-  }, { threshold: .08 });
-  document.querySelectorAll('.module').forEach(section => modules.observe(section));
+  }, { rootMargin: '0px 0px -3% 0px' });
+  document.querySelectorAll('[data-reveal]').forEach(block => {
+    if (!block.hidden && block.getBoundingClientRect().top < window.innerHeight) return;
+    block.classList.add('reveal-pending');
+    reveal.observe(block);
+  });
 }
