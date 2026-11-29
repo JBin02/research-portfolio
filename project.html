@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Research project details from Jongbin Kim’s autonomous mobility and robotics portfolio.">
+  <title>Research Project | Jongbin Kim</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/project.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true" id="brand-initials">JK</span><span id="brand-name">Jongbin Kim</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html#work" aria-current="true">Projects</a>
+        <a href="index.html#profile">Profile</a>
+        <a href="index.html#publications">Publications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell detail-page">
+    <div id="project-status" class="detail-intro">
+      <h1 class="detail-title" id="status-title">Research project</h1>
+      <p class="lede" id="status-text" role="status">Loading project details…</p>
+      <noscript><p>Enable JavaScript to view the research project pages.</p></noscript>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a href="index.html#work">All projects</a>
+      <a id="next-project" hidden></a>
+    </div>
+  </footer>
+
+  <template id="project-template">
+    <header class="detail-intro">
+      <a class="eyebrow" href="index.html#work" data-slot="category"></a>
+      <h1 class="detail-title" data-slot="title"></h1>
+      <p class="lede" data-slot="lede"></p>
+      <dl class="detail-meta" data-slot="meta"></dl>
+    </header>
+
+    <figure class="detail-figure" data-slot="cover"></figure>
+
+    <div class="detail-body">
+      <nav class="detail-contents" aria-label="On this page">
+        <p class="eyebrow">On this page</p>
+        <a href="#overview">Overview</a>
+        <a href="#approach">Technical approach</a>
+        <a href="#validation">Experiments &amp; results</a>
+        <a href="#publications">Publications</a>
+        <a href="#video">Experiment media</a>
+      </nav>
+
+      <div class="detail-content">
+        <section class="detail-section" id="overview">
+          <h2>Overview</h2>
+          <p data-slot="overview"></p>
+        </section>
+        <section class="detail-section" id="approach">
+          <h2>Technical approach</h2>
+          <ul class="detail-steps" data-slot="approach"></ul>
+        </section>
+        <section class="detail-section" id="validation">
+          <h2>Experiments &amp; results</h2>
+          <p data-slot="validation"></p>
+        </section>
+        <section class="detail-section" id="publications">
+          <h2>Publications</h2>
+          <div data-slot="publications"></div>
+        </section>
+        <section class="detail-section" id="video">
+          <h2>Experiment media</h2>
+          <div data-slot="video"></div>
+        </section>
+      </div>
+    </div>
+  </template>
+</body>
+</html>

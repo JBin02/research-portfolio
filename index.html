@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The research portfolio of Jongbin Kim, a graduate researcher in autonomous mobility, field robotics, and sensor fusion at Keimyung University.">
+  <title>Jongbin Kim — Autonomous Mobility &amp; Robotics</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/site.js" defer></script>
+  <script src="assets/home.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" data-initials aria-hidden="true">JK</span><span data-name>Jongbin Kim</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="#work">Projects</a>
+        <a href="#profile">Profile</a>
+        <a href="#publications">Publications</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-intro">
+        <p class="eyebrow" id="hero-role">Graduate researcher</p>
+        <h1 id="hero-title" data-name>Jongbin Kim</h1>
+        <p class="hero-focus" id="hero-focus">Autonomous mobility &amp; robotics</p>
+        <p class="hero-bio" id="hero-bio">I work on how mobile robots estimate where they are and navigate when sensors become unreliable.</p>
+        <div class="identity">
+          <span class="portrait" id="hero-portrait"><span data-initials aria-hidden="true">JK</span></span>
+          <p><strong><a id="hero-lab" href="https://sites.google.com/view/amsl4all/">Autonomous Mobility Systems Laboratory</a></strong><br><span id="hero-location">Keimyung University · Daegu, South Korea</span></p>
+        </div>
+        <ul class="profile-links" id="profile-links" aria-label="Professional profiles and CV"></ul>
+      </div>
+
+      <figure class="test-bench" aria-labelledby="demo-title">
+        <div class="test-window">
+          <div class="test-header">
+            <h2 id="demo-title"><span class="test-indicator" aria-hidden="true"></span>Rover Test Course</h2>
+            <span>Illustrative simulation</span>
+          </div>
+          <div class="test-map">
+            <canvas id="rover-canvas" width="690" height="350" role="img" aria-label="Overhead test course with a rover, a planned path and an estimated position that changes with GPS conditions">A rover follows a loop and switches to dead reckoning when GPS quality degrades.</canvas>
+            <span class="map-note" aria-hidden="true">LOCAL MAP <span>+</span> XY</span>
+            <div class="map-legend" aria-hidden="true"><span><i></i>Planned path</span><span><i></i>Estimated pose</span></div>
+          </div>
+          <div class="test-controls">
+            <div class="test-mode" aria-live="polite"><span>Position source</span><strong id="position-source">GNSS + odometry</strong></div>
+            <div class="test-actions">
+              <div class="signal-controls" role="group" aria-label="Simulated GPS signal">
+                <button type="button" data-signal="good" aria-pressed="true">Good GPS</button>
+                <button type="button" data-signal="degraded" aria-pressed="false">Weak GPS</button>
+              </div>
+              <button class="play-control" type="button" id="play-control" aria-label="Pause simulation" title="Pause simulation"><span aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </div>
+        <figcaption>Try <strong>Weak GPS</strong> to see the rover switch to dead reckoning.</figcaption>
+      </figure>
+    </section>
+
+    <section class="shell work section" id="work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">Selected projects</h2>
+        <p>Field robotics, localization, and motion planning.</p>
+      </div>
+      <p id="project-status" class="content-status" role="status">Loading projects…</p>
+      <div class="project-grid" id="featured-projects"></div>
+      <section class="project-archive" id="project-archive" aria-labelledby="archive-title" hidden>
+        <h3 id="archive-title">More projects</h3>
+        <ul id="additional-projects"></ul>
+      </section>
+    </section>
+
+    <section class="profile-section" id="profile" aria-labelledby="profile-title">
+      <div class="shell section profile-grid">
+        <div class="profile-main">
+          <h2 id="profile-title">Profile</h2>
+          <div class="profile-overview">
+            <figure class="profile-photo" id="profile-photo" hidden></figure>
+            <p class="profile-lead" id="profile-lead"></p>
+          </div>
+          <h3>Research experience</h3>
+          <ol class="timeline" id="experience"></ol>
+        </div>
+        <div class="profile-side">
+          <h3>Technical skills</h3>
+          <dl class="skill-list" id="skills"></dl>
+          <h3>Honors &amp; awards</h3>
+          <ul class="award-list" id="awards"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section publications" id="publications" aria-labelledby="publications-title">
+      <div class="section-heading">
+        <h2 id="publications-title">Selected publications</h2>
+        <a class="text-link" id="publications-link" href="https://scholar.google.com/citations?user=PV-HVREAAAAJ&amp;hl=en">Google Scholar</a>
+      </div>
+      <ul class="publication-list" id="publication-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" data-initials aria-hidden="true">JK</span><span data-name>Jongbin Kim</span></a>
+      <a class="text-link" id="contact-link" hidden>Email</a>
+    </div>
+  </footer>
+  <noscript><p class="shell content-status">Enable JavaScript to view the project catalog and profile.</p></noscript>
+</body>
+</html>

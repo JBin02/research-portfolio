@@ -1,0 +1,69 @@
+{
+  "name": "Jongbin Kim",
+  "initials": "JK",
+  "headline": "Autonomous mobility & robotics",
+  "role": "Graduate researcher",
+  "laboratory": "Autonomous Mobility Systems Laboratory",
+  "laboratoryUrl": "https://sites.google.com/view/amsl4all/",
+  "university": "Keimyung University",
+  "location": "Daegu, South Korea",
+  "introduction": "I work on how mobile robots estimate where they are and navigate when sensors become unreliable.",
+  "bio": "My research connects sensor fusion and control with experiments on mobile robots and autonomous vehicles. I am especially interested in how autonomous systems use onboard sensors when GNSS is unreliable, and how those systems behave outside the lab.",
+  "photo": {
+    "src": "assets/sample-profile.webp",
+    "alt": "Sample image of a LiDAR-equipped mobile robot on a laboratory workbench",
+    "caption": "Sample profile image"
+  },
+  "links": {
+    "cv": "assets/CV.pdf",
+    "github": "https://github.com/JBin02",
+    "scholar": "https://scholar.google.com/citations?user=PV-HVREAAAAJ&hl=en",
+    "linkedin": "",
+    "email": "kjb121000@gmail.com"
+  },
+  "experience": [
+    {
+      "period": "Current",
+      "title": "Graduate Researcher",
+      "description": "Autonomous Mobility Systems Laboratory (AMSL), Keimyung University"
+    },
+    {
+      "period": "Feb 2026",
+      "title": "Invited talk and research visit",
+      "description": "Mechatronics and Vehicle Systems Laboratory, The University of Texas at Austin. Presented IROVA SWIVO, a worker-following utility robot."
+    }
+  ],
+  "skills": [
+    { "title": "Perception & estimation", "items": ["2D LiDAR", "LiDAR–IMU odometry", "Extended Kalman filters", "GNSS"] },
+    { "title": "Navigation & planning", "items": ["Waypoint tracking", "Occupancy grids", "V2X SPaT/MAP", "MORAI simulation"] },
+    { "title": "Control & field testing", "items": ["PID control", "Model-following control", "Wheel encoders", "Field validation"] }
+  ],
+  "awards": [
+    { "event": "KAIST Mobility Challenge", "award": "Excellence Award" },
+    { "event": "Keimyung University Student Research Paper Competition", "award": "Excellence Award" },
+    { "event": "AWS DeepRacer Championship, Chuncheon", "award": "Excellence Award" },
+    { "event": "Virtual Auto Race", "award": "Excellence Award" },
+    { "event": "HL aMAP Innovator Championship", "award": "Encouragement Award" },
+    { "event": "HL aMAP Stride Championship", "award": "Encouragement Award" }
+  ],
+  "publications": [
+    {
+      "venue": "IEEJ SAMCON · 2026",
+      "title": "A GPS-Free Human-Following Framework for Caddy Robots Based on Safety Corridor Obstacle Avoidance Strategy",
+      "authors": "Jongbin Kim, Bumyeon Lee, and Junghyun Choi",
+      "url": "https://ieej.bookpark.ne.jp/products/ieej-samcon2026-p2b-7"
+    },
+    {
+      "venue": "Keimyung University · 2025",
+      "title": "Optimal Trajectory Generation Algorithm based on V2X Communication for Energy-Efficient Autonomous Driving in Urban Multi-Lane Environments",
+      "authors": "Jongbin Kim",
+      "url": "https://jbin02.github.io/papers/Optimal%20Trajectory%20Generation%20Algorithm%20based%20on%20V2X%20Communication%20for%20Energy-Efficient%20Autonomous%20Driving%20in%20Urban%20Multi-Lane%20Environments.pdf"
+    },
+    {
+      "venue": "ICROS · 2025",
+      "title": "A Low-Cost 2D LiDAR-IMU Fusion-Based User Path-Following Algorithm",
+      "authors": "Bumyeon Lee, Jongbin Kim, and Junghyun Choi",
+      "url": "https://jbin02.github.io/papers/A%20Low-Cost%202D%20LiDAR-IMU%20Fusion-Based%20User%20Path-Following%20Algorithm.pdf"
+    }
+  ]
+}

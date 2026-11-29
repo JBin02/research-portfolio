@@ -1,0 +1,223 @@
+[
+  {
+    "slug": "sanitation-cart",
+    "title": "Autonomous Sanitation Cart",
+    "cardTitle": "Autonomous Sanitation Cart",
+    "category": "Field robotics",
+    "organization": "IROVA × UT Austin",
+    "period": "March 2026–present",
+    "year": "2026",
+    "summary": "Worker following and autonomous return navigation through areas with weak GPS.",
+    "lede": "An outdoor utility cart that carries equipment, tracks a sanitation worker, and uses wheel and inertial measurements to keep its position estimate usable on the return trip.",
+    "image": {
+      "src": "assets/sanitation.webp",
+      "alt": "Concept illustration of a compact autonomous utility cart on a campus path",
+      "caption": "Concept illustration of an outdoor utility cart."
+    },
+    "illustration": "cart",
+    "overview": "The cart has two navigation tasks in a street-cleaning workflow. It follows a worker and responds to obstacles during the work shift. For an autonomous return, it needs a position estimate that can handle changing satellite reception along campus paths.",
+    "approach": [
+      { "title": "Fuse three sources of motion data", "text": "An extended Kalman filter combines GPS, an inertial measurement unit, and wheel encoder odometry." },
+      { "title": "Adapt to GPS quality", "text": "A quality check selects GPS-guided navigation or dead reckoning for the return route." },
+      { "title": "Track the worker and nearby obstacles", "text": "LiDAR tracks the worker while a camera supports obstacle avoidance in real time." }
+    ],
+    "validation": "The team validated the system outdoors on the University of Texas at Austin campus. The project's public notes describe the deployment, and detailed tracking and localization measurements can be added when available.",
+    "results": null,
+    "publications": [
+      { "title": "IROVA SWIVO: A Street-Sweeper Worker–Following and Load-Carrying Assist Robot", "meta": "Jongbin Kim · Invited talk · Mechatronics and Vehicle Systems Laboratory, The University of Texas at Austin · February 2026", "url": "https://jbin02.github.io/#invited-talk--research-visit" }
+    ],
+    "video": { "title": "Campus trial footage", "url": null },
+    "sourceUrl": "https://jbin02.github.io/"
+  },
+  {
+    "slug": "footprint-following",
+    "title": "Footprint-Following Caddy Robot",
+    "cardTitle": "Footprint-Following Caddy",
+    "category": "Field robotics",
+    "organization": "IROVA",
+    "period": "August 2025–present",
+    "year": "2025–26",
+    "summary": "LiDAR pedestrian tracking and waypoint following over uneven ground.",
+    "lede": "A robotic golf caddy that records where a person walks and follows the recorded route through curves and changes in terrain.",
+    "image": {
+      "src": "assets/caddy.webp",
+      "alt": "Concept illustration of a wheeled robotic caddy on a grassy fairway",
+      "caption": "Concept illustration of a robotic golf caddy."
+    },
+    "illustration": "caddy",
+    "overview": "A golfer can take a curved path, and the ground can change how much a wheel travels per revolution. This project turns a sequence of pedestrian observations into waypoints so the caddy can retrace the person's path.",
+    "approach": [
+      { "title": "Observe the pedestrian", "text": "A 2D LiDAR estimates the person's position relative to the caddy." },
+      { "title": "Record waypoints", "text": "Coordinate transforms put successive observations into a common frame for path generation." },
+      { "title": "Account for wheel slip", "text": "An IMU, wheel encoders, and a state observer support path following, with model-following control to compensate for slip." }
+    ],
+    "validation": "The caddy was evaluated on a real golf course. Tracking error and slip-compensation measurements from that trial can be added when available. The papers below cover related caddy and user-following studies.",
+    "results": null,
+    "publications": [
+      { "title": "A Low-Cost 2D LiDAR-IMU Fusion-Based User Path-Following Algorithm", "meta": "Bumyeon Lee, Jongbin Kim, Junghyun Choi · ICROS 2025 · Related user-following study", "url": "https://jbin02.github.io/papers/A%20Low-Cost%202D%20LiDAR-IMU%20Fusion-Based%20User%20Path-Following%20Algorithm.pdf" },
+      { "title": "A GPS-Free Human-Following Framework for Caddy Robots Based on Safety Corridor Obstacle Avoidance Strategy", "meta": "Jongbin Kim, Bumyeon Lee, Junghyun Choi · IEEJ SAMCON 2026 · Related obstacle-avoidance study", "url": "https://jbin02.github.io/papers/AGPS-Free%20Human-Following%20Framework%20for%20Caddy%20Robots%20Based%20on%20Safety%20Corridor%20Obstacle%20Avoidance%20Strategy.pdf" }
+    ],
+    "video": { "title": "Golf-course trial footage", "url": null },
+    "sourceUrl": "https://jbin02.github.io/"
+  },
+  {
+    "slug": "v2x-route-planning",
+    "title": "Energy-Efficient V2X Route Planning",
+    "cardTitle": "V2X Route Planning",
+    "category": "Autonomous driving",
+    "organization": "Keimyung University",
+    "period": "July–October 2025",
+    "year": "2025",
+    "summary": "Energy-aware route selection from traffic signal timing, map data, and estimated queues.",
+    "lede": "A route planner that uses connected-vehicle data and traffic-signal timing to select a more energy-efficient route on urban multilane roads.",
+    "image": null,
+    "illustration": "route",
+    "overview": "A short urban route can pass through a congested series of intersections. This study evaluated whether vehicle-to-everything (V2X) communication could help an autonomous electric vehicle spend less time waiting and use less energy reaccelerating.",
+    "approach": [
+      { "title": "Build the road graph", "text": "A high-definition map describes the road network. Signal Phase and Timing (SPaT) and connected-vehicle information provide estimates of intersection timing and traffic queues." },
+      { "title": "Update costs as traffic changes", "text": "The method assigns time-dependent costs to road segments to account for expected delays and energy demand." },
+      { "title": "Compare with a static baseline", "text": "The study compares dynamically weighted Dijkstra routing with a distance-weighted Dijkstra baseline on the same origin and destination." }
+    ],
+    "validation": "In the reported MORAI K-City simulation, the V2X route reduced travel time by 27.3% and cumulative acceleration energy by 7.0%. Both runs had four full stops. These figures describe the reported simulation scenario.",
+    "results": {
+      "caption": "MORAI K-City simulation comparison",
+      "headers": ["Metric", "Baseline", "V2X"],
+      "rows": [["Trip duration", "330 s", "240 s"], ["Acceleration energy", "516 kJ", "480 kJ"], ["Full stops", "4", "4"]]
+    },
+    "publications": [
+      { "title": "Optimal Trajectory Generation Algorithm based on V2X Communication for Energy-Efficient Autonomous Driving in Urban Multi-Lane Environments", "meta": "Jongbin Kim · Keimyung University Student Research Paper Competition · 2025", "url": "https://jbin02.github.io/papers/Optimal%20Trajectory%20Generation%20Algorithm%20based%20on%20V2X%20Communication%20for%20Energy-Efficient%20Autonomous%20Driving%20in%20Urban%20Multi-Lane%20Environments.pdf" }
+    ],
+    "video": { "title": "K-City simulation recording", "url": null },
+    "sourceUrl": "https://jbin02.github.io/"
+  },
+  {
+    "slug": "caddy-safety-corridor",
+    "title": "Safety Corridor for a Human-Following Caddy",
+    "cardTitle": "Caddy Safety Corridor",
+    "category": "Field robotics",
+    "organization": "IROVA",
+    "period": "March–November 2025",
+    "year": "2025",
+    "summary": "Embedded obstacle avoidance using the LiDAR points between a caddy and its user.",
+    "lede": "A GPS-free following controller that keeps an embedded caddy focused on obstacles in the space it needs to cross.",
+    "image": null,
+    "illustration": "sensor",
+    "overview": "Direct following can send a caddy toward the inside of a corner or through a gap that is too narrow for the robot. This study adds a local safety corridor to a low-cost following system with a 2D LiDAR and an IMU.",
+    "approach": [
+      { "title": "Recognize and track the user", "text": "Distance-based clustering groups nearby scan points into objects and helps maintain a continuous target estimate across scans." },
+      { "title": "Detect obstacles in the corridor", "text": "The controller checks a virtual strip between the caddy and its user. Restricting the search to this area limits the number of LiDAR points processed." },
+      { "title": "Switch following modes", "text": "The controller redirects the caddy when the corridor is blocked and resumes direct following after it clears." }
+    ],
+    "validation": "The SAMCON paper reports two experiments, a 90° corner and a separate S-curve around an obstacle. The caddy cleared both obstacles and resumed direct following in these trials.",
+    "results": {
+      "caption": "Clearances reported in the SAMCON study",
+      "headers": ["Scenario", "Measurement", "Reported value"],
+      "rows": [["90° corner", "Following distance", "0.8–1.3 m"], ["90° corner", "Wall clearance", "About 0.5 m"], ["S-curve", "Minimum obstacle clearance", "About 0.4 m"]]
+    },
+    "publications": [
+      { "title": "A GPS-Free Human-Following Framework for Caddy Robots Based on Safety Corridor Obstacle Avoidance Strategy", "meta": "Jongbin Kim, Bumyeon Lee, Junghyun Choi · IEEJ SAMCON 2026", "url": "https://jbin02.github.io/papers/AGPS-Free%20Human-Following%20Framework%20for%20Caddy%20Robots%20Based%20on%20Safety%20Corridor%20Obstacle%20Avoidance%20Strategy.pdf" }
+    ],
+    "video": { "title": "Corner and S-curve avoidance trials", "url": null },
+    "sourceUrl": "https://jbin02.github.io/"
+  },
+  {
+    "slug": "lidar-imu-slam",
+    "title": "LiDAR–IMU SLAM and Collision Avoidance",
+    "cardTitle": "LiDAR–IMU SLAM",
+    "category": "Field robotics",
+    "organization": "",
+    "period": "July–August 2025",
+    "year": "2025",
+    "summary": "Combining a 2D map, inertial measurements, and occupancy grids to generate paths around obstacles.",
+    "lede": "A simulation project that connects 2D simultaneous localization and mapping with local path generation in cluttered spaces.",
+    "image": null,
+    "illustration": "sensor",
+    "overview": "When a mobile robot enters an unfamiliar area, it needs a map for planning and a position estimate within that map. This project connected a 2D mapping pipeline with collision avoidance in a simulated environment.",
+    "approach": [
+      { "title": "Combine scans with motion estimates", "text": "The 2D SLAM pipeline integrates IMU measurements with LiDAR to support localization and mapping." },
+      { "title": "Represent free and occupied space", "text": "An occupancy grid provides the spatial representation for generating a safe corridor." },
+      { "title": "Generate an avoidance path", "text": "The local planner uses the corridor to support real-time collision avoidance in simulation." }
+    ],
+    "validation": "The pipeline was exercised in simulation. The public project summary describes mapping, corridor generation, and collision avoidance. Scenario logs and quantitative comparisons can be added when available.",
+    "results": null,
+    "publications": [],
+    "video": { "title": "Mapping and avoidance simulation", "url": null },
+    "sourceUrl": "https://jbin02.github.io/"
+  },
+  {
+    "slug": "gnss-multipath-planning",
+    "title": "Real-Time Path Planning Under GNSS Multipath",
+    "cardTitle": "Planning Under GNSS Multipath",
+    "category": "Autonomous driving",
+    "organization": "Keimyung University",
+    "period": "January–March 2025",
+    "year": "2025",
+    "summary": "Adaptive GPS and inertial fusion for paths through obstructed urban environments.",
+    "lede": "A vehicle localization approach that adapts to low-quality GPS measurements when buildings or other structures reflect satellite signals.",
+    "image": null,
+    "illustration": "route",
+    "overview": "In a city, reflected satellite signals can pull a position estimate away from the actual trajectory. The project used a low-cost sensor combination to support real-time path planning in areas with inconsistent GPS reception.",
+    "approach": [
+      { "title": "Fuse GPS and inertial data", "text": "An extended Kalman filter combines satellite fixes with measurements from an inertial measurement unit." },
+      { "title": "Adjust the fusion weights", "text": "An adaptive weighting method changes the influence of GPS measurements as their reliability varies." },
+      { "title": "Plan from the fused estimate", "text": "The vehicle uses the updated estimate as a localization input for real-time path planning." }
+    ],
+    "validation": "The method was tested on real vehicles in areas with limited satellite reception and urban multipath. The KSAE paper provides the experimental setup and comparisons.",
+    "results": null,
+    "publications": [
+      { "title": "Implementation of Real-time Path Planning Algorithms in Urban Multipath Environments using Low-Cost Sensor Fusion", "meta": "Jongbin Kim, Bumyeon Lee, Junghyun Choi · KSAE Spring Conference 2025", "url": "https://jbin02.github.io/papers/Implementation%20of%20Real-time%20Path%20Planning%20Algorithms%20in%20Urban%20Multipath%20Enviroments%20using%20Low-Cost%20Sensor%20Fusion.pdf" }
+    ],
+    "video": { "title": "Vehicle trial footage", "url": null },
+    "sourceUrl": "https://jbin02.github.io/"
+  },
+  {
+    "slug": "low-cost-line-tracing",
+    "title": "Line Tracing with Low-Cost Sensors",
+    "cardTitle": "Low-Cost Line Tracing",
+    "category": "Autonomous driving",
+    "organization": "",
+    "period": "August–October 2024",
+    "year": "2024",
+    "summary": "Camera-based lane detection and PID steering on a small DonkeyCar platform.",
+    "lede": "A low-cost vehicle prototype that uses a Raspberry Pi Camera to detect a marked lane and steer along it.",
+    "image": null,
+    "illustration": "control",
+    "overview": "This prototype connects a basic camera perception system to feedback steering on the DonkeyCar platform. It demonstrates how a simple image cue can be converted into a steering command.",
+    "approach": [
+      { "title": "Capture the lane view", "text": "A Raspberry Pi Camera provides images of the marked lane ahead of the vehicle." },
+      { "title": "Detect the lane marking", "text": "Color segmentation in hue, saturation, and value space isolates the marking in the image." },
+      { "title": "Translate the detection into steering", "text": "A proportional–integral–derivative controller uses the tracking error to produce steering corrections." }
+    ],
+    "validation": "The perception and steering stack was implemented on a DonkeyCar. Trial footage and quantitative tracking metrics can be added when available.",
+    "results": null,
+    "publications": [],
+    "video": { "title": "DonkeyCar line-tracing demo", "url": null },
+    "sourceUrl": "https://jbin02.github.io/"
+  },
+  {
+    "slug": "tractor-steering-pedal-control",
+    "title": "Retrofit Steering and Pedal Control for an Autonomous Tractor",
+    "cardTitle": "Autonomous Tractor Controls",
+    "category": "Mechatronics",
+    "organization": "Keimyung University",
+    "period": "June–August 2024",
+    "year": "2024",
+    "summary": "Motorized steering and braking modules that support autonomous control and manual takeover.",
+    "lede": "A retrofit designed to bring electronic steering and braking control to a conventional tractor while retaining the driver's ability to take control.",
+    "image": null,
+    "illustration": "control",
+    "overview": "The project developed add-on hardware for an existing steering wheel and brake pedal. Electronic actuation supports automated commands, and force and torque feedback support transfers of control to an operator.",
+    "approach": [
+      { "title": "Motorize the existing controls", "text": "The steering and pedal modules retrofit the mechanical control interfaces. A linkage transfers motion from the brake actuator to the pedal." },
+      { "title": "Close the loop with disturbance observers", "text": "The steering controller estimates external disturbances from differences between target and actual steering angle. The brake module also monitors disturbance to interpret the force applied at the pedal." },
+      { "title": "Support operator takeover", "text": "Steering torque monitoring supports a switch to manual mode. Admittance control lets the brake mechanism respond to the driver's pedal force." }
+    ],
+    "validation": "The KSAE paper documents the hardware, control design, and autonomous-to-manual switching mechanism. Quantitative tracking and handover measurements can be added when available.",
+    "results": null,
+    "publications": [
+      { "title": "Application of Retrofit Steering and Pedal Control Modules for Autonomous Tractor", "meta": "Jongbin Kim, Youngil Kim, Huijun Moon, Jaemin Cho, Jungjin Choi, Junghyun Choi · KSAE Fall Conference 2024", "url": "https://jbin02.github.io/papers/Application%20of%20Retrofit%20Steering%20and%20Pedal%20Control%20Modules%20for%20Autonomous%20Tractor.pdf" }
+    ],
+    "video": { "title": "Steering and pedal prototype demo", "url": null },
+    "sourceUrl": "https://jbin02.github.io/"
+  }
+]
