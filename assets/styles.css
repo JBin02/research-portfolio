@@ -139,15 +139,10 @@ html:has(.artwork-dialog[open]) { overflow: hidden; }
 .about-overview { display: grid; grid-template-columns: minmax(125px, 204px) minmax(0, 1fr); gap: clamp(1.1rem, 4vw, 3.5rem); align-items: start; margin-bottom: 2rem; }
 .profile-photo { padding: .35rem; border: 1px solid #71695d; background: var(--paper-raised); }
 .profile-photo img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
-.portrait-switch { position: relative; display: block; width: 100%; padding: 0; border: 0; background: transparent; color: var(--ivory); cursor: pointer; }
-.portrait-switch .portrait-alternate { position: absolute; inset: 0; height: 100%; opacity: 0; transition: opacity .28s ease; }
-.portrait-switch[aria-pressed="true"] .portrait-alternate { opacity: 1; }
-.portrait-switch .portrait-indicator { position: absolute; inset: auto .35rem .35rem auto; width: 1.62rem; height: 1.62rem; border: 1px solid #e5d6bf9a; border-radius: 3px; background: #211e1bd9; }
-.portrait-indicator::before, .portrait-indicator::after { content: ""; position: absolute; width: .66rem; height: .51rem; border: 1px solid currentColor; border-radius: 1px; }
-.portrait-indicator::before { inset: .44rem auto auto .36rem; }
-.portrait-indicator::after { inset: .6rem auto auto .54rem; background: #27231e; }
+.portrait-stack { position: relative; }
+.portrait-stack .portrait-alternate { position: absolute; inset: 0; height: 100%; opacity: 0; pointer-events: none; transition: opacity .28s ease; }
 @media (hover: hover) {
-  .portrait-switch:hover .portrait-alternate { opacity: 1; }
+  .portrait-stack:hover .portrait-alternate { opacity: 1; }
 }
 .profile-photo figcaption { padding-top: .25rem; color: var(--muted); font-size: .78rem; }
 .about-copy h3 { font-size: clamp(1.6rem, 3.2vw, 2.27rem); letter-spacing: -.05em; }

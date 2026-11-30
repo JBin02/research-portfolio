@@ -20,23 +20,26 @@
     (() => {
       if (performance.getEntriesByType?.('navigation')[0]?.type !== 'reload') return;
       if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
-      if (!('scrollRestoration' in history)) return;
-      history.scrollRestoration = 'manual';
-      addEventListener('load', () => setTimeout(() => { history.scrollRestoration = 'auto'; }, 400));
+      const restoration = history.scrollRestoration;
+      if (restoration) history.scrollRestoration = 'manual';
+      addEventListener('pageshow', () => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        if (restoration) requestAnimationFrame(() => { history.scrollRestoration = restoration; });
+      }, { once: true });
     })();
   </script>
-  <link rel="stylesheet" href="assets/styles.css?v=14">
-  <link rel="stylesheet" href="assets/skills.css?v=2">
+  <link rel="stylesheet" href="assets/styles.css?v=15">
+  <link rel="stylesheet" href="assets/skills.css?v=4">
   <link rel="preload" href="assets/mobility-horse.webp" as="image">
   <script src="assets/site.js" defer></script>
-  <script src="assets/skills.js?v=2" defer></script>
-  <script src="assets/home.js?v=9" defer></script>
+  <script src="assets/skills.js?v=4" defer></script>
+  <script src="assets/home.js?v=10" defer></script>
   <script src="assets/mobility.js?v=6" defer></script>
   <script src="assets/artwork.js" defer></script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header is-over-artwork">
     <div class="shell header-inner">
       <a class="brand" href="index.html" aria-label="Jongbin Kim, home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="7.5" width="15" height="12" rx="2.5"/><path d="M12 7.5V4m-1.5 0h3M2.5 12v3m19-3v3m-12.5.5h6"/><path d="M9 11.5h.01m6 0h.01" stroke-width="2.5"/></svg></span></a>
       <nav class="site-nav" aria-label="Main navigation">
@@ -84,13 +87,13 @@
       // Over the opening artwork the header is only its links; the bar and the mark return as About arrives.
       (() => {
         const header = document.querySelector('.site-header');
-        const name = document.getElementById('hero-title');
-        if (!header || !name) return;
+        const stage = document.getElementById('mobility-stage');
+        if (!header || !stage) return;
         let frame = 0;
         function sync() {
           frame = 0;
-          // The switch happens as the name scrolls up to the header, so the bare links never sit on top of it.
-          header.classList.toggle('is-over-artwork', name.getBoundingClientRect().top > header.offsetHeight + 8);
+          const threshold = Math.max(header.offsetHeight + 18, window.innerHeight * .36);
+          header.classList.toggle('is-over-artwork', stage.getBoundingClientRect().bottom > threshold);
         }
         function schedule() {
           if (!frame) frame = requestAnimationFrame(sync);

@@ -57,19 +57,11 @@ function showPortrait(photo, name) {
   const figure = document.querySelector('#profile-photo');
   const primary = makePortrait(photo.src, photo.alt || name);
   if (photo.alternateSrc) {
-    const button = element('button', 'portrait-switch');
-    button.type = 'button';
-    button.setAttribute('aria-label', `Alternate portrait of ${name}`);
-    button.setAttribute('aria-pressed', 'false');
+    const stack = element('div', 'portrait-stack');
     const alternate = makePortrait(photo.alternateSrc, '');
     alternate.className = 'portrait-alternate';
-    const indicator = element('span', 'portrait-indicator');
-    indicator.setAttribute('aria-hidden', 'true');
-    button.append(primary, alternate, indicator);
-    button.addEventListener('click', () => {
-      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
-    });
-    figure.append(button);
+    stack.append(primary, alternate);
+    figure.append(stack);
   } else {
     figure.append(primary);
   }
@@ -191,7 +183,7 @@ function showProjects(projects) {
 }
 
 const portfolioContentReady = Promise.all([
-  readContent('content/profile.json?v=4').then(showProfile).catch(() => {
+  readContent('content/profile.json?v=5').then(showProfile).catch(() => {
     document.querySelector('#profile-bio').textContent = 'The full profile could not be loaded. Refresh to try again.';
   }),
   readContent('content/projects.json').then(showProjects).catch(() => {

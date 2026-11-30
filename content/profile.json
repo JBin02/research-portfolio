@@ -15,7 +15,7 @@
       { "period": "Nov 2026", "text": "Received the Excellence Award at the Keimyung University Student Research Paper Competition." },
       { "period": "Nov 2026", "text": "Presented IROVA L-car at The University of Texas at Austin." },
       { "period": "Aug 2026", "text": "Competed in the 29th RoboRacer Autonomous Racing Competition at the IFAC World Congress in Busan." },
-      { "period": "May 2026", "text": "Attended the KSAE Spring Conference." },
+      { "period": "May 2026", "text": "Attended the Korean Society of Automotive Engineers (KSAE) Spring Conference." },
       { "period": "Mar 2026", "text": "Presented a poster at IEEJ SAMCON 2026." },
       { "period": "Feb 2026", "text": "Won third place (Excellence Award) at the KAIST Mobility Challenge." },
       { "period": "Feb 2026", "text": "Gave an invited talk on IROVA SWIVO at The University of Texas at Austin." }
@@ -23,7 +23,7 @@
   },
   "photo": {
     "src": "assets/jongbin-kim.jpg",
-    "alternateSrc": "assets/jongbin-kim-evening.webp",
+    "alternateSrc": "assets/jongbin-kim-evening.webp?v=2",
     "alt": "Jongbin Kim",
     "caption": ""
   },
@@ -74,7 +74,7 @@
   ],
   "skills": [
     { "title": "Programming & robotics", "items": ["Python", "C", "C++", "ROS 1/2"] },
-    { "title": "Perception & AI", "items": ["OpenCV", "PyTorch"] },
+    { "title": "Perception & state estimation", "items": ["2D LiDAR", "LiDAR–IMU odometry", "Extended Kalman filters", "GNSS"] },
     { "title": "Embedded systems", "items": ["STM32", "Arduino"] },
     { "title": "Simulation & vehicle dynamics", "items": ["MATLAB", "MORAI", "CarSim", "CarMaker", "CARLA"] },
     { "title": "Design & engineering tools", "items": ["CATIA", "AutoCAD", "3D Printing"] }

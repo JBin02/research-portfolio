@@ -1,46 +1,31 @@
 function renderSkills(container, groups) {
   const svgNamespace = 'http://www.w3.org/2000/svg';
-
-  // Official marks are loaded from pinned releases of two open icon libraries on jsDelivr.
-  const devicon = 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.18.0/icons';
-  const simpleIcons = 'https://cdn.jsdelivr.net/npm/simple-icons@16.39.0/icons';
   const logos = {
-    'Python': { src: `${devicon}/python/python-original.svg` },
-    'C++': { src: `${devicon}/cplusplus/cplusplus-original.svg` },
-    'ROS 1/2': { src: `${devicon}/ros/ros-original.svg` },
-    'OpenCV': { src: `${devicon}/opencv/opencv-original.svg` },
-    'PyTorch': { src: `${devicon}/pytorch/pytorch-original.svg` },
-    'MATLAB': { src: `${devicon}/matlab/matlab-original.svg` },
-    'Arduino': { src: `${devicon}/arduino/arduino-original.svg` },
-    // Simple Icons files are one-colour shapes, tinted here.
-    'C': { src: `${simpleIcons}/c.svg`, tint: '#5c6bc0' },
-    'AutoCAD': { src: `${simpleIcons}/autocad.svg`, tint: '#e51050' },
-    'STM32': { src: `${simpleIcons}/stmicroelectronics.svg`, tint: '#03234b' },
+    'Python': 'python.svg',
+    'C': 'c.svg',
+    'C++': 'cplusplus.svg',
+    'ROS 1/2': 'ros.svg',
+    'STM32': 'stmicroelectronics.svg',
+    'Arduino': 'arduino.svg',
+    'MATLAB': 'matlab.svg',
+    'MORAI': 'morai.png',
+    'CarSim': 'carsim.png',
+    'CARLA': 'carla.png',
+    'CATIA': 'catia.png',
   };
-
-  // Drawn symbols: used for tools without a library mark, and as a stand-in if a mark cannot be loaded.
   const glyphs = {
-    'Python': { color: '#3572a5', d: 'M12 3H8a3 3 0 0 0-3 3v3h7m0 12h4a3 3 0 0 0 3-3v-3h-7M5 8H4a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h3a2 2 0 0 0 2-2v-1h7a3 3 0 0 0 3-3V7a4 4 0 0 0-4-4h-3m7 13h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2h-1M8 6h.01M16 18h.01' },
-    'C': { color: '#5c6bc0', d: 'M18 6a7.5 7.5 0 1 0 0 12' },
-    'C++': { color: '#2f6fb2', d: 'M11 7a6 6 0 1 0 0 10m2-5h4m-2-2v4m4-2h4m-2-2v4' },
-    'ROS 1/2': { color: '#22314e', d: 'M4 5h.01M12 5h.01M20 5h.01M4 12h.01M12 12h.01M20 12h.01M4 19h.01M12 19h.01M20 19h.01', width: 3 },
-    'OpenCV': { color: '#2f7d4f', d: 'M2 12s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6Zm13 0a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z' },
-    'PyTorch': { color: '#de4c2c', d: 'M12 3c-5 4-7 7-7 11a7 7 0 0 0 14 0c0-2-.9-4.3-2.5-6-1 3-3 4-4.5 4.5.6-3.3.6-6.4 0-9.5Z' },
-    'STM32': { color: '#1d3c6e', d: 'M8 8h8v8H8zM10 3v3m4-3v3M10 18v3m4-3v3M3 10h3m-3 4h3m12-4h3m-3 4h3' },
-    'Arduino': { color: '#0e8f96', d: 'M3 7h18v10H3zM7 7V4m4 3V4m6 13v3m-4-3v3M7 11h4m3 0h3' },
-    'MATLAB': { color: '#d9622b', d: 'M3 18 8 8l4 6 3-9 6 13H3Zm5-2h10' },
-    'MORAI': { color: '#5b54d6', d: 'M7 20 10 4m7 16L14 4m-2 16v-3m0-4v-2m0-4V5' },
-    'CarSim': { color: '#d4472a', d: 'M4 16V11l3-5h10l3 5v5H4Zm0-5h16M7 16v3m10-3v3M7 13h.01m10 0h.01' },
-    'CarMaker': { color: '#2a7bd4', d: 'M3 16v-4l3-2 3-4h7l5 6v4H3Zm7-10v5h9M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z' },
-    'CARLA': { color: '#d98200', d: 'M9 3h6a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm3 4h.01M12 10h.01M12 13h.01M12 17v4m-3 0h6' },
-    'CATIA': { color: '#0e8290', d: 'm12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9' },
-    'AutoCAD': { color: '#cf2a4f', d: 'M5 19 19 5l2 2L7 21l-2-2Zm4-4 2 2m1-5 2 2m1-5 2 2' },
-    '3D Printing': { color: '#7a4fd0', d: 'M4 4h16v16H4zM4 8h16m-8 0v3m-2 0h4l-2 3-2-3ZM7 17h10' },
+    'STM32': { color: '#245aa3', d: 'M8 8h8v8H8zM10 3v3m4-3v3M10 18v3m4-3v3M3 10h3m-3 4h3m12-4h3m-3 4h3m-10-2h2' },
+    '2D LiDAR': { color: '#176ab2', d: 'M12 19h.01M8 15a6 6 0 0 1 8 0M5 12a10 10 0 0 1 14 0M2 9a14 14 0 0 1 20 0' },
+    'LiDAR–IMU odometry': { color: '#12857a', d: 'M3 16h18M12 21V3m-4 9 4 4 4-8m-12 4h1m14 0h1' },
+    'Extended Kalman filters': { color: '#7750bc', d: 'M3 6h18M3 12h18M3 18h18M6 4v4m9 2v4m-5 2v4' },
+    'GNSS': { color: '#4d782e', d: 'M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm-3 5h6M12 9v6M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2' },
+    'CarMaker': { color: '#2574b7', d: 'M3 16v-4l3-2 3-4h7l5 6v4h-2m-4 0H9m-4 0H3m7-10v5h9M7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm10 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z' },
+    'AutoCAD': { color: '#c73354', d: 'M5 19 19 5l2 2L7 21l-2-2Zm4-4 2 2m1-5 2 2m1-5 2 2' },
+    '3D Printing': { color: '#7750bc', d: 'M4 4h16v16H4zM4 8h16m-8 0v3m-2 0h4l-2 3-2-3ZM7 17h10' },
   };
-  const plainGlyph = { color: '#8a6a45', d: 'M12 3 21 12 12 21 3 12Z' };
 
   function drawGlyph(skill) {
-    const { color, d, width } = glyphs[skill] || plainGlyph;
+    const { color, d } = glyphs[skill] || { color: '#876749', d: 'M12 3 21 12 12 21 3 12Z' };
     const icon = document.createElementNS(svgNamespace, 'svg');
     icon.setAttribute('viewBox', '0 0 24 24');
     icon.setAttribute('class', 'skills-icon');
@@ -49,30 +34,20 @@ function renderSkills(container, groups) {
     icon.style.color = color;
     const path = document.createElementNS(svgNamespace, 'path');
     path.setAttribute('d', d);
-    if (width) path.setAttribute('stroke-width', width);
     icon.append(path);
     return icon;
   }
 
   function drawSymbol(skill) {
-    const logo = logos[skill];
-    if (!logo) return drawGlyph(skill);
+    if (!logos[skill]) return drawGlyph(skill);
     const image = new Image(20, 20);
-    let mark = image;
-    if (logo.tint) {
-      mark = document.createElement('span');
-      mark.className = 'skills-logo skills-logo-tinted';
-      mark.style.setProperty('--logo', `url("${logo.src}")`);
-      mark.style.color = logo.tint;
-    } else {
-      image.className = 'skills-logo';
-      image.alt = '';
-      image.decoding = 'async';
-    }
-    // If the library file cannot be loaded, the drawn symbol takes its place.
-    image.addEventListener('error', () => mark.replaceWith(drawGlyph(skill)), { once: true });
-    image.src = logo.src;
-    return mark;
+    image.className = 'skills-logo';
+    if (skill === 'MORAI') image.classList.add('skills-wordmark');
+    image.alt = '';
+    image.decoding = 'async';
+    image.addEventListener('error', () => image.replaceWith(drawGlyph(skill)), { once: true });
+    image.src = `assets/skill-icons/${logos[skill]}`;
+    return image;
   }
 
   const wiring = document.createElementNS(svgNamespace, 'svg');

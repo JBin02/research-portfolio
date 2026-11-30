@@ -76,11 +76,7 @@
   background: #f6f1e7;
 }
 .skills-logo { display: block; width: 1.14rem; height: 1.14rem; object-fit: contain; }
-.skills-logo-tinted {
-  background-color: currentColor;
-  -webkit-mask: var(--logo) center / contain no-repeat;
-  mask: var(--logo) center / contain no-repeat;
-}
+.skills-logo.skills-wordmark { width: 1.57rem; mix-blend-mode: multiply; }
 .skills-icon {
   width: 1.14rem;
   height: 1.14rem;
