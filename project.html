@@ -3,6 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // The site lives at jongbin.pages.dev. Visitors to the old GitHub Pages address are sent on to the same page there.
+    if (location.hostname === 'jbin02.github.io') {
+      location.replace('https://jongbin.pages.dev' + (location.pathname.replace(/^\/research-portfolio/, '') || '/') + location.search + location.hash);
+    }
+  </script>
   <meta name="description" content="Research project details from Jongbin Kim’s autonomous mobility and robotics portfolio.">
   <title>Research Project | Jongbin Kim</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
