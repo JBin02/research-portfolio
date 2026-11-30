@@ -29,6 +29,40 @@ function fillTimeline(id, entries) {
   }
 }
 
+function makePortrait(src, alt) {
+  const image = new Image(354, 354);
+  image.alt = alt;
+  image.loading = 'lazy';
+  image.decoding = 'async';
+  image.src = src;
+  return image;
+}
+
+function showPortrait(photo, name) {
+  if (!photo?.src) return;
+  const figure = document.querySelector('#profile-photo');
+  const primary = makePortrait(photo.src, photo.alt || name);
+  if (photo.alternateSrc) {
+    const button = element('button', 'portrait-switch');
+    button.type = 'button';
+    button.setAttribute('aria-label', `Alternate portrait of ${name}`);
+    button.setAttribute('aria-pressed', 'false');
+    const alternate = makePortrait(photo.alternateSrc, '');
+    alternate.className = 'portrait-alternate';
+    const indicator = element('span', 'portrait-indicator');
+    indicator.setAttribute('aria-hidden', 'true');
+    button.append(primary, alternate, indicator);
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true'));
+    });
+    figure.append(button);
+  } else {
+    figure.append(primary);
+  }
+  if (photo.caption) figure.append(element('figcaption', '', photo.caption));
+  figure.hidden = false;
+}
+
 function showProfile(profile) {
   const { links, photo } = profile;
   document.title = `${profile.name} — Autonomous Mobility & Robotics`;
@@ -59,34 +93,13 @@ function showProfile(profile) {
     contact.textContent = links.email;
   }
 
-  if (photo?.src) {
-    const image = new Image();
-    image.src = photo.src;
-    image.alt = photo.alt || '';
-    image.width = 354;
-    image.height = 354;
-    image.loading = 'lazy';
-    image.decoding = 'async';
-    const figure = document.querySelector('#profile-photo');
-    figure.append(image);
-    if (photo.caption) figure.append(element('figcaption', '', photo.caption));
-    figure.hidden = false;
-  }
-
+  showPortrait(photo, profile.name);
   document.querySelector('#profile-lead').textContent = profile.introduction;
   document.querySelector('#profile-bio').textContent = profile.bio;
   fillTimeline('education', profile.education);
   fillTimeline('experience', profile.experience);
   fillTimeline('talk-list', profile.talks);
-  for (const skill of profile.skills) {
-    const item = element('div');
-    const tags = element('ul', 'skill-tags');
-    for (const name of skill.items) tags.append(element('li', '', name));
-    const description = element('dd');
-    description.append(tags);
-    item.append(element('dt', '', skill.title), description);
-    document.querySelector('#skills').append(item);
-  }
+  renderSkills(document.querySelector('#skills'), profile.skills);
   for (const award of profile.awards) {
     const item = element('li', '', award.event);
     item.append(element('span', '', award.award));
@@ -95,7 +108,13 @@ function showProfile(profile) {
   for (const paper of profile.publications) {
     const row = element('li');
     const copy = element('div');
-    copy.append(makeLink(paper.title, paper.url), element('p', '', paper.authors));
+    copy.append(makeLink(paper.title, paper.url));
+    if (paper.originalTitle) {
+      const original = element('p', '', paper.originalTitle);
+      original.lang = 'ko';
+      copy.append(original);
+    }
+    copy.append(element('p', '', paper.authors));
     row.append(element('span', 'publication-venue', paper.venue), copy);
     document.querySelector('#publication-list').append(row);
   }
@@ -143,7 +162,7 @@ function showProjects(projects) {
 }
 
 const portfolioContentReady = Promise.all([
-  readContent('content/profile.json?v=3').then(showProfile).catch(() => {
+  readContent('content/profile.json?v=4').then(showProfile).catch(() => {
     document.querySelector('#profile-bio').textContent = 'The full profile could not be loaded. Refresh to try again.';
   }),
   readContent('content/projects.json').then(showProjects).catch(() => {

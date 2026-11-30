@@ -11,6 +11,7 @@
   "bio": "My research focuses on localization, sensor fusion, and control for mobile robots and autonomous vehicles. I combine measurements from LiDAR, inertial sensors, wheel encoders, and GNSS to help robots estimate their motion, then test how those estimates hold up on real routes and uneven terrain.",
   "photo": {
     "src": "assets/jongbin-kim.jpg",
+    "alternateSrc": "assets/jongbin-kim-evening.webp",
     "alt": "Jongbin Kim",
     "caption": ""
   },
@@ -38,9 +39,20 @@
       "period": "Jun 2024 – Present",
       "title": "Autonomous Driving Club Member",
       "description": "Keimyung University"
+    },
+    {
+      "period": "Jun 2022 – Dec 2023",
+      "title": "Military Service",
+      "description": "Republic of Korea Army Special Warfare Command"
     }
   ],
   "talks": [
+    {
+      "period": "Nov 2026",
+      "title": "IROVA L-car: A Person-Following Autonomous Cart for Street Sanitation",
+      "description": "Presentation at The University of Texas at Austin.",
+      "url": null
+    },
     {
       "period": "Feb 2026",
       "title": "IROVA SWIVO: A Street-Sweeper Worker–Following and Load-Carrying Assist Robot",
@@ -65,6 +77,19 @@
   ],
   "publications": [
     {
+      "venue": "KSAE Spring · 2026",
+      "title": "Design and Vehicle Validation of an Independent Speed Planner for Autonomous Vehicles Based on Linear Time-Varying Model Predictive Control",
+      "originalTitle": "선형 시변 모델 예측 제어 기반 자율주행 차량의 독립 속도 플래너 설계 및 실차 검증",
+      "authors": "Hyunseok Lee, Jongbin Kim, and Junghyun Choi",
+      "url": "https://ksae.org/journal_list/search_index.php?mode=view&sid=59245"
+    },
+    {
+      "venue": "IEEE AMC · 2026",
+      "title": "Robust Lane Tracking in Non-Standard Road Conditions using Confidence-Adaptive EKF",
+      "authors": "Bumyeon Lee, Jongbin Kim, and Junghyun Choi",
+      "url": "https://doi.org/10.1109/AMC67705.2026.11435851"
+    },
+    {
       "venue": "IEEJ SAMCON · 2026",
       "title": "A GPS-Free Human-Following Framework for Caddy Robots Based on Safety Corridor Obstacle Avoidance Strategy",
       "authors": "Jongbin Kim, Bumyeon Lee, and Junghyun Choi",
@@ -81,6 +106,18 @@
       "title": "A Low-Cost 2D LiDAR-IMU Fusion-Based User Path-Following Algorithm",
       "authors": "Bumyeon Lee, Jongbin Kim, and Junghyun Choi",
       "url": "https://jbin02.github.io/papers/A%20Low-Cost%202D%20LiDAR-IMU%20Fusion-Based%20User%20Path-Following%20Algorithm.pdf"
+    },
+    {
+      "venue": "KSAE Spring · 2025",
+      "title": "Implementation of Real-time Path Planning Algorithms in Urban Multipath Environments using Low-Cost Sensor Fusion",
+      "authors": "Jongbin Kim, Bumyeon Lee, and Junghyun Choi",
+      "url": "https://ksae.org/journal_list/search_index.php?mode=view&sid=56795"
+    },
+    {
+      "venue": "KSAE Fall · 2024",
+      "title": "Application of Retrofit Steering and Pedal Control Modules for Autonomous Tractor",
+      "authors": "Jongbin Kim, Youngil Kim, Huijun Moon, Jaemin Cho, Jungjin Choi, and Junghyun Choi",
+      "url": "https://ksae.org/journal_list/search_index.php?mode=view&sid=55704"
     }
   ]
 }

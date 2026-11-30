@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jongbin Kim studies automotive engineering at Keimyung University and works on autonomous mobility and robotics at AMSL.">
   <title>Jongbin Kim — Autonomous Mobility &amp; Robotics</title>
-  <link rel="stylesheet" href="assets/styles.css?v=11">
+  <link rel="stylesheet" href="assets/styles.css?v=12">
+  <link rel="stylesheet" href="assets/skills.css?v=1">
   <link rel="preload" href="assets/mobility-horse.webp" as="image">
   <script src="assets/site.js" defer></script>
-  <script src="assets/home.js?v=6" defer></script>
+  <script src="assets/skills.js?v=1" defer></script>
+  <script src="assets/home.js?v=7" defer></script>
   <script src="assets/mobility.js?v=6" defer></script>
   <script src="assets/artwork.js" defer></script>
 </head>
@@ -78,14 +80,14 @@
               <h3 id="education-title">Education</h3>
               <ol class="timeline" id="education"></ol>
             </section>
-            <section class="about-block" aria-labelledby="activities-title">
-              <h3 id="activities-title">Activities</h3>
+            <section class="about-block" aria-labelledby="experience-title">
+              <h3 id="experience-title">Experience</h3>
               <ol class="timeline" id="experience"></ol>
             </section>
           </div>
-          <section class="about-block tech-block" aria-labelledby="tech-title" data-reveal>
-            <h3 id="tech-title">Tech</h3>
-            <dl class="skill-list" id="skills"></dl>
+          <section class="about-block skills-block" aria-labelledby="skills-title" data-reveal>
+            <h3 id="skills-title">Skills</h3>
+            <div id="skills"></div>
           </section>
         </section>
 
@@ -126,15 +128,40 @@
         </button>
       </header>
       <article class="artwork-layout">
-        <h2 id="artwork-title">Before Autonomy Had a Name</h2>
+        <h2 id="artwork-title">What the Horse Decides</h2>
         <figure class="artwork-figure">
           <img src="assets/mobility-horse.webp" width="1920" height="1073" alt="A procession of travelers and horses rounds a hillside in Kim Hong-do’s Market Road." loading="lazy" decoding="async">
           <figcaption><span><cite>Market Road</cite> by Kim Hong-do</span><span><a href="https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=550&amp;schM=view&amp;searchId=search">National Museum of Korea</a> · <a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1</a></span></figcaption>
         </figure>
         <div class="artwork-essay">
-          <p>In Kim Hong-do’s <i>Market Road</i>, a procession rounds a bend in the hills. The rider may choose the destination, while the horse reads the ground, adjusts its gait, and finds a way around obstacles. I see an early form of autonomy in that partnership. The horse’s nervous system links sensing and movement in real time, which reminds me of end-to-end learning, where a neural network learns to turn sensory observations into actions.</p>
-          <p>The painting also makes me think about the conditions that let an idea take hold. Some ideas are set aside when materials, infrastructure, or funding fall short. When those conditions change, an old idea can find a new use. Looking at how people once moved through a landscape, and how living systems still adapt to it, helps me question assumptions I might otherwise bring to a design.</p>
-          <p>I bring that perspective to autonomous mobility, mobile robotics, control, and mechatronics. What can a robot decide for itself on uneven ground? When should it defer to a person? Those questions remind me to pay attention to the people who will rely on these systems and to the environments they will share.</p>
+          <section>
+            <h3>The rider and the horse</h3>
+            <p>In Kim Hong-do’s <i>Market Road</i>, a group of travelers rounds a bend in the hills. A rider can set the destination, but the horse reads the ground, adjusts its gait, and finds a way around obstacles. I see an early form of autonomy in how the two share decisions. The horse’s nervous system links what it senses to how it moves, an analogy I find useful when thinking about end-to-end learning.</p>
+          </section>
+          <section>
+            <h3>When an idea can work</h3>
+            <p>A design can sit on the shelf for years when materials, infrastructure, or funding are scarce. As those conditions change, a familiar idea can become practical in a new setting. Looking at how people traveled in the past helps me notice approaches we might overlook today and understand why they worked for the people who used them.</p>
+          </section>
+          <section>
+            <h3>What a robot should decide</h3>
+            <p>In my research on autonomous mobility and mobile robots, I ask what a system should decide on its own and when it should ask for human help. On uneven ground, those decisions can be as concrete as choosing a route, slowing down, or stopping. I want the people who rely on the robot to understand why it made those choices.</p>
+          </section>
+          <details class="artwork-translation" lang="ko">
+            <summary>한국어 번역</summary>
+            <h3>말이 스스로 판단하는 것</h3>
+            <section>
+              <h4>기수와 말</h4>
+              <p>김홍도의 《장터길》에서 한 무리의 여행객이 굽은 산길을 돌아갑니다. 기수가 목적지를 정하면, 말은 지면 상태를 살피고 걸음을 조절하며 장애물을 피해 갈 길을 찾습니다. 저는 둘이 이렇게 판단을 나누는 모습에서 자율성의 한 원형을 봅니다. 말의 신경계가 감각과 움직임을 이어주는 방식은 종단간 학습을 생각할 때 좋은 비유가 됩니다.</p>
+            </section>
+            <section>
+              <h4>아이디어가 실현되는 조건</h4>
+              <p>재료나 인프라, 자금이 부족하면 좋은 설계도 수년간 보류될 수 있습니다. 여건이 달라지면 익숙한 아이디어가 새로운 환경에서 실용적인 해법이 되기도 합니다. 옛사람들이 어떻게 이동했는지 살펴보면, 오늘날 우리가 놓치기 쉬운 접근법을 발견하고 그 방식이 당시 사람들에게 왜 유용했는지 이해할 수 있습니다.</p>
+            </section>
+            <section>
+              <h4>로봇은 무엇을 판단해야 할까</h4>
+              <p>자율주행 모빌리티와 이동 로봇을 연구하며, 시스템이 무엇을 스스로 결정하고 언제 사람에게 도움을 요청해야 하는지 묻습니다. 고르지 않은 지면에서는 어느 길로 갈지, 언제 속도를 줄일지, 언제 멈출지 같은 구체적인 판단이 필요합니다. 저는 로봇에 의지하는 사람들이 그 판단의 이유를 이해할 수 있기를 바랍니다.</p>
+            </section>
+          </details>
         </div>
       </article>
     </div>
