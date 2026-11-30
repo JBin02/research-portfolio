@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>JB</title>
+  <defs>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d9ff7c"/>
+      <stop offset="1" stop-color="#7df2c6"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#glow)"/>
+  <path d="M26 20V37.5A6.5 6.5 0 0 1 13 37.5M36 20H43.5A5.75 5.75 0 0 1 43.5 31.5H36M36 31.5H45A6.25 6.25 0 0 1 45 44H36V20" transform="translate(32 32) scale(1.1) translate(-32 -32)" fill="none" stroke="#17251d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
