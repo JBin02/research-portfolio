@@ -67,25 +67,30 @@
 }
 .skills-symbol {
   display: grid;
-  flex: 0 0 1.82rem;
-  width: 1.82rem;
-  height: 1.82rem;
+  flex: 0 0 1.9rem;
+  width: 1.9rem;
+  height: 1.9rem;
   place-items: center;
-  border: 1px solid #776651;
+  border: 1px solid #cfc2ad;
   border-radius: 50%;
-  background: #322e28;
-  color: #e6c9a6;
+  background: #f6f1e7;
+}
+.skills-logo { display: block; width: 1.14rem; height: 1.14rem; object-fit: contain; }
+.skills-logo-tinted {
+  background-color: currentColor;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
 }
 .skills-icon {
-  width: 1.03rem;
-  height: 1.03rem;
+  width: 1.14rem;
+  height: 1.14rem;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.65;
+  stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.skills-nodes li:hover .skills-symbol { border-color: #e3caab; background: #493d30; }
+.skills-nodes li:hover .skills-symbol { border-color: #f1d4ad; background: #fffaf0; box-shadow: 0 0 0 3px #b9926526; }
 
 @media (max-width: 1070px) {
   .skills-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }

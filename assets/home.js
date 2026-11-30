@@ -77,9 +77,23 @@ function showPortrait(photo, name) {
   figure.hidden = false;
 }
 
+function showNews(news) {
+  if (!news?.items?.length) return;
+  document.querySelector('#news-title').textContent = news.title || 'News';
+  const list = document.querySelector('#news');
+  for (const entry of news.items) {
+    const item = element('li');
+    const copy = element('p');
+    fillLinkedText(copy, entry.text);
+    item.append(element('span', '', entry.period), copy);
+    list.append(item);
+  }
+  document.querySelector('#news-block').hidden = false;
+}
+
 function showProfile(profile) {
   const { links, photo } = profile;
-  document.title = `${profile.name} — Autonomous Mobility & Robotics`;
+  document.title = profile.name;
   document.querySelectorAll('[data-name]').forEach(node => { node.textContent = profile.name; });
   document.querySelector('.home .brand').setAttribute('aria-label', `${profile.name}, home`);
   if (profile.focusAreas?.length) {
@@ -110,6 +124,7 @@ function showProfile(profile) {
   showPortrait(photo, profile.name);
   fillLinkedText(document.querySelector('#profile-lead'), profile.introduction);
   fillLinkedText(document.querySelector('#profile-bio'), profile.bio);
+  showNews(profile.news);
   fillTimeline('education', profile.education);
   fillTimeline('experience', profile.experience);
   fillTimeline('talk-list', profile.talks);

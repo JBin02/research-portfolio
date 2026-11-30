@@ -38,6 +38,14 @@ img, canvas, video { display: block; max-width: 100%; }
 .site-nav a { padding-block: .55rem; color: #f6f3eb; font-size: .91rem; font-weight: 550; text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-underline-offset: .28em; }
 .site-header :focus-visible, .hero :focus-visible { outline-color: #efebe0; }
+/* Home header: over the opening artwork only the links show; the bar and the mark return as About arrives. */
+.home .site-header.is-over-artwork { border-bottom-color: transparent; background: transparent; }
+.home .site-header.is-over-artwork .brand { visibility: hidden; opacity: 0; }
+.home .site-header.is-over-artwork .site-nav a { color: #2d241e; text-shadow: 0 0 .45em #efe1c6, 0 0 1em #efe1c6; }
+.home .site-header.is-over-artwork :focus-visible { outline-color: #3d2e20; }
+.home .site-header.is-animated { transition: background-color .32s ease, border-color .32s ease; }
+.home .site-header.is-animated .brand { transition: opacity .32s ease, visibility .32s; }
+.home .site-header.is-animated .site-nav a { transition: color .32s ease, text-shadow .32s ease; }
 
 .hero {
   position: relative;
@@ -103,14 +111,8 @@ html:has(.artwork-dialog[open]) { overflow: hidden; }
 .artwork-dialog :focus-visible { outline-color: #6a5136; }
 .artwork-layout { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); grid-template-areas: "title figure" "essay figure"; align-items: start; gap: clamp(1.3rem, 3vw, 2.7rem) clamp(1.9rem, 5vw, 5rem); width: min(calc(100% - 2 * var(--artwork-pad)), 1410px); margin-inline: auto; padding-block: clamp(2rem, 6vw, 5.5rem); }
 .artwork-layout h2 { grid-area: title; font: 500 clamp(2.25rem, 4.25vw, 4.6rem)/1.06 Georgia, "Times New Roman", serif; letter-spacing: -.047em; text-wrap: balance; }
-.artwork-essay { grid-area: essay; max-width: 60ch; font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.69; }
-.artwork-essay section { border-top: 1px solid #d4c7b5; padding-block: .85rem 1.15rem; }
-.artwork-essay h3, .artwork-essay h4 { margin-bottom: .3rem; font-weight: 650; line-height: 1.4; }
-.artwork-essay h3 { font-size: 1.08em; }
-.artwork-essay h4 { font-size: 1em; }
-.artwork-translation { border-block: 1px solid #d4c7b5; }
-.artwork-translation summary { width: fit-content; padding-block: .75rem; color: #5e4735; font-weight: 640; cursor: pointer; }
-.artwork-translation > h3 { padding-block: .38rem .65rem; }
+.artwork-essay { grid-area: essay; max-width: 60ch; padding-top: 1.05rem; border-top: 1px solid #d4c7b5; font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.69; }
+.artwork-essay p + p { margin-top: 1.05em; }
 .artwork-figure { grid-area: figure; min-width: 0; }
 .artwork-figure img { width: 100%; height: auto; border: 1px solid #bbab94; }
 .artwork-figure figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; margin-top: .73rem; color: #655641; font-size: .82rem; line-height: 1.4; }
@@ -163,6 +165,9 @@ html:has(.artwork-dialog[open]) { overflow: hidden; }
 .timeline li > span { padding-top: .15rem; color: var(--muted); font-size: .89rem; line-height: 1.45; }
 .timeline strong, .timeline a { font-weight: 675; }
 .timeline p { color: var(--muted); font-size: .93rem; }
+.news-block { margin-bottom: 1.55rem; }
+.news-list li { grid-template-columns: 5.6rem minmax(0, 1fr); gap: .2rem 1rem; padding-block: .46rem; }
+.news-list p { color: var(--ink); font-size: .95rem; }
 
 .content-status { color: var(--muted); margin-block: .85rem; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
@@ -285,6 +290,8 @@ html:has(.artwork-dialog[open]) { overflow: hidden; }
 }
 
 @media (max-width: 680px), (max-aspect-ratio: 1 / 1) {
+  .home .site-header.is-over-artwork .site-nav a { color: var(--ivory); text-shadow: 0 1px 3px #1c1713, 0 0 12px #1c1713b8; }
+  .home .site-header.is-over-artwork :focus-visible { outline-color: #efebe0; }
   .hero { color: var(--ivory); }
   .hero::before { background: radial-gradient(ellipse at 13% 36%, #211c18cc, #211c189c 31%, transparent 68%); }
   .hero-inner { grid-template-columns: 1fr; }

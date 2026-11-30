@@ -9,6 +9,18 @@
   "location": "Daegu, South Korea",
   "introduction": "I’m an undergraduate in Automotive Engineering at Keimyung University, advised by [Prof. Junghyun Choi](https://sites.google.com/view/amsl4all/professsor) in the [Autonomous Mobility Systems Laboratory (AMSL)](https://sites.google.com/view/amsl4all/). I will continue under Prof. Choi for my M.S.",
   "bio": "I work on autonomous driving, robotics, and embedded AI. I develop methods that let low-cost sensors take over the role of expensive ones, without relying on a high-performance onboard computer, so that autonomous systems become cheaper to build and more commercially viable. I validate these methods in simulation and on real vehicles and robots.",
+  "news": {
+    "title": "2026 News",
+    "items": [
+      { "period": "Nov 2026", "text": "Received the Excellence Award at the Keimyung University Student Research Paper Competition." },
+      { "period": "Nov 2026", "text": "Presented IROVA L-car at The University of Texas at Austin." },
+      { "period": "Aug 2026", "text": "Competed in the 29th RoboRacer Autonomous Racing Competition at the IFAC World Congress in Busan." },
+      { "period": "May 2026", "text": "Attended the KSAE Spring Conference." },
+      { "period": "Mar 2026", "text": "Presented a poster at IEEJ SAMCON 2026." },
+      { "period": "Feb 2026", "text": "Won third place (Excellence Award) at the KAIST Mobility Challenge." },
+      { "period": "Feb 2026", "text": "Gave an invited talk on IROVA SWIVO at The University of Texas at Austin." }
+    ]
+  },
   "photo": {
     "src": "assets/jongbin-kim.jpg",
     "alternateSrc": "assets/jongbin-kim-evening.webp",
@@ -62,10 +74,10 @@
   ],
   "skills": [
     { "title": "Programming & robotics", "items": ["Python", "C", "C++", "ROS 1/2"] },
-    { "title": "Perception & state estimation", "items": ["OpenCV", "PyTorch", "2D LiDAR", "LiDAR–IMU odometry", "Extended Kalman filters", "GNSS"] },
-    { "title": "Navigation & control", "items": ["Waypoint tracking", "Occupancy grids", "V2X SPaT/MAP", "PID control", "Model-following control", "Wheel encoders", "Field validation"] },
-    { "title": "Simulation & vehicle dynamics", "items": ["MATLAB", "MORAI", "CarSim", "CarMaker"] },
-    { "title": "Design & engineering tools", "items": ["CATIA", "3D Printing", "CIDA"] }
+    { "title": "Perception & AI", "items": ["OpenCV", "PyTorch"] },
+    { "title": "Embedded systems", "items": ["STM32", "Arduino"] },
+    { "title": "Simulation & vehicle dynamics", "items": ["MATLAB", "MORAI", "CarSim", "CarMaker", "CARLA"] },
+    { "title": "Design & engineering tools", "items": ["CATIA", "AutoCAD", "3D Printing"] }
   ],
   "awards": [
     { "event": "KAIST Mobility Challenge", "award": "Excellence Award" },

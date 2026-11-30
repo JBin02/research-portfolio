@@ -4,13 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jongbin Kim studies automotive engineering at Keimyung University and works on autonomous mobility and robotics at AMSL.">
-  <title>Jongbin Kim — Autonomous Mobility &amp; Robotics</title>
-  <link rel="stylesheet" href="assets/styles.css?v=13">
-  <link rel="stylesheet" href="assets/skills.css?v=1">
+  <title>Jongbin Kim</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <script>
+    // A reload opens on the artwork again instead of the last scroll position or a #section.
+    (() => {
+      if (performance.getEntriesByType?.('navigation')[0]?.type !== 'reload') return;
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      if (!('scrollRestoration' in history)) return;
+      history.scrollRestoration = 'manual';
+      addEventListener('load', () => setTimeout(() => { history.scrollRestoration = 'auto'; }, 400));
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/styles.css?v=14">
+  <link rel="stylesheet" href="assets/skills.css?v=2">
   <link rel="preload" href="assets/mobility-horse.webp" as="image">
   <script src="assets/site.js" defer></script>
-  <script src="assets/skills.js?v=1" defer></script>
-  <script src="assets/home.js?v=8" defer></script>
+  <script src="assets/skills.js?v=2" defer></script>
+  <script src="assets/home.js?v=9" defer></script>
   <script src="assets/mobility.js?v=6" defer></script>
   <script src="assets/artwork.js" defer></script>
 </head>
@@ -60,6 +73,29 @@
         </div>
       </div>
     </section>
+    <script>
+      // Over the opening artwork the header is only its links; the bar and the mark return as About arrives.
+      (() => {
+        const header = document.querySelector('.site-header');
+        const name = document.getElementById('hero-title');
+        if (!header || !name) return;
+        let frame = 0;
+        function sync() {
+          frame = 0;
+          // The switch happens as the name scrolls up to the header, so the bare links never sit on top of it.
+          header.classList.toggle('is-over-artwork', name.getBoundingClientRect().top > header.offsetHeight + 8);
+        }
+        function schedule() {
+          if (!frame) frame = requestAnimationFrame(sync);
+        }
+        sync();
+        addEventListener('scroll', schedule, { passive: true });
+        addEventListener('resize', schedule, { passive: true });
+        addEventListener('pageshow', schedule);
+        // The first state is set without a fade; later changes animate.
+        requestAnimationFrame(() => requestAnimationFrame(() => header.classList.add('is-animated')));
+      })();
+    </script>
 
     <div class="module-surface">
       <div class="shell modules">
@@ -75,6 +111,10 @@
               <a class="text-link" id="profile-lab" href="https://sites.google.com/view/amsl4all/">Autonomous Mobility Systems Laboratory</a>
             </div>
           </div>
+          <section class="about-block news-block" id="news-block" aria-labelledby="news-title" data-reveal hidden>
+            <h3 id="news-title">News</h3>
+            <ol class="timeline news-list" id="news"></ol>
+          </section>
           <div class="about-background" data-reveal>
             <section class="about-block" aria-labelledby="education-title">
               <h3 id="education-title">Education</h3>
@@ -134,34 +174,9 @@
           <figcaption><span><cite>Market Road</cite> by Kim Hong-do</span><span><a href="https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=550&amp;schM=view&amp;searchId=search">National Museum of Korea</a> · <a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1</a></span></figcaption>
         </figure>
         <div class="artwork-essay">
-          <section>
-            <h3>The rider and the horse</h3>
-            <p>In Kim Hong-do’s <i>Market Road</i>, a group of travelers rounds a bend in the hills. A rider can set the destination, but the horse reads the ground, adjusts its gait, and finds a way around obstacles. I see an early form of autonomy in how the two share decisions. The horse’s nervous system links what it senses to how it moves, an analogy I find useful when thinking about end-to-end learning.</p>
-          </section>
-          <section>
-            <h3>When an idea can work</h3>
-            <p>A design can sit on the shelf for years when materials, infrastructure, or funding are scarce. As those conditions change, a familiar idea can become practical in a new setting. Looking at how people traveled in the past helps me notice approaches we might overlook today and understand why they worked for the people who used them.</p>
-          </section>
-          <section>
-            <h3>What a robot should decide</h3>
-            <p>In my research on autonomous mobility and mobile robots, I ask what a system should decide on its own and when it should ask for human help. On uneven ground, those decisions can be as concrete as choosing a route, slowing down, or stopping. I want the people who rely on the robot to understand why it made those choices.</p>
-          </section>
-          <details class="artwork-translation" lang="ko">
-            <summary>한국어 번역</summary>
-            <h3>말이 스스로 판단하는 것</h3>
-            <section>
-              <h4>기수와 말</h4>
-              <p>김홍도의 《장터길》에서 한 무리의 여행객이 굽은 산길을 돌아갑니다. 기수가 목적지를 정하면, 말은 지면 상태를 살피고 걸음을 조절하며 장애물을 피해 갈 길을 찾습니다. 저는 둘이 이렇게 판단을 나누는 모습에서 자율성의 한 원형을 봅니다. 말의 신경계가 감각과 움직임을 이어주는 방식은 종단간 학습을 생각할 때 좋은 비유가 됩니다.</p>
-            </section>
-            <section>
-              <h4>아이디어가 실현되는 조건</h4>
-              <p>재료나 인프라, 자금이 부족하면 좋은 설계도 수년간 보류될 수 있습니다. 여건이 달라지면 익숙한 아이디어가 새로운 환경에서 실용적인 해법이 되기도 합니다. 옛사람들이 어떻게 이동했는지 살펴보면, 오늘날 우리가 놓치기 쉬운 접근법을 발견하고 그 방식이 당시 사람들에게 왜 유용했는지 이해할 수 있습니다.</p>
-            </section>
-            <section>
-              <h4>로봇은 무엇을 판단해야 할까</h4>
-              <p>자율주행 모빌리티와 이동 로봇을 연구하며, 시스템이 무엇을 스스로 결정하고 언제 사람에게 도움을 요청해야 하는지 묻습니다. 고르지 않은 지면에서는 어느 길로 갈지, 언제 속도를 줄일지, 언제 멈출지 같은 구체적인 판단이 필요합니다. 저는 로봇에 의지하는 사람들이 그 판단의 이유를 이해할 수 있기를 바랍니다.</p>
-            </section>
-          </details>
+          <p>In Kim Hong-do’s <i>Market Road</i>, riders and their horses round a bend in the hills. The riders choose where to go, but the horses read the ground, set the pace, and find a way past whatever lies on the path. I see an early form of autonomy in that shared work.</p>
+          <p>What stays with me is how little the horse needs. It has no map and no instruments. Its own eyes, ears, and legs are enough, and the judgment happens inside the animal, one step at a time. I work toward the same kind of autonomy: vehicles and robots that move well without expensive sensors or a high-performance computer, with low-cost sensors and embedded intelligence doing that work instead.</p>
+          <p>The title matters to me as well. A market is where something has to prove it is worth paying for, and autonomy has to pass the same test. It reaches people only when it is affordable enough to build and sell, so I check each method in simulation and then on real vehicles and robots, where cost and reliability both have to hold up.</p>
         </div>
       </article>
     </div>
