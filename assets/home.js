@@ -11,6 +11,20 @@ function makeLink(label, url, className) {
   return link;
 }
 
+// Profile text may contain [label](https://address) to make part of a sentence a link.
+function fillLinkedText(node, text) {
+  const source = text ?? '';
+  const pattern = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g;
+  const parts = [];
+  let cursor = 0;
+  for (const match of source.matchAll(pattern)) {
+    parts.push(source.slice(cursor, match.index), makeLink(match[1], match[2], 'inline-link'));
+    cursor = match.index + match[0].length;
+  }
+  parts.push(source.slice(cursor));
+  node.replaceChildren(...parts);
+}
+
 async function readContent(path) {
   const response = await fetch(path, { cache: 'no-cache' });
   if (!response.ok) throw new Error(`Unable to load ${path}`);
@@ -94,8 +108,8 @@ function showProfile(profile) {
   }
 
   showPortrait(photo, profile.name);
-  document.querySelector('#profile-lead').textContent = profile.introduction;
-  document.querySelector('#profile-bio').textContent = profile.bio;
+  fillLinkedText(document.querySelector('#profile-lead'), profile.introduction);
+  fillLinkedText(document.querySelector('#profile-bio'), profile.bio);
   fillTimeline('education', profile.education);
   fillTimeline('experience', profile.experience);
   fillTimeline('talk-list', profile.talks);
