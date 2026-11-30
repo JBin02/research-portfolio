@@ -1,0 +1,173 @@
+/* Project pages laid out from story blocks (assets/project.js), their charts (assets/timeseries.js)
+   and the L-car simulation (assets/lcar-sim.js). */
+
+/* ---- Title block: full title, people, affiliation, venue, quick links ---- */
+.detail-byline { margin-top: 1.05rem; }
+.detail-subtitle { max-width: 44ch; color: var(--ink); font-size: clamp(1.12rem, 2vw, 1.42rem); font-weight: 650; line-height: 1.3; letter-spacing: -.016em; }
+.detail-people { margin-top: .7rem; font-size: 1rem; font-weight: 600; }
+.detail-people sup, .detail-affiliation sup { color: #e9b872; font-size: .68em; }
+.detail-people sup { margin-left: .14em; }
+.detail-affiliation { color: var(--muted); font-size: .92rem; }
+.detail-affiliation sup { margin-right: .28em; }
+.detail-venue { margin-top: .45rem; color: #e9b872; font-size: .95rem; font-weight: 600; }
+.detail-byline .pill-row { margin-top: .85rem; }
+
+/* A cover made for this page is shown whole rather than cropped to a band. */
+.detail-figure picture { display: block; }
+.detail-figure.is-whole img { height: auto; object-fit: contain; }
+
+/* ---- Sections ---- */
+.detail-body.is-story { grid-template-columns: minmax(138px, .78fr) minmax(0, 4fr); gap: clamp(1.4rem, 4vw, 3.2rem); }
+.detail-body.is-story .detail-content { min-width: 0; }
+.story-section > * + * { margin-top: 1.05rem; }
+.story-section > h2 + * { margin-top: .55rem; }
+.story-text p + p { margin-top: .6rem; }
+.detail-section .story-note { color: var(--muted); font-size: .86rem; }
+.detail-section .inline-link { color: #e9b872; font-weight: 600; text-decoration-color: #e9b87288; }
+
+/* ---- Figures and galleries ---- */
+.story-figure { margin-inline: 0; }
+.story-figure > img, .story-gallery img, .story-parts img {
+  display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--page);
+}
+.story-figure figcaption, .story-gallery figcaption { margin-top: .45rem; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+.story-figure figcaption strong, .story-gallery figcaption strong, .story-video figcaption strong { display: block; color: var(--ink); font-size: .93rem; font-weight: 650; }
+.story-figure.is-diagram, .story-figure.is-chart, .story-figure.is-simulation {
+  padding: .9rem; border: 1px solid var(--line); border-radius: 10px; background: #272522;
+}
+.story-figure.is-diagram img { display: block; width: 100%; min-width: 660px; height: auto; }
+.story-scroll { overflow-x: auto; }
+.story-swipe { display: none; }
+.story-figure.is-medium, .story-gallery-block.is-medium { max-width: 43rem; }
+.story-gallery { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: .8rem; }
+.story-gallery figure { min-width: 0; }
+.story-gallery.is-tight { gap: .5rem; }
+.story-gallery-block .story-note { margin-top: .5rem; }
+
+/* ---- Facts, parts, formulas, lists ---- */
+.story-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); gap: .55rem; }
+.story-facts div, .story-part-list > li, .story-formulas div, .talk-cards li {
+  border: 1px solid var(--line); border-radius: 8px; background: #292824;
+}
+.story-facts div { padding: .58rem .75rem; }
+.story-facts dt { color: var(--muted); font-size: .8rem; }
+.story-facts dd { margin-top: .1rem; font-size: 1.06rem; font-weight: 680; }
+
+.story-parts { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: start; gap: 1rem; }
+.story-part-list { display: grid; gap: .5rem; padding: 0; list-style: none; }
+.story-part-list > li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .7rem; padding: .58rem .75rem; }
+.story-mark { display: grid; place-items: center; width: 1.72rem; height: 1.72rem; border-radius: 50%; background: #e9b872; color: #1d1c1a; font-size: .86rem; font-weight: 750; }
+.detail-section .story-part-kind { color: var(--muted); font-size: .8rem; }
+.story-part-list strong { display: block; color: var(--ink); font-size: 1rem; line-height: 1.3; }
+.story-part-list ul { margin-top: .18rem; padding: 0; list-style: none; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+
+.story-formulas { display: grid; gap: .5rem; }
+.story-formulas div { display: grid; grid-template-columns: minmax(9rem, .4fr) minmax(0, 1fr); align-items: baseline; gap: .15rem 1rem; padding: .55rem .8rem; }
+.story-formulas dt { color: var(--muted); font-size: .86rem; }
+.story-formulas dd { margin: 0; color: var(--ink); font-family: "Cambria Math", Cambria, Georgia, "Times New Roman", serif; font-size: 1.1rem; overflow-wrap: anywhere; }
+
+.story-steps { display: grid; gap: .55rem; padding-left: 1.3rem; color: var(--muted); }
+.story-steps strong, .story-columns strong { color: var(--ink); }
+.story-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.story-columns h3 { margin-top: 0; }
+.story-columns ol { display: grid; gap: .6rem; padding-left: 1.3rem; color: var(--muted); }
+.story-columns li p, .story-steps li p { font-size: .93rem; }
+
+/* ---- Video ---- */
+.story-videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.story-video { min-width: 0; margin: 0; }
+.story-video video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #111; }
+.story-video.is-landscape { grid-column: 1 / -1; }
+.story-video figcaption { margin-top: .45rem; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+
+/* ---- Talk and paper cards ---- */
+.talk-cards { display: grid; gap: .7rem; padding: 0; list-style: none; }
+.talk-cards li { display: grid; grid-template-columns: minmax(110px, 200px) minmax(0, 1fr); align-items: center; gap: 1rem; padding: .75rem; }
+.talk-cards li.is-plain { grid-template-columns: 1fr; padding: .85rem 1rem; }
+.talk-cards figure { margin: 0; }
+.talk-cards img { display: block; width: 100%; height: auto; aspect-ratio: 5 / 3; object-fit: cover; border-radius: 5px; }
+.talk-cards h3 { margin: 0; font-size: 1.04rem; line-height: 1.3; }
+.detail-section .talk-people { margin-top: .25rem; color: var(--ink); font-size: .92rem; }
+.detail-section .talk-venue { margin-top: .1rem; font-size: .88rem; }
+
+/* ---- Charts ---- */
+.chart-plots { position: relative; touch-action: pan-y; border-radius: 4px; }
+.chart-panel { margin: 0; }
+.chart-panel + .chart-panel { margin-top: .5rem; }
+.chart-panel figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .1rem 1rem; margin: 0; color: var(--ink); font-size: .86rem; font-weight: 650; }
+.chart-reference-key { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); font-size: .8rem; font-weight: 500; }
+.chart-reference-swatch { width: 1.3rem; border-top: 1px dashed #c8c0b4; }
+.chart-panel svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart-grid { stroke: #3b3833; }
+.chart-axis { stroke: #615b52; }
+.chart-tick { fill: #a39b8e; font-size: 11px; font-variant-numeric: tabular-nums; }
+.chart-line { fill: none; stroke: #1fb59c; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chart-reference { stroke: #c8c0b4; stroke-dasharray: 5 4; }
+.chart-cursor { stroke: #c8c0b4; }
+.chart-marker { fill: #1fb59c; stroke: #272522; stroke-width: 2; }
+.chart-tooltip { position: absolute; top: 4.9rem; z-index: 1; min-width: 9.6rem; padding: .42rem .6rem; border: 1px solid #615b52; border-radius: 7px; background: #1b1a18f5; font-size: .82rem; line-height: 1.5; pointer-events: none; }
+.detail-section .chart-tooltip p { margin: 0; max-width: none; }
+.chart-tooltip-time { font-variant-numeric: tabular-nums; }
+.chart-tooltip-row { display: flex; align-items: baseline; gap: .42rem; white-space: nowrap; }
+.chart-tooltip-row strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.chart-key { flex: none; align-self: center; width: .8rem; height: 2px; border-radius: 1px; background: #1fb59c; }
+.chart-table { margin-top: .6rem; color: var(--muted); font-size: .84rem; }
+.chart-table summary { width: fit-content; cursor: pointer; }
+.chart-table-scroll { max-height: 15rem; margin-top: .4rem; overflow: auto; }
+.chart-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.chart-table th, .chart-table td { padding: .26rem .55rem; border-bottom: 1px solid var(--line); text-align: right; }
+.chart-table th { position: sticky; top: 0; background: #272522; color: var(--ink); font-weight: 600; }
+.chart-table th:first-child, .chart-table td:first-child { text-align: left; }
+
+/* ---- L-car simulation ---- */
+/* The widget arranges itself by its own width, not the screen's. */
+.lcar-sim { display: grid; gap: .7rem; container-type: inline-size; }
+.lcar-sim-head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.lcar-sim-phases { display: flex; gap: .35rem; margin: 0; padding: 0; list-style: none; counter-reset: stage; }
+.lcar-sim-phases li { counter-increment: stage; padding: .18rem .7rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .84rem; font-weight: 650; line-height: 1.5; }
+.lcar-sim-phases li::before { content: counter(stage) "\00a0\00a0"; }
+.lcar-sim-phases li.is-active { border-color: #e9b872; background: #e9b8721f; color: #ffe1aa; }
+.detail-section .lcar-sim-status { flex: 1 1 15rem; max-width: none; font-size: .9rem; line-height: 1.4; }
+.lcar-sim-stage { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr); gap: .6rem; }
+.lcar-sim-view { position: relative; min-width: 0; margin: 0; }
+.lcar-sim-view canvas { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; }
+.lcar-sim-map canvas { aspect-ratio: 1.55; cursor: crosshair; }
+.lcar-sim-cam canvas { position: absolute; inset: 0; height: 100%; }
+.lcar-sim-view figcaption { position: absolute; top: .42rem; right: .6rem; margin: 0; color: #8f887c; font-size: .74rem; font-weight: 600; pointer-events: none; }
+.lcar-sim-readouts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; margin: 0; }
+.lcar-sim-readouts div { padding: .4rem .62rem; border: 1px solid var(--line); border-radius: 7px; background: #23221f; }
+.lcar-sim-readouts dt { color: var(--muted); font-size: .76rem; }
+.lcar-sim-readouts dd { margin: 0; color: var(--ink); font-size: .98rem; font-weight: 680; font-variant-numeric: tabular-nums; }
+.lcar-sim-readouts dd[data-state="stop"] { color: #f0897f; }
+.lcar-sim-readouts dd[data-state="slow"] { color: #e9b872; }
+.lcar-sim-readouts dd[data-state="clear"] { color: #7cc79a; }
+.lcar-sim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.lcar-sim-button { padding: .34rem .82rem; border: 1px solid #8c8272; border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: .86rem; font-weight: 600; line-height: 1.4; cursor: pointer; }
+.lcar-sim-button:hover:not(:disabled) { border-color: #e9b872; background: #e9b87214; color: #ffe1aa; }
+.lcar-sim-button:disabled { opacity: .45; cursor: default; }
+.lcar-sim-rate { display: inline-flex; align-items: center; gap: .4rem; margin-left: auto; color: var(--muted); font-size: .84rem; }
+.lcar-sim-rate select { padding: .24rem .4rem; border: 1px solid #8c8272; border-radius: 6px; background: #23221f; color: var(--ink); font: inherit; }
+
+@container (max-width: 620px) {
+  .lcar-sim-stage { grid-template-columns: minmax(0, 1fr); }
+  .lcar-sim-cam canvas { position: static; height: auto; aspect-ratio: 1.65; }
+}
+@container (max-width: 470px) {
+  .lcar-sim-cam canvas { aspect-ratio: 1.25; }
+  .lcar-sim-readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lcar-sim-rate { margin-left: 0; }
+}
+
+@media (max-width: 680px) {
+  .detail-body.is-story { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .story-gallery { grid-template-columns: repeat(var(--columns-small), minmax(0, 1fr)); }
+  .detail-section .story-swipe { display: block; margin-top: .4rem; color: #8f887c; font-size: .78rem; }
+  .story-parts, .story-columns { grid-template-columns: 1fr; }
+  .story-formulas div { grid-template-columns: 1fr; }
+  .talk-cards li { grid-template-columns: minmax(84px, 30%) minmax(0, 1fr); gap: .7rem; }
+}
+
+@media (max-width: 560px) {
+  .story-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .story-figure.is-diagram, .story-figure.is-chart, .story-figure.is-simulation { padding: .6rem; }
+}

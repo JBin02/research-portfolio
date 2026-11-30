@@ -5,6 +5,8 @@ function renderSkills(container, groups) {
     'C': 'c.svg',
     'C++': 'cplusplus.svg',
     'ROS 1/2': 'ros.svg',
+    'OpenCV': 'opencv.svg',
+    'PyTorch': 'pytorch.svg',
     'STM32': 'stmicroelectronics.svg',
     'Arduino': 'arduino.svg',
     'MATLAB': 'matlab.svg',
@@ -101,6 +103,9 @@ function renderSkills(container, groups) {
   });
 
   container.classList.add('skills-map');
+  // One column per group on wide screens; four groups fold to two rows of two instead of three and one.
+  container.style.setProperty('--skills-columns', Math.min(network.length, 5));
+  container.style.setProperty('--skills-columns-medium', network.length === 4 ? 2 : 3);
   container.replaceChildren(wiring, ...network.map(group => group.branch));
 
   function drawPath(pathData, className) {

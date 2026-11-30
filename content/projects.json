@@ -4,31 +4,518 @@
     "title": "Autonomous Sanitation Cart",
     "cardTitle": "Autonomous Sanitation Cart",
     "category": "Field robotics",
-    "organization": "IROVA × UT Austin",
+    "organization": "IROVA · Farmity · KMU (AMSL) · UT Austin",
+    "organizationLabel": "Collaboration",
     "period": "March 2026–present",
     "year": "2026",
-    "summary": "Worker following and autonomous return navigation through areas with weak GPS.",
-    "keywords": ["Sensor fusion", "EKF", "Dead reckoning", "Worker following"],
-    "lede": "An outdoor utility cart that carries equipment, tracks a sanitation worker, and uses wheel and inertial measurements to keep its position estimate usable on the return trip.",
-    "image": {
-      "src": "assets/sanitation.webp",
-      "alt": "Concept illustration of a compact autonomous utility cart on a campus path",
-      "caption": "Concept illustration of an outdoor utility cart."
+    "summary": "A cart that follows a street-cleaning worker and hauls the waste to the drop-off site and back on its own.",
+    "keywords": ["Person following", "Dual EKF", "Pure Pursuit", "Obstacle detection"],
+    "note": "Talk at UT Austin, Nov 2026 · field videos · interactive simulation",
+    "lede": "IROVA L-car follows a street-cleaning worker, remembers the way it came, and carries the collected waste to the drop-off site and back on its own, so the worker can keep cleaning.",
+    "image": { "src": "assets/lcar/cover.webp", "alt": "The IROVA L-car cart beside a drawing of the route it drives", "caption": "" },
+    "cover": {
+      "src": "assets/lcar/cover-wide.webp",
+      "size": [2320, 910],
+      "narrowSrc": "assets/lcar/cover.webp",
+      "narrowSize": [1600, 960],
+      "alt": "The IROVA L-car cart, and the route it drives in three stages: following the worker, returning to the drop-off site, and rejoining the worker.",
+      "caption": "The cart and its job: follow the worker and record the route, return along it to the drop-off site, then rejoin the worker."
     },
     "illustration": "cart",
-    "overview": "The cart has two navigation tasks in a street-cleaning workflow. It follows a worker and responds to obstacles during the work shift. For an autonomous return, it needs a position estimate that can handle changing satellite reception along campus paths.",
-    "approach": [
-      { "title": "Fuse three sources of motion data", "text": "An extended Kalman filter combines GPS, an inertial measurement unit, and wheel encoder odometry." },
-      { "title": "Adapt to GPS quality", "text": "A quality check selects GPS-guided navigation or dead reckoning for the return route." },
-      { "title": "Track the worker and nearby obstacles", "text": "LiDAR tracks the worker while a camera supports obstacle avoidance in real time." }
-    ],
-    "validation": "The team validated the system outdoors on the University of Texas at Austin campus. The project's public notes describe the deployment, and detailed tracking and localization measurements can be added when available.",
-    "results": null,
-    "publications": [
-      { "title": "IROVA SWIVO: A Street-Sweeper Worker–Following and Load-Carrying Assist Robot", "meta": "Jongbin Kim · Invited talk · Mechatronics and Vehicle Systems Laboratory, The University of Texas at Austin · February 2026", "url": "https://jbin02.github.io/#invited-talk--research-visit" }
-    ],
-    "video": { "title": "Campus trial footage", "url": null },
-    "sourceUrl": "https://jbin02.github.io/"
+    "heading": {
+      "subtitle": "IROVA L-car: A Person-Following Autonomous Cart for Street Sanitation",
+      "people": [{ "name": "Jongbin Kim", "mark": "1" }, { "name": "Junghyun Choi", "role": "advisor", "mark": "1" }],
+      "affiliations": [{ "mark": "1", "name": "Autonomous Mobility Systems Laboratory (AMSL), Keimyung University" }],
+      "venue": "Presented at The University of Texas at Austin · November 12, 2026",
+      "actions": [
+        { "label": "Field videos", "href": "#field-test" },
+        { "label": "Simulation", "href": "#simulation" },
+        { "label": "System", "href": "#platform" },
+        { "label": "Talks", "href": "#talks" }
+      ]
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "A street-cleaning worker has to carry the collected waste to the drop-off site by hand, and each trip there and back is time away from cleaning. IROVA L-car takes over that transport job.",
+              "The work runs in three stages. While the worker cleans, the cart follows about 1.6 m behind and records the route it drives. When it is full, it retraces that route to the drop-off site on its own. After unloading, it drives the route forward again and rejoins the worker at the collection point."
+            ]
+          },
+          {
+            "type": "gallery",
+            "columns": 3,
+            "columnsSmall": 1,
+            "caption": "Concept illustrations of the three stages, from the talk.",
+            "items": [
+              {
+                "src": "assets/lcar/concept-1-follow.webp",
+                "size": [840, 840],
+                "alt": "Concept illustration: a street-cleaning worker sweeps leaves while the cart follows behind",
+                "title": "1 · Following the worker",
+                "text": "The cart follows the worker and records the collection route."
+              },
+              {
+                "src": "assets/lcar/concept-2-deliver.webp",
+                "size": [840, 840],
+                "alt": "Concept illustration: the loaded cart drives away along the street on its own",
+                "title": "2 · Delivering the load",
+                "text": "The loaded cart retraces the route to the drop-off site on its own."
+              },
+              {
+                "src": "assets/lcar/concept-3-return.webp",
+                "size": [840, 840],
+                "alt": "Concept illustration: the empty cart leaves the drop-off site",
+                "title": "3 · Returning to work",
+                "text": "After unloading, the cart returns to the collection point."
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "The project is a collaboration of IROVA, Farmity, the Autonomous Mobility Systems Laboratory (AMSL) at Keimyung University, and The University of Texas at Austin. This page follows the talk I gave at UT Austin on November 12, 2026."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "platform",
+        "title": "Platform",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The cart is a differential drive. Each rear wheel has its own 250 W BLDC hub motor, and the front wheels are free-turning casters. A Jetson Orin NX takes in every sensor and runs localization, path following and image recognition under ROS 2 Humble. It sends speed and yaw-rate references to an STM32F7 controller, which drives the two motors."
+            ]
+          },
+          {
+            "type": "parts",
+            "image": {
+              "src": "assets/lcar/hardware.webp",
+              "size": [1040, 1180],
+              "alt": "The L-car: a low platform cart with a handle mast, numbered 1 to 5 at the LiDAR, depth camera, GNSS and IMU unit, onboard computer and a hub motor"
+            },
+            "items": [
+              {
+                "mark": "1",
+                "kind": "2D LiDAR",
+                "name": "Slamtec RPLIDAR S3",
+                "details": ["40 m range, 32,000 samples/s", "Finds the worker to follow"]
+              },
+              {
+                "mark": "2",
+                "kind": "Depth camera",
+                "name": "Orbbec Gemini 336L",
+                "details": ["0.25–6 m optimal range, depth 1280 × 800 at 30 fps", "Sees what is ahead on the route"]
+              },
+              {
+                "mark": "3",
+                "kind": "GNSS / IMU",
+                "name": "Fitogether RTK-GT",
+                "details": ["RTK GNSS at up to 10 Hz, 9-DOF IMU", "Absolute position at centimetre level"]
+              },
+              {
+                "mark": "4",
+                "kind": "Onboard computer",
+                "name": "NVIDIA Jetson Orin NX",
+                "details": ["JetPack 6.2, Ubuntu 22.04, ROS 2 Humble", "Localization, path following, image recognition"]
+              },
+              {
+                "mark": "5",
+                "kind": "Drive",
+                "name": "Two 250 W BLDC hub motors",
+                "details": ["Rear wheels driven separately", "Free-turning casters in front"]
+              }
+            ]
+          },
+          {
+            "type": "facts",
+            "items": [
+              { "label": "Weight", "value": "13 kg" },
+              { "label": "Battery", "value": "48 V, 10 Ah" },
+              { "label": "Encoders", "value": "16,384 counts" },
+              { "label": "Motor controller", "value": "STM32F7" }
+            ]
+          },
+          {
+            "src": "assets/lcar/diagram-system.svg",
+            "size": [840, 462],
+            "alt": "Block diagram: sensors feed localization, route recording, path following and obstacle detection on the Jetson Orin NX; the STM32F7 controller runs person following and wheel control and drives two hub motors.",
+            "type": "figure",
+            "frame": "diagram",
+            "caption": "Who does what. In follow mode the STM32F7 follows the worker with the LiDAR while the Jetson localizes and records the route. For the return and the rejoin, the Jetson drives the recorded route and sends speed and yaw-rate commands at 20 Hz."
+          }
+        ]
+      },
+      {
+        "id": "following",
+        "title": "Person following",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The worker is found with the 2D LiDAR alone, in five steps. The scan is cut to the points within ±90° of straight ahead. Points within 10 cm of each other are grouped into clusters. Clusters shorter than 10 cm are dropped as noise. The cluster nearest the cart becomes the target. Last, the cart checks that nothing else is within 70 cm of itself or 60 cm of the target, and only then starts to follow."
+            ]
+          },
+          {
+            "type": "gallery",
+            "columns": 5,
+            "columnsSmall": 3,
+            "frame": "tight",
+            "caption": "LiDAR scans at each step. In step 4 the target is circled in blue. In step 5 the shaded discs are the check zones around the target and the cart, and objects inside them are circled in red.",
+            "items": [
+              {
+                "src": "assets/lcar/lidar-1-scan.webp",
+                "size": [400, 400],
+                "alt": "LiDAR scan: raw points around the cart",
+                "title": "1 · Scan"
+              },
+              {
+                "src": "assets/lcar/lidar-2-group.webp",
+                "size": [400, 400],
+                "alt": "LiDAR scan: points coloured by cluster",
+                "title": "2 · Group"
+              },
+              {
+                "src": "assets/lcar/lidar-3-filter.webp",
+                "size": [400, 400],
+                "alt": "LiDAR scan: small clusters removed",
+                "title": "3 · Filter"
+              },
+              {
+                "src": "assets/lcar/lidar-4-target.webp",
+                "size": [400, 400],
+                "alt": "LiDAR scan: the nearest cluster ahead circled as the target",
+                "title": "4 · Target"
+              },
+              {
+                "src": "assets/lcar/lidar-5-obstacle.webp",
+                "size": [400, 400],
+                "alt": "LiDAR scan: check zones drawn around the target and the cart",
+                "title": "5 · Obstacle check"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "The target’s range and bearing are held at 1.6 m and 0° by a cascade of position, velocity and current control. A P position controller turns the two errors into speed and yaw-rate references. PI velocity loops track them, with the wheel encoders feeding back the speed and the gyro the yaw rate, and their output goes through current control to the two wheels. Because the bearing reference is zero, the cart heads straight for the worker instead of retracing their footsteps, which responds faster and feels less uneasy for the person in front."
+            ]
+          },
+          {
+            "src": "assets/lcar/diagram-following.svg",
+            "size": [840, 268],
+            "alt": "Control diagram: LiDAR person detection, a reference of 1.6 m and 0 degrees, P position control, PI velocity control with encoder and gyro feedback, current control, motors and cart.",
+            "type": "figure",
+            "frame": "diagram"
+          },
+          {
+            "type": "chart",
+            "data": "content/lcar-following.json",
+            "label": "Following run: distance to the worker and cart speed over 155 seconds",
+            "xLabel": "Time (s)",
+            "xTicks": [0, 20, 40, 60, 80, 100, 120, 140, 160],
+            "tableStep": 10,
+            "panels": [
+              {
+                "key": "gap",
+                "title": "Distance to the worker",
+                "short": "distance",
+                "unit": "m",
+                "ticks": [0, 0.5, 1, 1.5, 2],
+                "reference": { "value": 1.6, "label": "1.6 m target" }
+              },
+              { "key": "speed", "title": "Cart speed", "short": "speed", "unit": "m/s", "ticks": [0, 0.3, 0.6, 0.9, 1.2] }
+            ],
+            "caption": "Field data from a following run. The distance stays near 1.6 m, and the cart speeds up when the worker pulls away and slows when they come closer."
+          }
+        ]
+      },
+      {
+        "id": "localization",
+        "title": "Localization and route recording",
+        "short": "Localization",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "To drive the route again, the cart needs its position and heading on a map. Encoders, IMU, RTK-GNSS and magnetometer are fused in two extended Kalman filters. Wheel odometry and the gyro, integrated over time, give a smooth relative pose (EKF-local), but wheel slip and gyro drift make it wander over a long run. RTK-GNSS corrects that (EKF-global): fixes are converted to local east–north coordinates and used only when their estimated horizontal error is below 0.5 m. The heading comes from whichever of three sources suits the moment: GNSS Doppler, position change, or the magnetometer."
+            ]
+          },
+          {
+            "src": "assets/lcar/diagram-localization.svg",
+            "size": [840, 372],
+            "alt": "Block diagram: encoder, IMU, RTK-GPS and magnetometer are processed into speed, yaw rate, local position and heading; EKF-local and EKF-global output x, y and heading in the map frame.",
+            "type": "figure",
+            "frame": "diagram"
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "Recording is triggered by distance, not time. Each time the encoders add up another 0.1 m, the time, position and yaw are saved as a waypoint. No points pile up while the cart stands still, and they end up evenly spaced along the route."
+            ]
+          },
+          {
+            "src": "assets/lcar/route-gnss-ekf.webp",
+            "size": [1500, 751],
+            "alt": "Plot of one run in east and north metres: the raw GNSS path and the EKF path lie on top of each other around a loop of about 120 m.",
+            "type": "figure",
+            "frame": "plain",
+            "measure": "medium",
+            "caption": "Field data: raw GNSS (green) against the EKF path (blue) over one run."
+          },
+          {
+            "type": "gallery",
+            "columns": 2,
+            "columnsSmall": 2,
+            "measure": "medium",
+            "items": [
+              {
+                "src": "assets/lcar/route-zoom-straight.webp",
+                "size": [760, 752],
+                "alt": "Close-up of the straight: the GNSS trace wobbles around the smooth EKF path",
+                "title": "On the straight",
+                "text": "The GNSS shows about 10 cm of noise; the EKF path is smooth."
+              },
+              {
+                "src": "assets/lcar/route-zoom-end.webp",
+                "size": [760, 743],
+                "alt": "Close-up near the end point: the GNSS trace sits beside the EKF path",
+                "title": "Near the end point",
+                "text": "The GNSS is offset by about 15 cm while the cart is stopped; the EKF path continues without a break."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "path-following",
+        "title": "Path following",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The recorded waypoints are followed with Pure Pursuit. The current pose is projected onto the route, a target is picked one lookahead distance L_d ahead, and the bearing α to that target sets the yaw rate. For the return trip the same algorithm runs on the waypoints in reverse order."
+            ]
+          },
+          {
+            "src": "assets/lcar/diagram-pursuit.svg",
+            "size": [840, 452],
+            "alt": "Diagram: the recorded route and current pose go into Pure Pursuit, whose motion command goes to the STM32F7 at 20 Hz; below, the cart, its heading, the lookahead target on the route, the distance L d and the bearing alpha.",
+            "type": "figure",
+            "frame": "diagram"
+          },
+          {
+            "type": "formulas",
+            "items": [
+              { "label": "Bearing to the target", "formula": "α = atan2(y_t − y, x_t − x) − ψ" },
+              { "label": "Adaptive lookahead", "formula": "L_d = clip(L_0 + k_v · v_{plan}, L_{min}, L_{max})" },
+              { "label": "Yaw-rate command", "formula": "ω = 2 v sin α / L_d" }
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "The speed is limited by the route’s curvature, the distance left to the goal and the distance to an obstacle, and it changes within an acceleration limit. The lookahead grows with speed and shrinks on tight curves: the cart looks far ahead when it is fast and close ahead when it turns, so it runs straight without wobbling and cuts corners less. Speed and yaw-rate commands go to the STM32 over UART at 20 Hz, and as the cart moves, localization closes the loop with a new pose at 30 Hz."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "simulation",
+        "title": "Simulation",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The simulation runs the three stages on a route the cart recorded. Follow mode holds 1.6 m with the P controller and saves a waypoint every 0.1 m. Route driving uses Pure Pursuit with the adaptive lookahead, a curvature-limited speed, a turn on the spot when the target is behind, and the camera corridor that slows the cart from 4 m and stops it within 2 m. Click the route view, or press Send a pedestrian during a drive, to put someone in the way."
+            ]
+          },
+          {
+            "type": "simulation",
+            "route": "content/lcar-route.json",
+            "caption": "A simplified kinematic model for illustration, not the cart software. The worker walks a route recorded by the real cart."
+          }
+        ]
+      },
+      {
+        "id": "obstacles",
+        "title": "Obstacle response",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "While it drives the route, the cart watches for people and vehicles with the depth camera, in four steps. The camera delivers a colour image and a depth image at 640 × 480 and 10 Hz. A COCO-pretrained YOLOv5s model, run on the Jetson with TensorRT (FP16), detects six classes at a confidence of 0.45 or more: person, bicycle, car, motorcycle, bus and truck. The median depth inside each box is the distance, and the box centre and the camera intrinsics give the position in the cart frame."
+            ]
+          },
+          {
+            "type": "gallery",
+            "columns": 2,
+            "columnsSmall": 1,
+            "items": [
+              {
+                "src": "assets/lcar/detect-1-rgb.webp",
+                "size": [686, 517],
+                "alt": "Camera image from the cart: a person walks toward it on a tree-lined walkway",
+                "title": "1 · RGB image"
+              },
+              {
+                "src": "assets/lcar/detect-2-yolo.webp",
+                "size": [686, 517],
+                "alt": "The same image with two people boxed and labelled person 0.87 and person 0.85",
+                "title": "2 · YOLO detection"
+              },
+              {
+                "src": "assets/lcar/detect-3-depth.webp",
+                "size": [777, 509],
+                "alt": "Depth image with the nearer person boxed and labelled d = 4.55 m, the median depth in the box",
+                "title": "3 · Depth to distance"
+              },
+              {
+                "src": "assets/lcar/detect-4-zones.webp",
+                "size": [891, 443],
+                "alt": "Top view of the corridor ahead of the cart: stop zone to 2 m, slow zone to 4 m, clear beyond; a person approaches from 4.6 m to 1.3 m",
+                "title": "4 · Position to slow or stop"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "Only objects inside a corridor ±0.7 m wide along the driving direction count. Beyond 4 m the cart drives normally, between 4 m and 2 m it slows in proportion to the distance, within 2 m it stops, and it starts again when the corridor is clear. In the field data above, a person walks toward the cart from 4.6 m to 1.3 m and the state goes from clear to slow to stop. At the time of the talk the cart always stopped and did not steer around obstacles; avoidance is the next step."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "field-test",
+        "title": "Field test",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": ["The functions were tested on a campus walkway about 120 m long, in the same three stages as the real work."]
+          },
+          {
+            "type": "videos",
+            "items": [
+              {
+                "src": "assets/lcar/following.mp4",
+                "poster": "assets/lcar/following-poster.webp",
+                "size": [480, 854],
+                "shape": "portrait",
+                "title": "1 · Following",
+                "text": "The cart follows about 1.6 m behind and records the route. It stops when the worker stops and moves again when they walk."
+              },
+              {
+                "src": "assets/lcar/return.mp4",
+                "poster": "assets/lcar/return-poster.webp",
+                "size": [480, 854],
+                "shape": "portrait",
+                "title": "2 · Return",
+                "text": "The cart retraces the recorded route in reverse and drives to the drop-off site on its own."
+              },
+              {
+                "src": "assets/lcar/rejoin.mp4",
+                "poster": "assets/lcar/rejoin-poster.webp",
+                "size": [480, 854],
+                "shape": "portrait",
+                "title": "3 · Rejoin",
+                "text": "The empty cart drives the same route forward and comes back to the worker at the collection point."
+              },
+              {
+                "src": "assets/lcar/obstacle.mp4",
+                "poster": "assets/lcar/obstacle-poster.webp",
+                "size": [960, 540],
+                "shape": "landscape",
+                "title": "Return, continued",
+                "text": "When a pedestrian appears ahead, the cart slows down and stops, and starts again once they pass."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "results",
+        "title": "Results and next steps",
+        "short": "Results",
+        "blocks": [
+          {
+            "type": "columns",
+            "columns": [
+              {
+                "title": "Verified in the field",
+                "items": [
+                  { "title": "Person following", "text": "The worker is detected with the 2D LiDAR and followed at a set distance." },
+                  {
+                    "title": "Localization and route recording",
+                    "text": "The pose comes from dual-EKF fusion of RTK-GNSS, IMU and wheel encoders, and the route is stored every 0.1 m."
+                  },
+                  { "title": "Autonomous return and rejoin", "text": "The recorded route is retraced with Pure Pursuit." },
+                  {
+                    "title": "Obstacle response",
+                    "text": "People and vehicles are detected with the depth camera; the cart slows from 4 m, stops within 2 m and resumes when clear."
+                  }
+                ]
+              },
+              {
+                "title": "Planned for year three",
+                "items": [
+                  {
+                    "title": "Adaptive stop and avoidance with a VLA model",
+                    "text": "The stop-only response becomes a wait, pass or detour decision made from scene understanding."
+                  },
+                  {
+                    "title": "MPC-based path tracking",
+                    "text": "Pure Pursuit is geometric, with no constraints or prediction, and cuts corners on tight curves; it will be compared with MPC under kinematic constraints."
+                  },
+                  {
+                    "title": "Suspension and chassis revision",
+                    "text": "In the test a wheel lifted and slipped, which corrupted the odometry for 15 s and caused a 4.6 m correction jump."
+                  },
+                  {
+                    "title": "Slip-aware localization",
+                    "text": "An encoder–gyro consistency check and gated GNSS re-acceptance will remove correction jumps; GNSS was unavailable for 10 % of the run."
+                  },
+                  {
+                    "title": "Perception fine-tuning",
+                    "text": "The COCO-pretrained YOLO will be fine-tuned on sanitation scenes, and static obstacles added with a depth-geometry mode."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "talks",
+        "title": "Talks",
+        "blocks": [
+          {
+            "type": "talks",
+            "items": [
+              {
+                "title": "IROVA L-car: A Person-Following Autonomous Cart for Street Sanitation",
+                "people": "Jongbin Kim (advisor: Junghyun Choi)",
+                "venue": "The University of Texas at Austin · November 12, 2026",
+                "image": { "src": "assets/lcar/cover.webp", "size": [1600, 960], "alt": "" },
+                "links": [{ "label": "Field videos", "url": "#field-test" }, { "label": "Simulation", "url": "#simulation" }]
+              },
+              {
+                "title": "IROVA SWIVO: A Street-Sweeper Worker–Following and Load-Carrying Assist Robot",
+                "people": "Jongbin Kim",
+                "venue": "Invited talk and research visit · Mechatronics and Vehicle Systems Laboratory, The University of Texas at Austin · February 2026",
+                "links": [{ "label": "Talk notes", "url": "https://jbin02.github.io/#invited-talk--research-visit" }]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "footprint-following",

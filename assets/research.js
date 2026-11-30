@@ -70,6 +70,7 @@
     if (summary) body.append(element('p', 'research-row-summary', summary));
     const credit = [project.organization, project.year].filter(Boolean).join(' · ');
     if (credit) body.append(element('p', 'research-row-meta', credit));
+    if (project.note) body.append(element('p', 'research-row-note', project.note));
 
     link.append(projectMedia(project), body);
     item.append(link);

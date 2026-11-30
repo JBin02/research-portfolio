@@ -38,7 +38,29 @@ function fillTimeline(id, entries) {
     const copy = element('div');
     const title = entry.url ? makeLink(entry.title, entry.url) : element('strong', '', entry.title);
     copy.append(title, element('p', '', entry.description));
+    if (entry.links?.length) {
+      const pills = element('div', 'pill-row');
+      for (const link of entry.links) pills.append(makeLink(link.label, link.url, 'pill'));
+      copy.append(pills);
+    }
     item.append(element('span', '', entry.period), copy);
+    // An entry with a picture shows it at the side; it opens the same page as the title.
+    if (entry.image?.src) {
+      const thumb = element(entry.url ? 'a' : 'span', 'timeline-thumb');
+      if (entry.url) {
+        thumb.setAttribute('href', entry.url);
+        thumb.tabIndex = -1;
+        thumb.setAttribute('aria-hidden', 'true');
+      }
+      const picture = new Image(320, 192);
+      picture.alt = entry.url ? '' : entry.image.alt || '';
+      picture.loading = 'lazy';
+      picture.decoding = 'async';
+      picture.src = entry.image.src;
+      thumb.append(picture);
+      copy.classList.add('has-thumb');
+      copy.append(thumb);
+    }
     timeline.append(item);
   }
 }
@@ -183,7 +205,7 @@ function showProjects(projects) {
 }
 
 const portfolioContentReady = Promise.all([
-  readContent('content/profile.json?v=6').then(showProfile).catch(() => {
+  readContent('content/profile.json?v=7').then(showProfile).catch(() => {
     document.querySelector('#profile-bio').textContent = 'The full profile could not be loaded. Refresh to try again.';
   }),
   readContent('content/projects.json').then(showProjects).catch(() => {

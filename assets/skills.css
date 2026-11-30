@@ -1,16 +1,18 @@
 .skills-block { margin-top: 1.25rem; }
 
+/* The frame is a soft rounded panel; the wiring above the groups keeps its own shape. */
 .skills-map {
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--skills-columns, 4), minmax(0, 1fr));
   align-items: start;
   gap: 1.05rem;
   margin-top: .72rem;
-  padding: .48rem .95rem 1.16rem;
-  background: radial-gradient(ellipse at 50% 0, #9b795b15, transparent 70%), #292824;
-  box-shadow: inset 0 0 0 1px #6b605156;
+  padding: .62rem 1.3rem 1.3rem;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 50% 0, #9b795b1c, transparent 72%), #292824;
+  box-shadow: inset 0 0 0 1px #6b60513b;
 }
 
 .skills-wiring {
@@ -126,16 +128,16 @@
 }
 .skills-nodes .is-skill-active .skills-label { color: #ffe1aa; transform: translateX(.18rem); }
 
-@media (max-width: 1070px) {
-  .skills-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .skills-map { grid-template-columns: repeat(var(--skills-columns-medium, 3), minmax(0, 1fr)); }
 }
 
 @media (max-width: 700px) {
-  .skills-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .skills-map { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 16px; }
 }
 
 @media (max-width: 560px) {
-  .skills-map { grid-template-columns: 1fr; gap: .62rem; padding-left: .6rem; }
+  .skills-map { grid-template-columns: 1fr; gap: .62rem; padding-inline: .75rem; }
   .skills-group { padding-top: .55rem; }
   .skills-hub { top: 1.25rem; }
   .skills-group h4 { min-height: 2rem; }
