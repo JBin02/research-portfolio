@@ -1,30 +1,20 @@
 (() => {
   const sequence = document.getElementById('mobility-sequence');
   const stage = sequence?.querySelector('#mobility-stage');
+  const artwork = stage?.querySelector('.mobility-artwork');
   const identity = stage?.querySelector('.hero-inner');
-  if (!identity || !window.matchMedia || !window.requestAnimationFrame) return;
+  if (!artwork || !identity || !window.matchMedia || !window.requestAnimationFrame) return;
 
-  const eraMarkers = {
-    horse: sequence.querySelector('[data-mobility-era="horse"]'),
-    carriage: sequence.querySelector('[data-mobility-era="carriage"]'),
-    motor: sequence.querySelector('[data-mobility-era="motor"]'),
-    autonomous: sequence.querySelector('[data-mobility-era="autonomous"]'),
-  };
-  if (Object.values(eraMarkers).some(marker => !marker)) return;
-
+  const cue = sequence.querySelector('.mobility-cue');
+  const header = document.querySelector('.site-header');
   const properties = [
-    '--early-opacity', '--carriage-opacity', '--motor-opacity', '--auto-opacity', '--scene-pan', '--title-y',
-    '--title-opacity', '--waypoints-opacity', '--waypoints-dash', '--ending-opacity',
+    '--carriage-opacity', '--motor-opacity', '--ordinary-opacity', '--title-y', '--title-opacity',
+    '--modern-solid', '--modern-edge', '--environment-opacity', '--ending-opacity', '--cue-opacity',
   ];
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = window.matchMedia('(max-width: 680px)');
   let enabled = false;
   let frame = 0;
-  let needsMeasure = true;
-  let travel = 0;
-  let stickyTop = 0;
-  let panDistance = 0;
-  let titleDistance = 0;
-  let era;
 
   function clip(value) {
     return Math.max(0, Math.min(1, value));
@@ -33,15 +23,6 @@
   function ease(start, end, progress) {
     const amount = clip((progress - start) / (end - start));
     return amount * amount * (3 - 2 * amount);
-  }
-
-  function showEra(nextEra) {
-    if (era === nextEra) return;
-    for (const [key, marker] of Object.entries(eraMarkers)) {
-      if (key === nextEra) marker.setAttribute('aria-current', 'step');
-      else marker.removeAttribute('aria-current');
-    }
-    era = nextEra;
   }
 
   function hideIdentity(away) {
@@ -53,49 +34,37 @@
     frame = 0;
     if (!enabled) return;
 
-    const bounds = sequence.getBoundingClientRect();
-    if (needsMeasure) {
-      travel = bounds.height - stage.offsetHeight;
-      stickyTop = Number.parseFloat(window.getComputedStyle(stage).top) || 0;
-      panDistance = Math.min(28, stage.clientWidth * 0.025);
-      titleDistance = Math.min(54, stage.offsetHeight * 0.065);
-      needsMeasure = false;
-    }
-
-    const progress = travel > 0 ? clip((stickyTop - bounds.top) / travel) : 0;
-    const carriage = ease(0.15, 0.31, progress);
-    const motor = ease(0.39, 0.56, progress);
-    const autonomous = ease(0.64, 0.83, progress);
-    const titleFade = ease(0.04, 0.27, progress);
+    const bounds = stage.getBoundingClientRect();
+    const artBounds = artwork.getBoundingClientRect();
+    const headerHeight = header?.getBoundingClientRect().height ?? 0;
+    // Finish while the top of the autonomous car is still below the fixed navigation.
+    const visibleDistance = artBounds.top - bounds.top + artBounds.height * 0.53 - headerHeight - 18;
+    const scrollDistance = Math.min(bounds.height * (mobile.matches ? 0.49 : 0.62), Math.max(1, visibleDistance));
+    const progress = clip(-bounds.top / scrollDistance);
+    const titleFade = ease(0.03, 0.32, progress);
+    const titleDistance = Math.min(48, bounds.height * 0.06);
+    const cueFade = ease(0.02, 0.25, progress);
+    const modernEdge = -6 + 140 * ease(0.64, 1, progress);
     const values = [
-      carriage < 1 ? 1 : 0,
-      motor < 1 ? carriage : 0,
-      autonomous < 1 ? motor : 0,
-      autonomous,
-      `${-panDistance * ease(0.08, 0.89, progress)}px`,
+      ease(0.02, 0.30, progress),
+      ease(0.20, 0.50, progress),
+      ease(0.40, 0.66, progress),
       `${-titleDistance * titleFade}px`,
       1 - titleFade,
-      ease(0.73, 0.85, progress),
-      100 * (1 - ease(0.73, 0.91, progress)),
-      ease(0.85, 1, progress),
+      `${modernEdge - 28}%`,
+      `${modernEdge}%`,
+      ease(0.74, 1, progress),
+      0.16 * ease(0.88, 1, progress),
+      1 - cueFade,
     ];
     properties.forEach((name, index) => stage.style.setProperty(name, values[index]));
 
-    let nextEra = 'horse';
-    if (carriage >= 0.5) nextEra = 'carriage';
-    if (motor >= 0.5) nextEra = 'motor';
-    if (autonomous >= 0.5) nextEra = 'autonomous';
-    showEra(nextEra);
     hideIdentity(titleFade === 1);
+    cue?.toggleAttribute('inert', cueFade === 1);
   }
 
   function schedule() {
     if (enabled && !frame) frame = window.requestAnimationFrame(paint);
-  }
-
-  function measure() {
-    needsMeasure = true;
-    schedule();
   }
 
   function syncMotion() {
@@ -104,49 +73,48 @@
     enabled = nextEnabled;
     sequence.classList.toggle('mobility-enabled', enabled);
     if (enabled) {
-      measure();
+      schedule();
       return;
     }
     if (frame) window.cancelAnimationFrame(frame);
     frame = 0;
     properties.forEach(name => stage.style.removeProperty(name));
     hideIdentity(false);
-    showEra(null);
+    cue?.removeAttribute('inert');
   }
 
   window.addEventListener('scroll', schedule, { passive: true });
-  window.addEventListener('resize', measure, { passive: true });
-  window.visualViewport?.addEventListener('resize', measure, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  window.visualViewport?.addEventListener('resize', schedule, { passive: true });
   window.addEventListener('hashchange', schedule);
-  window.addEventListener('pageshow', measure);
+  window.addEventListener('pageshow', schedule);
 
   if (motion.addEventListener) motion.addEventListener('change', syncMotion);
   else motion.addListener(syncMotion);
 
   if (window.ResizeObserver) {
-    const observer = new window.ResizeObserver(measure);
-    observer.observe(sequence);
+    const observer = new window.ResizeObserver(schedule);
     observer.observe(stage);
   }
 
   syncMotion();
 
-  // Adding the sticky section changes the offset of downstream deep links.
+  // Content fetched above a deep link can move its target after native navigation.
   const initialHash = window.location.hash;
   const anchor = document.getElementById(initialHash.slice(1));
-  if (enabled && anchor && !sequence.contains(anchor) &&
+  const isHistoryRestore = window.performance?.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  if (!isHistoryRestore && anchor && !sequence.contains(anchor) &&
       (sequence.compareDocumentPosition(anchor) & Node.DOCUMENT_POSITION_FOLLOWING)) {
     const pendingAnchor = new AbortController();
     for (const event of ['wheel', 'pointerdown', 'keydown']) {
       window.addEventListener(event, () => pendingAnchor.abort(), { passive: true, signal: pendingAnchor.signal });
     }
     function alignAnchor() {
-      if (enabled && !pendingAnchor.signal.aborted && window.location.hash === initialHash) {
+      if (!pendingAnchor.signal.aborted && window.location.hash === initialHash) {
         anchor.scrollIntoView({ block: 'start', behavior: 'instant' });
         schedule();
       }
     }
-    window.requestAnimationFrame(alignAnchor);
     const ready = typeof portfolioContentReady !== 'undefined' ? portfolioContentReady : Promise.resolve();
     ready.then(() => {
       window.requestAnimationFrame(() => {

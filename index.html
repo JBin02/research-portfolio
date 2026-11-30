@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jongbin Kim studies automotive engineering at Keimyung University and works on autonomous mobility and robotics at AMSL.">
   <title>Jongbin Kim — Autonomous Mobility &amp; Robotics</title>
-  <link rel="stylesheet" href="assets/styles.css?v=6">
+  <link rel="stylesheet" href="assets/styles.css?v=7">
   <link rel="preload" href="assets/mobility-horse.webp" as="image">
   <script src="assets/site.js" defer></script>
   <script src="assets/home.js?v=4" defer></script>
-  <script src="assets/mobility.js" defer></script>
+  <script src="assets/mobility.js?v=2" defer></script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,22 +28,15 @@
 
   <main id="main">
     <section class="mobility-sequence" id="mobility-sequence" aria-labelledby="hero-title" aria-describedby="mobility-description">
-      <p class="visually-hidden" id="mobility-description">Four scenes follow travel from horseback to a horse-drawn carriage, an early automobile, and a modern autonomous research vehicle.</p>
+      <p class="visually-hidden" id="mobility-description">Kim Hong-do’s Market Road evolves from horseback travel to a carriage, an early motorcar, a modern passenger car, and finally a sensor-equipped autonomous vehicle. The mountain trail becomes a gravel road and then a city street.</p>
       <div class="hero mobility-stage" id="mobility-stage">
         <div class="mobility-scenes" aria-hidden="true">
-          <div class="mobility-layer mobility-horse"><div class="mobility-artwork"><img src="assets/mobility-horse.webp" alt="" width="1920" height="1073" fetchpriority="high"></div></div>
-          <div class="mobility-layer mobility-carriage"><div class="mobility-artwork"><img src="assets/mobility-carriage.webp" alt="" width="1920" height="1054" loading="eager" decoding="async" fetchpriority="low"></div></div>
-          <div class="mobility-layer mobility-motor"><div class="mobility-artwork"><img src="assets/mobility-motor.webp" alt="" width="1672" height="941" loading="eager" decoding="async" fetchpriority="low"></div></div>
-          <div class="mobility-layer mobility-auto">
-            <div class="mobility-artwork">
-              <img src="assets/mobility-autonomous.webp" alt="" width="1672" height="941" loading="eager" decoding="async" fetchpriority="low">
-              <svg class="mobility-sensing" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-                <path class="mobility-lane" pathLength="100" d="M592 866C438 879 300 892 93 901"/>
-                <path class="mobility-lane" pathLength="100" d="M550 829C410 831 281 840 80 861"/>
-                <path d="M926 347Q570 355 184 530M926 347Q553 426 228 675M926 347Q618 504 397 666" opacity=".66"/>
-                <circle cx="412" cy="883" r="5"/><circle cx="276" cy="893" r="4"/><circle cx="147" cy="899" r="4"/><circle cx="241" cy="844" r="4"/>
-              </svg>
-            </div>
+          <div class="mobility-artwork">
+            <img class="mobility-base" src="assets/mobility-horse.webp" alt="" width="1920" height="1073" fetchpriority="high">
+            <img class="mobility-patch mobility-carriage" src="assets/market-road-evolution.webp" alt="" width="1678" height="937" decoding="async" fetchpriority="low">
+            <img class="mobility-patch mobility-motor" src="assets/market-road-evolution.webp" alt="" width="1678" height="937" decoding="async" fetchpriority="low">
+            <img class="mobility-patch mobility-ordinary" src="assets/market-road-evolution.webp" alt="" width="1678" height="937" decoding="async" fetchpriority="low">
+            <img class="mobility-modern" src="assets/market-road-modern.webp" alt="" width="1678" height="937" decoding="async" fetchpriority="low">
           </div>
         </div>
         <div class="shell hero-inner">
@@ -57,22 +50,13 @@
             <li><a data-profile-link="scholar" href="https://scholar.google.com/citations?user=PV-HVREAAAAJ&amp;hl=ko"><img src="assets/google-scholar.ico" alt="" width="17" height="17">Google Scholar</a></li>
           </ul>
         </div>
-        <div class="shell mobility-timeline">
-          <p class="mobility-instruction">Scroll to follow the road</p>
-          <ol class="mobility-eras" aria-label="Eras of mobility">
-            <li data-mobility-era="horse" aria-current="step">Horseback</li>
-            <li data-mobility-era="carriage">Horse-drawn carriage</li>
-            <li data-mobility-era="motor">Early automobile</li>
-            <li data-mobility-era="autonomous">Autonomous vehicle</li>
-          </ol>
-        </div>
+        <a class="mobility-cue" href="#about" aria-label="Scroll to About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v21m-8-8 8 8 8-8"/></svg></a>
         <div class="mobility-ending" aria-hidden="true"></div>
       </div>
     </section>
 
     <div class="module-surface">
       <div class="shell modules">
-        <p class="mobility-credits">Opening artworks are <a href="https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=550&amp;schM=view&amp;searchId=search">Kim Hong-do’s <i>Market Road</i> · National Museum of Korea</a> (<a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1</a>) and <a href="https://www.clevelandart.org/art/1958.16">Constantin Guys’s <i>Carriage in the Bois de Boulogne</i> · Cleveland Museum of Art</a>. The automobile scenes are new illustrations.</p>
         <section class="module" id="about" aria-labelledby="about-title">
           <span id="profile" class="legacy-anchor" aria-hidden="true"></span>
           <div class="module-heading" data-reveal><h2 id="about-title">About</h2></div>
@@ -132,6 +116,7 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner"><small class="copyright">© 2026 <span data-name>Jongbin Kim</span></small><a class="text-link" id="contact-link" href="mailto:kjb121000@gmail.com">kjb121000@gmail.com</a></div>
+    <p class="shell mobility-credits">Opening artwork adapted from <a href="https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=550&amp;schM=view&amp;searchId=search">Kim Hong-do’s <i>Market Road</i> · National Museum of Korea</a> (<a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1</a>).</p>
   </footer>
   <noscript><p class="shell content-status">Enable JavaScript to view the research catalog and full profile.</p></noscript>
 </body>
