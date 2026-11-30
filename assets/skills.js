@@ -54,8 +54,12 @@ function renderSkills(container, groups) {
   wiring.setAttribute('class', 'skills-wiring');
   wiring.setAttribute('aria-hidden', 'true');
   wiring.setAttribute('focusable', 'false');
+  const signalLayer = document.createElementNS(svgNamespace, 'g');
+  const branchRoutes = new Map();
+  const hubRoutes = [];
+  let active = null;
 
-  const network = groups.map(group => {
+  const network = groups.map((group, groupIndex) => {
     const branch = document.createElement('section');
     branch.className = 'skills-group';
     const heading = document.createElement('h4');
@@ -70,11 +74,27 @@ function renderSkills(container, groups) {
     const nodes = group.items.map(skill => {
       const row = document.createElement('li');
       const badge = document.createElement('span');
+      const label = document.createElement('span');
       badge.className = 'skills-symbol';
       badge.append(drawSymbol(skill));
-      row.append(badge, document.createTextNode(skill));
+      label.className = 'skills-label';
+      label.textContent = skill;
+      row.append(badge, label);
       list.append(row);
-      return badge;
+      row.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse') return;
+        active?.row.classList.remove('is-skill-active');
+        active = { row, groupIndex };
+        row.classList.add('is-skill-active');
+        showSignal();
+      });
+      row.addEventListener('pointerleave', () => {
+        if (active?.row !== row) return;
+        row.classList.remove('is-skill-active');
+        active = null;
+        showSignal();
+      });
+      return { row, badge };
     });
     branch.append(hub, heading, list);
     return { branch, hub, nodes };
@@ -82,6 +102,38 @@ function renderSkills(container, groups) {
 
   container.classList.add('skills-map');
   container.replaceChildren(wiring, ...network.map(group => group.branch));
+
+  function drawPath(pathData, className) {
+    const path = document.createElementNS(svgNamespace, 'path');
+    path.setAttribute('d', pathData);
+    path.setAttribute('class', className);
+    return path;
+  }
+
+  function addSignal(route, reverse, delay) {
+    const trace = drawPath(route, 'skills-trace');
+    const pulse = drawPath(route, 'skills-signal');
+    pulse.setAttribute('pathLength', '100');
+    pulse.style.setProperty('--signal-delay', delay);
+    if (reverse) pulse.classList.add('is-signal-reversed');
+    signalLayer.append(trace, pulse);
+  }
+
+  function showSignal() {
+    signalLayer.replaceChildren();
+    for (const { hub } of network) hub.classList.remove('is-skill-source', 'is-skill-neighbor');
+    if (!active || !branchRoutes.has(active.row)) return;
+
+    const { row, groupIndex } = active;
+    addSignal(branchRoutes.get(row), true, '0s');
+    network[groupIndex].hub.classList.add('is-skill-source');
+    for (const { from, to, route } of hubRoutes) {
+      if (from !== groupIndex && to !== groupIndex) continue;
+      const reversed = to === groupIndex;
+      addSignal(route, reversed, '.55s');
+      network[reversed ? from : to].hub.classList.add('is-skill-neighbor');
+    }
+  }
 
   function connect() {
     const bounds = container.getBoundingClientRect();
@@ -96,21 +148,29 @@ function renderSkills(container, groups) {
     const hubs = network.map(({ hub }) => center(hub));
     const branches = [];
     const crossLinks = [];
+    hubRoutes.length = 0;
     let rowStart = 0;
+
+    function connectHubs(from, to, route) {
+      crossLinks.push(route);
+      hubRoutes.push({ from, to, route });
+    }
 
     hubs.forEach((hub, index) => {
       const { nodes } = network[index];
       const spine = hub.x - 13;
-      for (const badge of nodes) {
+      for (const { row, badge } of nodes) {
         const node = center(badge);
-        branches.push(`M ${hub.x} ${hub.y} Q ${spine} ${hub.y} ${spine} ${hub.y + 11} V ${node.y - 7} Q ${spine} ${node.y} ${node.x} ${node.y}`);
+        const route = `M ${hub.x} ${hub.y} Q ${spine} ${hub.y} ${spine} ${hub.y + 11} V ${node.y - 7} Q ${spine} ${node.y} ${node.x} ${node.y}`;
+        branches.push(route);
+        branchRoutes.set(row, route);
       }
 
       const previous = hubs[index - 1];
       if (!previous) return;
       if (Math.abs(previous.y - hub.y) < 3) {
         const bend = Math.min(26, (hub.x - previous.x) / 5);
-        crossLinks.push(`M ${previous.x} ${previous.y} C ${previous.x + bend} ${previous.y - 27} ${hub.x - bend} ${hub.y - 27} ${hub.x} ${hub.y}`);
+        connectHubs(index - 1, index, `M ${previous.x} ${previous.y} C ${previous.x + bend} ${previous.y - 27} ${hub.x - bend} ${hub.y - 27} ${hub.x} ${hub.y}`);
         if (index - rowStart > 1) {
           const adjacent = hubs[index - 2];
           crossLinks.push(`M ${adjacent.x} ${adjacent.y} C ${adjacent.x + 39} ${adjacent.y - 39} ${hub.x - 39} ${hub.y - 39} ${hub.x} ${hub.y}`);
@@ -118,17 +178,13 @@ function renderSkills(container, groups) {
       } else {
         const previousRow = hubs[rowStart];
         const rail = Math.min(previousRow.x, hub.x) - 24;
-        crossLinks.push(`M ${previousRow.x} ${previousRow.y} Q ${rail} ${previousRow.y} ${rail} ${previousRow.y + 17} V ${hub.y - 17} Q ${rail} ${hub.y} ${hub.x} ${hub.y}`);
+        connectHubs(rowStart, index, `M ${previousRow.x} ${previousRow.y} Q ${rail} ${previousRow.y} ${rail} ${previousRow.y + 17} V ${hub.y - 17} Q ${rail} ${hub.y} ${hub.x} ${hub.y}`);
         rowStart = index;
       }
     });
 
-    wiring.replaceChildren(...[crossLinks, branches].map((links, index) => {
-      const path = document.createElementNS(svgNamespace, 'path');
-      path.setAttribute('class', index ? 'skills-branches' : 'skills-crosslinks');
-      path.setAttribute('d', links.join(' '));
-      return path;
-    }));
+    wiring.replaceChildren(drawPath(crossLinks.join(' '), 'skills-crosslinks'), drawPath(branches.join(' '), 'skills-branches'), signalLayer);
+    showSignal();
   }
 
   connect();

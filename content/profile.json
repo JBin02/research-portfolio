@@ -1,7 +1,7 @@
 {
   "name": "Jongbin Kim",
   "initials": "JK",
-  "focusAreas": ["Autonomous Mobility", "Mobile Robotics", "Control", "Mechatronics"],
+  "focusAreas": ["Autonomous Mobility", "Mobile Robotics", "Control", "Embedded Systems"],
   "role": "Robotics researcher",
   "laboratory": "Autonomous Mobility Systems Laboratory",
   "laboratoryUrl": "",
@@ -23,7 +23,7 @@
   },
   "photo": {
     "src": "assets/jongbin-kim.jpg",
-    "alternateSrc": "assets/jongbin-kim-evening.webp?v=2",
+    "alternateSrc": "assets/jongbin-kim-evening.webp?v=3",
     "alt": "Jongbin Kim",
     "caption": ""
   },

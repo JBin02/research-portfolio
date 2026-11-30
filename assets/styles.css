@@ -23,6 +23,15 @@ img, canvas, video { display: block; max-width: 100%; }
 [id] { scroll-margin-top: calc(var(--header-height) + 18px); }
 :focus-visible { outline: 2px solid #f1d4ad; outline-offset: 4px; }
 
+@media (prefers-reduced-motion: no-preference) {
+  html.portfolio-home { scroll-behavior: smooth; }
+  .home .module:target > .module-heading { animation: section-arrival .62s cubic-bezier(.2, .72, .26, 1); }
+  @keyframes section-arrival {
+    from { opacity: .58; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
 .shell { width: min(100% - 5rem, 1160px); margin-inline: auto; }
 .skip-link { position: fixed; z-index: 10; inset: 1rem auto auto 1rem; padding: .55rem .9rem; background: var(--ivory); color: var(--dark); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
@@ -35,7 +44,7 @@ img, canvas, video { display: block; max-width: 100%; }
 .brand-mark svg { width: 23px; height: 23px; }
 .brand:hover .brand-mark { background: #f8f5e61a; }
 .site-nav { display: flex; align-items: center; gap: clamp(.8rem, 2.9vw, 2.55rem); }
-.site-nav a { padding-block: .55rem; color: #f6f3eb; font-size: .91rem; font-weight: 550; text-decoration: none; }
+.site-nav a { padding-block: .55rem; color: #f6f3eb; font-size: .99rem; font-weight: 550; text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-underline-offset: .28em; }
 .site-header :focus-visible, .hero :focus-visible { outline-color: #efebe0; }
 /* Home header: over the opening artwork only the links show; the bar and the mark return as About arrives. */
@@ -274,7 +283,7 @@ html:has(.artwork-dialog[open]) { overflow: hidden; }
   .brand-mark svg { width: 21px; height: 21px; }
   .brand > span:not(.brand-mark) { display: none; }
   .site-nav { gap: clamp(.48rem, 2.13vw, .95rem); }
-  .site-nav a { font-size: .82rem; }
+  .site-nav a { font-size: .87rem; }
   .about-overview { grid-template-columns: minmax(89px, 28%) minmax(0, 1fr); margin-bottom: 1.4rem; }
   .about-copy .profile-lead { font-size: 1rem; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -316,7 +325,7 @@ html:has(.artwork-dialog[open]) { overflow: hidden; }
   .shell { width: calc(100% - 1.55rem); }
   .header-inner { gap: .48rem; }
   .site-nav { gap: .45rem; }
-  .site-nav a { font-size: .76rem; }
+  .site-nav a { font-size: .81rem; }
   .module { padding: 1.12rem; }
   .module-heading { margin-bottom: .95rem; }
   .about-overview { gap: .74rem; }
