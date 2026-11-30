@@ -26,6 +26,7 @@ img, canvas, video { display: block; max-width: 100%; }
 .shell { width: min(100% - 5rem, 1160px); margin-inline: auto; }
 .skip-link { position: fixed; z-index: 10; inset: 1rem auto auto 1rem; padding: .55rem .9rem; background: var(--ivory); color: var(--dark); transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .site-header { position: sticky; top: 0; z-index: 5; background: #21201e; color: var(--ivory); border-bottom: 1px solid #f8f5e623; }
 .home .site-header { position: fixed; inset: 0 0 auto; background: #1b1b1ae8; }
 .header-inner { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; }
@@ -42,16 +43,16 @@ img, canvas, video { display: block; max-width: 100%; }
   position: relative;
   isolation: isolate;
   display: flex;
+  overflow: hidden;
   min-height: 100vh;
   min-height: 100svh;
-  background-color: #131519;
-  background-image: linear-gradient(90deg, #101216c7 0%, #10121693 29%, #10121618 62%, transparent 100%), url("rover-horizon.webp");
-  background-size: cover;
-  background-position: center, center 55%;
+  background: #3c3329;
   color: var(--ivory);
 }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0; opacity: var(--title-opacity, 1); background: linear-gradient(90deg, #251f1bc7 0%, #251f1b86 31%, #251f1b28 54%, transparent 72%); pointer-events: none; }
 .hero::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: clamp(108px, 24vh, 230px); background: linear-gradient(180deg, transparent, #242320a0 63%, var(--page) 100%); pointer-events: none; }
-.hero-inner { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: calc(var(--header-height) + 3rem) 4rem; }
+.hero-inner { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: calc(var(--header-height) + 3rem) 5.35rem; opacity: var(--title-opacity, 1); transform: translateY(var(--title-y, 0px)); }
+.mobility-title-away .hero-inner { visibility: hidden; }
 .hero h1 { font-size: clamp(3.4rem, 7.05vw, 6.65rem); font-weight: 700; line-height: .99; letter-spacing: -.071em; }
 .hero-focus { margin-top: 1.05rem; max-width: 30ch; color: #e8e2d7; font: italic clamp(1.35rem, 2.9vw, 2.45rem)/1.26 Georgia, "Times New Roman", serif; letter-spacing: -.028em; text-wrap: balance; }
 .profile-links { display: flex; flex-wrap: wrap; gap: .55rem; list-style: none; padding: 0; margin-top: 1.82rem; }
@@ -60,6 +61,29 @@ img, canvas, video { display: block; max-width: 100%; }
 .profile-links svg, .profile-links img { display: block; flex: 0 0 17px; width: 17px; height: 17px; }
 .github-icon { filter: invert(1); }
 .profile-links a:hover .github-icon { filter: none; }
+
+.mobility-enabled { min-height: 220vh; min-height: 220svh; }
+.mobility-enabled .mobility-stage { position: sticky; top: 0; }
+.mobility-scenes { position: absolute; z-index: -3; inset: 0; transform: translateX(var(--scene-pan, 0px)) scale(1.055); }
+.mobility-layer, .mobility-artwork { position: absolute; inset: 0; }
+.mobility-horse { --scene-image: url("mobility-horse.webp"); opacity: var(--early-opacity, 1); }
+.mobility-carriage { --scene-image: url("mobility-carriage.webp"); opacity: var(--carriage-opacity, 0); }
+.mobility-motor { --scene-image: url("mobility-motor.webp"); opacity: var(--motor-opacity, 0); }
+.mobility-auto { --scene-image: url("mobility-autonomous.webp"); opacity: var(--auto-opacity, 0); }
+.mobility-artwork img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.mobility-carriage img { filter: brightness(1.14) saturate(.9); }
+.mobility-sensing { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; opacity: var(--waypoints-opacity, 0); pointer-events: none; stroke: #ffe7a9; stroke-width: 2; stroke-linecap: round; }
+.mobility-sensing circle { fill: #fff1c8; stroke: #6c4f36; stroke-width: 1; }
+.mobility-lane { stroke-width: 2.7; stroke-dasharray: 100; stroke-dashoffset: var(--waypoints-dash, 100); }
+.mobility-ending { position: absolute; z-index: 3; inset: 0; opacity: var(--ending-opacity, 0); background: var(--page); pointer-events: none; }
+.mobility-timeline { position: absolute; z-index: 1; bottom: clamp(.8rem, 3vh, 1.75rem); inset-inline: 0; display: none; max-width: min(100% - 3rem, 680px); }
+.mobility-enabled .mobility-timeline { display: block; }
+.mobility-instruction { margin-bottom: .55rem; text-align: center; color: #fff2dc; font-size: .84rem; opacity: var(--title-opacity, 1); }
+.mobility-eras { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.38rem, 2vw, 1.15rem); list-style: none; padding: 0; }
+.mobility-eras li { border-top: 1px solid #e6d8bd76; padding-top: .3rem; color: #e7ddca; font-size: .78rem; line-height: 1.3; }
+.mobility-eras li[aria-current="step"] { border-color: #fff1c9; color: #fff5de; font-weight: 700; }
+.mobility-credits { max-width: 92ch; color: var(--muted); font-size: .81rem; }
+.mobility-credits a { text-underline-offset: .19em; }
 
 .module-surface { position: relative; isolation: isolate; padding-block: clamp(2.6rem, 5.5vw, 5rem) clamp(3.3rem, 7vw, 6.25rem); background-color: var(--page); background-image: radial-gradient(ellipse at 79% 20%, #b39a6812, transparent 60%), repeating-linear-gradient(137deg, #c3ae8e09 0 1px, transparent 1px 10px); }
 .module-surface::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: clamp(90px, 15vw, 195px); background: linear-gradient(180deg, var(--page), transparent); pointer-events: none; }
@@ -192,7 +216,6 @@ img, canvas, video { display: block; max-width: 100%; }
 @media (max-width: 900px) {
   .shell { width: calc(100% - 3.5rem); }
   .hero h1 { font-size: clamp(3.3rem, 8.65vw, 5.4rem); }
-  .hero { background-position: center, 60% 54%; }
   .about-background { grid-template-columns: 1fr; gap: .75rem; }
 }
 
@@ -205,9 +228,14 @@ img, canvas, video { display: block; max-width: 100%; }
   .brand > span:not(.brand-mark) { display: none; }
   .site-nav { gap: clamp(.48rem, 2.13vw, .95rem); }
   .site-nav a { font-size: .82rem; }
-  .hero { background-image: linear-gradient(180deg, #1012162b 0%, #10121615 22%, #101216a6 59%, #101216 100%), url("rover-horizon.webp"); background-position: center, 83% 43%; }
-  .hero-inner { justify-content: flex-end; padding-block: calc(var(--header-height) + 3rem) clamp(3.1rem, 12vh, 7.3rem); }
+  .hero::before { background: linear-gradient(180deg, #24232024 0%, transparent 29%, #24232055 50%, #242320e8 78%, #242320 100%); }
+  .hero-inner { justify-content: flex-end; padding-block: calc(var(--header-height) + 3rem) clamp(6.3rem, 16vh, 8.5rem); }
   .hero-focus { max-width: 24ch; }
+  .mobility-enabled { min-height: 208vh; min-height: 208svh; }
+  .mobility-layer::before { content: ""; position: absolute; inset: -19px; background: var(--scene-image) center / cover; filter: blur(16px) brightness(.71); }
+  .mobility-artwork { inset: 24% 0 auto; aspect-ratio: 16 / 9; box-shadow: 0 2rem 2rem -2rem #211e1adc; }
+  .mobility-timeline { max-width: calc(100% - 1.7rem); }
+  .mobility-eras li { font-size: .71rem; }
   .profile-links { margin-top: 1.38rem; gap: .43rem; }
   .profile-links a { padding-inline: .54rem; font-size: .83rem; }
   .about-overview { grid-template-columns: minmax(89px, 28%) minmax(0, 1fr); margin-bottom: 1.4rem; }
@@ -264,4 +292,5 @@ img, canvas, video { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal-pending { opacity: 1; transform: none; }
+  .mobility-scenes { transform: none; }
 }

@@ -140,12 +140,14 @@ function showProjects(projects) {
   status.textContent = 'No projects are listed yet.';
 }
 
-readContent('content/profile.json').then(showProfile).catch(() => {
-  document.querySelector('#profile-bio').textContent = 'The full profile could not be loaded. Refresh to try again.';
-});
-readContent('content/projects.json').then(showProjects).catch(() => {
-  document.querySelector('#project-status').textContent = 'The research catalog could not be loaded. Refresh to try again.';
-});
+const portfolioContentReady = Promise.all([
+  readContent('content/profile.json').then(showProfile).catch(() => {
+    document.querySelector('#profile-bio').textContent = 'The full profile could not be loaded. Refresh to try again.';
+  }),
+  readContent('content/projects.json').then(showProjects).catch(() => {
+    document.querySelector('#project-status').textContent = 'The research catalog could not be loaded. Refresh to try again.';
+  }),
+]);
 
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const reveal = new IntersectionObserver(entries => {
