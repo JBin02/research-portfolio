@@ -1,7 +1,7 @@
 {
   "name": "Jongbin Kim",
   "initials": "JK",
-  "headline": "I study localization, sensor fusion, and control for mobile robots and autonomous vehicles.",
+  "focusAreas": ["Autonomous Mobility", "Mobile Robotics", "Control", "Mechatronics"],
   "role": "Robotics researcher",
   "laboratory": "Autonomous Mobility Systems Laboratory",
   "laboratoryUrl": "https://sites.google.com/view/amsl4all/",

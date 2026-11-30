@@ -5,6 +5,7 @@
   if (!identity || !window.matchMedia || !window.requestAnimationFrame) return;
 
   const cue = sequence.querySelector('.mobility-cue');
+  const actions = stage.querySelector('.hero-actions');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let enabled = false;
   let frame = 0;
@@ -26,11 +27,14 @@
     const progress = -bounds.top / Math.max(1, bounds.height);
     const title = 1 - ease(0.04, 0.38, progress);
     const arrow = 1 - ease(0.045, 0.29, progress);
+    const actionsOpacity = 1 - ease(0.51, 0.86, progress);
     stage.style.setProperty('--artwork-opacity', 1 - ease(0.17, 0.96, progress));
     stage.style.setProperty('--title-opacity', title);
     stage.style.setProperty('--cue-opacity', arrow);
+    stage.style.setProperty('--actions-opacity', actionsOpacity);
     identity.toggleAttribute('inert', title === 0);
     cue?.toggleAttribute('inert', arrow === 0);
+    actions?.toggleAttribute('inert', actionsOpacity === 0);
   }
 
   function schedule() {
@@ -47,9 +51,10 @@
     }
     if (frame) window.cancelAnimationFrame(frame);
     frame = 0;
-    for (const name of ['--artwork-opacity', '--title-opacity', '--cue-opacity']) stage.style.removeProperty(name);
+    for (const name of ['--artwork-opacity', '--title-opacity', '--cue-opacity', '--actions-opacity']) stage.style.removeProperty(name);
     identity.removeAttribute('inert');
     cue?.removeAttribute('inert');
+    actions?.removeAttribute('inert');
   }
 
   window.addEventListener('scroll', schedule, { passive: true });

@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jongbin Kim studies automotive engineering at Keimyung University and works on autonomous mobility and robotics at AMSL.">
   <title>Jongbin Kim — Autonomous Mobility &amp; Robotics</title>
-  <link rel="stylesheet" href="assets/styles.css?v=10">
+  <link rel="stylesheet" href="assets/styles.css?v=11">
   <link rel="preload" href="assets/mobility-horse.webp" as="image">
   <script src="assets/site.js" defer></script>
-  <script src="assets/home.js?v=5" defer></script>
-  <script src="assets/mobility.js?v=5" defer></script>
+  <script src="assets/home.js?v=6" defer></script>
+  <script src="assets/mobility.js?v=6" defer></script>
+  <script src="assets/artwork.js" defer></script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +36,9 @@
         </div>
         <div class="shell hero-inner">
           <h1 id="hero-title" data-name>Jongbin Kim</h1>
-          <p id="hero-focus" class="hero-focus">I study localization, sensor fusion, and control for mobile robots and autonomous vehicles.</p>
+          <ul id="hero-focus" class="hero-focus" aria-label="Research interests">
+            <li>Autonomous Mobility</li><li>Mobile Robotics</li><li>Control</li><li>Mechatronics</li>
+          </ul>
           <ul class="profile-links" aria-label="Contact and professional profiles">
             <li><a data-profile-link="email" href="mailto:kjb121000@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg>Contact</a></li>
             <li><a data-profile-link="github" href="https://github.com/JBin02"><img class="github-icon" src="assets/github-mark.svg" alt="" width="17" height="17">GitHub</a></li>
@@ -44,7 +47,15 @@
             <li><a data-profile-link="scholar" href="https://scholar.google.com/citations?user=PV-HVREAAAAJ&amp;hl=ko"><img src="assets/google-scholar.ico" alt="" width="17" height="17">Google Scholar</a></li>
           </ul>
         </div>
-        <a class="mobility-cue" href="#about" aria-label="Scroll to About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v21m-8-8 8 8 8-8"/></svg></a>
+        <div class="hero-actions">
+          <p class="artwork-credit"><a href="https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=550&amp;schM=view&amp;searchId=search"><cite>Market Road</cite> by <span class="artist-name">Kim Hong-do</span></a><span>National Museum of Korea</span></p>
+          <a class="mobility-cue" href="#about" aria-label="Scroll to About">
+            <span>Scroll</span><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v21m-8-8 8 8 8-8"/></svg>
+          </a>
+          <button class="artwork-trigger" id="artwork-open" type="button" aria-haspopup="dialog" aria-controls="artwork-panel" aria-expanded="false">
+            About the painting<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -107,9 +118,30 @@
     </div>
   </main>
 
+  <dialog class="artwork-dialog" id="artwork-panel" aria-labelledby="artwork-title">
+    <div class="artwork-pane">
+      <header class="artwork-header">
+        <button class="artwork-close" id="artwork-close" type="button" autofocus>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6"/></svg>Back to portfolio
+        </button>
+      </header>
+      <article class="artwork-layout">
+        <h2 id="artwork-title">Before Autonomy Had a Name</h2>
+        <figure class="artwork-figure">
+          <img src="assets/mobility-horse.webp" width="1920" height="1073" alt="A procession of travelers and horses rounds a hillside in Kim Hong-do’s Market Road." loading="lazy" decoding="async">
+          <figcaption><span><cite>Market Road</cite> by Kim Hong-do</span><span><a href="https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=550&amp;schM=view&amp;searchId=search">National Museum of Korea</a> · <a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1</a></span></figcaption>
+        </figure>
+        <div class="artwork-essay">
+          <p>In Kim Hong-do’s <i>Market Road</i>, a procession rounds a bend in the hills. The rider may choose the destination, while the horse reads the ground, adjusts its gait, and finds a way around obstacles. I see an early form of autonomy in that partnership. The horse’s nervous system links sensing and movement in real time, which reminds me of end-to-end learning, where a neural network learns to turn sensory observations into actions.</p>
+          <p>The painting also makes me think about the conditions that let an idea take hold. Some ideas are set aside when materials, infrastructure, or funding fall short. When those conditions change, an old idea can find a new use. Looking at how people once moved through a landscape, and how living systems still adapt to it, helps me question assumptions I might otherwise bring to a design.</p>
+          <p>I bring that perspective to autonomous mobility, mobile robotics, control, and mechatronics. What can a robot decide for itself on uneven ground? When should it defer to a person? Those questions remind me to pay attention to the people who will rely on these systems and to the environments they will share.</p>
+        </div>
+      </article>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="shell footer-inner"><small class="copyright">© 2026 <span data-name>Jongbin Kim</span></small><a class="text-link" id="contact-link" href="mailto:kjb121000@gmail.com">kjb121000@gmail.com</a></div>
-    <p class="shell mobility-credits">The opening artwork is <a href="https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=550&amp;schM=view&amp;searchId=search">Kim Hong-do’s <i>Market Road</i> · National Museum of Korea</a> (<a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1</a>).</p>
   </footer>
   <noscript><p class="shell content-status">Enable JavaScript to view the research catalog and full profile.</p></noscript>
 </body>

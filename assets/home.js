@@ -34,7 +34,9 @@ function showProfile(profile) {
   document.title = `${profile.name} — Autonomous Mobility & Robotics`;
   document.querySelectorAll('[data-name]').forEach(node => { node.textContent = profile.name; });
   document.querySelector('.home .brand').setAttribute('aria-label', `${profile.name}, home`);
-  document.querySelector('#hero-focus').textContent = profile.headline;
+  if (profile.focusAreas?.length) {
+    document.querySelector('#hero-focus').replaceChildren(...profile.focusAreas.map(area => element('li', '', area)));
+  }
   const lab = document.querySelector('#profile-lab');
   lab.textContent = profile.laboratory;
   if (profile.laboratoryUrl) lab.href = profile.laboratoryUrl;
@@ -141,7 +143,7 @@ function showProjects(projects) {
 }
 
 const portfolioContentReady = Promise.all([
-  readContent('content/profile.json?v=2').then(showProfile).catch(() => {
+  readContent('content/profile.json?v=3').then(showProfile).catch(() => {
     document.querySelector('#profile-bio').textContent = 'The full profile could not be loaded. Refresh to try again.';
   }),
   readContent('content/projects.json').then(showProjects).catch(() => {
