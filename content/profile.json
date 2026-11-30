@@ -63,21 +63,28 @@
       "period": "Nov 2026",
       "title": "IROVA L-car: A Person-Following Autonomous Cart for Street Sanitation",
       "description": "Presentation at The University of Texas at Austin.",
-      "url": null
+      "url": "project.html?work=sanitation-cart",
+      "image": { "src": "assets/lcar/cover.webp", "alt": "The IROVA L-car cart beside a drawing of the route it drives" },
+      "links": [
+        { "label": "Project page", "url": "project.html?work=sanitation-cart" },
+        { "label": "Field videos", "url": "project.html?work=sanitation-cart#field-test" }
+      ]
     },
     {
       "period": "Feb 2026",
       "title": "IROVA SWIVO: A Street-Sweeper Worker–Following and Load-Carrying Assist Robot",
       "description": "Invited talk and research visit at the Mechatronics and Vehicle Systems Laboratory, The University of Texas at Austin.",
-      "url": null
+      "url": "project.html?work=sanitation-cart",
+      "links": [
+        { "label": "Project page", "url": "project.html?work=sanitation-cart" }
+      ]
     }
   ],
   "skills": [
     { "title": "Programming & robotics", "items": ["Python", "C", "C++", "ROS 1/2"] },
-    { "title": "Perception & state estimation", "items": ["2D LiDAR", "LiDAR–IMU odometry", "Extended Kalman filters", "GNSS"] },
+    { "title": "Perception", "items": ["OpenCV", "PyTorch"] },
     { "title": "Embedded systems", "items": ["STM32", "Arduino"] },
-    { "title": "Simulation & vehicle dynamics", "items": ["MATLAB", "MORAI", "CarSim", "CarMaker", "CARLA"] },
-    { "title": "Design & engineering tools", "items": ["CATIA", "AutoCAD", "3D Printing"] }
+    { "title": "Simulation", "items": ["MATLAB", "MORAI", "CarSim", "CarMaker", "CARLA"] }
   ],
   "awards": [
     { "event": "KAIST Mobility Challenge", "award": "Excellence Award" },

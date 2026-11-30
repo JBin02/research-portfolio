@@ -1,6 +1,6 @@
 # Skill icon sources
 
-- Arduino, C, C++, MATLAB, Python, and ROS come from [Devicon v2.18.0](https://github.com/devicons/devicon/tree/v2.18.0/icons). Devicon’s MIT copyright notice is included in this directory.
+- Arduino, C, C++, MATLAB, OpenCV, Python, PyTorch, and ROS come from [Devicon v2.18.0](https://github.com/devicons/devicon/tree/v2.18.0/icons). Devicon’s MIT copyright notice is included in this directory.
 - The CARLA emblem comes from the [CARLA Simulator site repository](https://github.com/carla-simulator/carla-simulator.github.io/blob/master/img/logo/carla-black-m-logo-only.png).
 - The CarSim emblem comes from the [official CarSim product page](https://www.carsim.com/products/carsim/).
 - The CATIA emblem comes from the [Dassault Systèmes product portfolio](https://www.3ds.com/Products).
