@@ -1,20 +1,20 @@
 (() => {
   const sequence = document.getElementById('mobility-sequence');
   const stage = sequence?.querySelector('#mobility-stage');
-  const artwork = stage?.querySelector('.mobility-artwork');
   const identity = stage?.querySelector('.hero-inner');
-  if (!artwork || !identity || !window.matchMedia || !window.requestAnimationFrame) return;
+  if (!identity || !window.matchMedia || !window.requestAnimationFrame) return;
 
   const cue = sequence.querySelector('.mobility-cue');
-  const header = document.querySelector('.site-header');
+  const networkGraphic = stage.querySelector('.mobility-network');
   const properties = [
     '--carriage-opacity', '--motor-opacity', '--ordinary-opacity', '--title-y', '--title-opacity',
-    '--modern-solid', '--modern-edge', '--environment-opacity', '--ending-opacity', '--cue-opacity',
+    '--modern-solid', '--modern-edge', '--environment-opacity', '--aerial-opacity', '--network-opacity',
+    '--network-dash', '--ending-opacity', '--cue-opacity',
   ];
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile = window.matchMedia('(max-width: 680px)');
   let enabled = false;
   let frame = 0;
+  let networkPlaying;
 
   function clip(value) {
     return Math.max(0, Math.min(1, value));
@@ -30,37 +30,48 @@
     identity.toggleAttribute('inert', away);
   }
 
+  function setNetworkMotion(playing) {
+    if (networkPlaying === playing) return;
+    networkPlaying = playing;
+    if (playing) networkGraphic?.unpauseAnimations?.();
+    else networkGraphic?.pauseAnimations?.();
+  }
+
   function paint() {
     frame = 0;
     if (!enabled) return;
 
-    const bounds = stage.getBoundingClientRect();
-    const artBounds = artwork.getBoundingClientRect();
-    const headerHeight = header?.getBoundingClientRect().height ?? 0;
-    // Finish while the top of the autonomous car is still below the fixed navigation.
-    const visibleDistance = artBounds.top - bounds.top + artBounds.height * 0.53 - headerHeight - 18;
-    const scrollDistance = Math.min(bounds.height * (mobile.matches ? 0.49 : 0.62), Math.max(1, visibleDistance));
-    const progress = clip(-bounds.top / scrollDistance);
-    const titleFade = ease(0.03, 0.32, progress);
-    const titleDistance = Math.min(48, bounds.height * 0.06);
-    const cueFade = ease(0.02, 0.25, progress);
-    const modernEdge = -6 + 140 * ease(0.64, 1, progress);
+    const bounds = sequence.getBoundingClientRect();
+    const stageHeight = stage.getBoundingClientRect().height;
+    // The wrapper keeps moving while its sticky stage occupies one viewport.
+    const travel = Math.max(1, bounds.height - stageHeight);
+    const progress = clip(-bounds.top / travel);
+    const titleFade = ease(0.02, 0.24, progress);
+    const titleDistance = Math.min(48, stageHeight * 0.06);
+    const cueFade = ease(0.02, 0.19, progress);
+    const modernEdge = -6 + 140 * ease(0.49, 0.75, progress);
+    const network = ease(0.70, 0.85, progress);
+    const networkOpacity = network * (1 - ease(0.91, 1, progress));
     const values = [
-      ease(0.02, 0.30, progress),
-      ease(0.20, 0.50, progress),
-      ease(0.40, 0.66, progress),
+      ease(0.02, 0.28, progress),
+      ease(0.18, 0.40, progress),
+      ease(0.33, 0.53, progress),
       `${-titleDistance * titleFade}px`,
       1 - titleFade,
       `${modernEdge - 28}%`,
       `${modernEdge}%`,
-      ease(0.74, 1, progress),
-      0.16 * ease(0.88, 1, progress),
+      ease(0.52, 0.78, progress),
+      1 - 0.91 * network,
+      networkOpacity,
+      1 - network,
+      ease(0.80, 1, progress),
       1 - cueFade,
     ];
     properties.forEach((name, index) => stage.style.setProperty(name, values[index]));
 
     hideIdentity(titleFade === 1);
     cue?.toggleAttribute('inert', cueFade === 1);
+    setNetworkMotion(networkOpacity > 0);
   }
 
   function schedule() {
@@ -73,7 +84,7 @@
     enabled = nextEnabled;
     sequence.classList.toggle('mobility-enabled', enabled);
     if (enabled) {
-      schedule();
+      paint();
       return;
     }
     if (frame) window.cancelAnimationFrame(frame);
@@ -81,6 +92,7 @@
     properties.forEach(name => stage.style.removeProperty(name));
     hideIdentity(false);
     cue?.removeAttribute('inert');
+    setNetworkMotion(false);
   }
 
   window.addEventListener('scroll', schedule, { passive: true });
@@ -95,8 +107,10 @@
   if (window.ResizeObserver) {
     const observer = new window.ResizeObserver(schedule);
     observer.observe(stage);
+    observer.observe(sequence);
   }
 
+  setNetworkMotion(false);
   syncMotion();
 
   // Content fetched above a deep link can move its target after native navigation.

@@ -39,6 +39,8 @@ img, canvas, video { display: block; max-width: 100%; }
 .site-nav a:hover, .site-nav a[aria-current] { text-decoration: underline; text-underline-offset: .28em; }
 .site-header :focus-visible, .hero :focus-visible { outline-color: #efebe0; }
 
+.mobility-enabled::after { content: ""; display: block; height: clamp(410px, 77vh, 820px); height: clamp(410px, 77svh, 820px); }
+.mobility-enabled .mobility-stage { position: sticky; top: 0; }
 .hero {
   position: relative;
   isolation: isolate;
@@ -51,7 +53,7 @@ img, canvas, video { display: block; max-width: 100%; }
 }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0; opacity: var(--title-opacity, 1); background: linear-gradient(90deg, #251f1bc7 0%, #251f1b86 31%, #251f1b28 54%, transparent 72%); pointer-events: none; }
 .hero::after { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: clamp(100px, 17vh, 190px); background: linear-gradient(180deg, transparent, #24232088 64%, var(--page) 100%); pointer-events: none; }
-.hero-inner { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: calc(var(--header-height) + 2rem) 10rem; opacity: var(--title-opacity, 1); transform: translateY(var(--title-y, 0px)); }
+.hero-inner { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-block: calc(var(--header-height) + 2rem) clamp(3rem, 16vh, 10rem); opacity: var(--title-opacity, 1); transform: translateY(var(--title-y, 0px)); }
 .mobility-title-away .hero-inner { visibility: hidden; }
 .hero h1 { font-size: clamp(3.4rem, 7.05vw, 6.65rem); font-weight: 700; line-height: .99; letter-spacing: -.071em; }
 .hero-focus { margin-top: 1.05rem; max-width: 30ch; color: #e8e2d7; font: italic clamp(1.35rem, 2.9vw, 2.45rem)/1.26 Georgia, "Times New Roman", serif; letter-spacing: -.028em; text-wrap: balance; }
@@ -64,20 +66,25 @@ img, canvas, video { display: block; max-width: 100%; }
 
 .mobility-scenes { position: absolute; z-index: -3; inset: 0; overflow: hidden; }
 .mobility-scenes::before { content: ""; position: absolute; inset: -18px; background: url("mobility-horse.webp") center / cover; filter: blur(18px) brightness(.66); }
-.mobility-scenes::after { content: ""; position: absolute; inset: 0; background: #464642; opacity: var(--environment-opacity, 0); }
+.mobility-scenes::after { content: ""; position: absolute; inset: 0; background: linear-gradient(150deg, #c3c8bc, #7d8e90 59%, #77756a); opacity: var(--environment-opacity, 0); }
 .mobility-artwork { position: absolute; z-index: 1; left: 50%; top: 50%; width: min(100%, 179vh); width: min(100%, 179svh); aspect-ratio: 1920 / 1073; transform: translate(-50%, -50%); }
 .mobility-artwork img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 
-/* The masks reveal overlapping parts of the same painting, including the road beneath each vehicle. */
-.mobility-patch {
-  filter: saturate(.74) brightness(1.025);
-  mask-image: linear-gradient(90deg, transparent var(--patch-left), #000 var(--patch-left-solid), #000 var(--patch-right-solid), transparent var(--patch-right)), linear-gradient(180deg, transparent var(--patch-top), #000 var(--patch-top-solid), #000 96%, transparent 99.2%);
-  mask-composite: intersect;
-}
-.mobility-carriage { --patch-left: 53%; --patch-left-solid: 56%; --patch-right-solid: 98.8%; --patch-right: 99.8%; --patch-top: 26%; --patch-top-solid: 37%; opacity: var(--carriage-opacity, 0); }
-.mobility-motor { --patch-left: 30.5%; --patch-left-solid: 33%; --patch-right-solid: 57%; --patch-right: 61%; --patch-top: 44%; --patch-top-solid: 50%; opacity: var(--motor-opacity, 0); }
-.mobility-ordinary { --patch-left: 0%; --patch-left-solid: 1%; --patch-right-solid: 34%; --patch-right: 37%; --patch-top: 46%; --patch-top-solid: 51%; opacity: var(--ordinary-opacity, 0); }
-.mobility-modern { mask-image: linear-gradient(90deg, #000 var(--modern-solid, -34%), transparent var(--modern-edge, -6%)); }
+.mobility-carriage { --era-reveal: var(--carriage-opacity, 0); --era-direction: 248deg; }
+.mobility-motor { --era-reveal: var(--motor-opacity, 0); --era-direction: 17deg; }
+.mobility-ordinary { --era-reveal: var(--ordinary-opacity, 0); --era-direction: 32deg; }
+.mobility-artwork img:not(.mobility-base) { mask-image: linear-gradient(var(--era-direction), #000 calc(-36% + 149% * var(--era-reveal)), transparent calc(-4% + 149% * var(--era-reveal))); }
+
+.mobility-aerial { position: absolute; z-index: -2; inset: 0; overflow: hidden; background: var(--page); mask-image: linear-gradient(108deg, #000 var(--modern-solid, -34%), transparent var(--modern-edge, -6%)); }
+.mobility-aerial::before { content: ""; position: absolute; inset: -18px; background: url("mobility-shanghai-aerial.webp") center / cover; filter: blur(22px) saturate(.72); opacity: calc(.75 * var(--aerial-opacity, 1)); }
+.mobility-aerial-frame { position: absolute; left: 50%; top: 50%; width: min(100%, 176vh); width: min(100%, 176svh); aspect-ratio: 4 / 3; transform: translate(-50%, -50%); }
+.mobility-aerial-frame img, .mobility-network { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mobility-aerial-frame img { object-fit: fill; filter: saturate(.88) brightness(1.075); opacity: var(--aerial-opacity, 1); }
+.mobility-network { opacity: var(--network-opacity, 0); overflow: visible; }
+.mobility-road-lines use { stroke: #e8e3d5; stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: var(--network-dash, 1); }
+.mobility-road-lines .mobility-selected-road { stroke: #a7c4cc; stroke-width: 1.8; }
+.mobility-traffic-cars { fill: #f2ead8; }
+.mobility-traffic-av { fill: #d7ebee; stroke: #33474d; stroke-width: 1.2; }
 .mobility-ending { position: absolute; z-index: 3; inset: 0; opacity: var(--ending-opacity, 0); background: var(--page); pointer-events: none; }
 .mobility-cue { position: absolute; z-index: 1; left: 50%; bottom: clamp(1rem, 4vh, 2.1rem); display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: #fff2db; opacity: var(--cue-opacity, 1); transform: translateX(-50%); }
 .mobility-cue svg { width: 32px; height: 32px; filter: drop-shadow(0 1px 4px #1c1713); animation: mobility-cue-pulse 2.45s ease-in-out infinite; }
@@ -239,6 +246,7 @@ img, canvas, video { display: block; max-width: 100%; }
   .hero-inner { justify-content: flex-start; padding-block: calc(var(--header-height) + clamp(2rem, 7vh, 4.3rem)) 3.75rem; }
   .hero-focus { max-width: 24ch; }
   .mobility-artwork { top: 62.5%; box-shadow: 0 18px 50px -27px #211e1adc; }
+  .mobility-aerial-frame { top: 55%; }
   .profile-links { margin-top: 1.38rem; gap: .43rem; }
   .profile-links a { padding-inline: .54rem; font-size: .83rem; }
   .about-overview { grid-template-columns: minmax(89px, 28%) minmax(0, 1fr); margin-bottom: 1.4rem; }
@@ -295,4 +303,5 @@ img, canvas, video { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .reveal-pending { opacity: 1; transform: none; }
+  .mobility-aerial { display: none; }
 }
