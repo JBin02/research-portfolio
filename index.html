@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jongbin Kim studies automotive engineering at Keimyung University and works on autonomous mobility and robotics at AMSL.">
   <title>Jongbin Kim — Autonomous Mobility &amp; Robotics</title>
-  <link rel="stylesheet" href="assets/styles.css?v=9">
-  <link rel="preload" href="assets/field-rover-ernest.webp" as="image">
+  <link rel="stylesheet" href="assets/styles.css?v=10">
+  <link rel="preload" href="assets/mobility-horse.webp" as="image">
   <script src="assets/site.js" defer></script>
-  <script src="assets/home.js?v=4" defer></script>
-  <script src="assets/mobility.js?v=4" defer></script>
+  <script src="assets/home.js?v=5" defer></script>
+  <script src="assets/mobility.js?v=5" defer></script>
 </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -28,50 +28,14 @@
 
   <main id="main">
     <section class="mobility-sequence" id="mobility-sequence" aria-labelledby="hero-title" aria-describedby="mobility-description">
-      <p class="visually-hidden" id="mobility-description">A grayscale photograph of an outdoor rover field test. Scrolling reveals an illustrative overlay of localization, perception, and path planning before the About section.</p>
+      <p class="visually-hidden" id="mobility-description">Kim Hong-do’s Market Road depicts a procession rounding a bend in the hills.</p>
       <div class="hero mobility-stage" id="mobility-stage">
         <div class="mobility-scene" aria-hidden="true">
-          <div class="mobility-frame">
-            <img class="mobility-photo" src="assets/field-rover-ernest.webp" alt="" width="1760" height="1320" fetchpriority="high">
-            <svg class="mobility-network" viewBox="0 0 1000 750" fill="none">
-              <defs>
-                <path id="rover-path" pathLength="1" d="M375 607C418 637 481 647 545 624S626 566 684 550S760 534 816 509"/>
-              </defs>
-              <use class="mobility-route-halo" href="#rover-path"/>
-              <use class="mobility-route" href="#rover-path"/>
-              <g class="mobility-route-marker">
-                <circle r="3.3">
-                  <animateMotion dur="5.4s" begin="-1.1s" repeatCount="indefinite"><mpath href="#rover-path"/></animateMotion>
-                  <animate attributeName="opacity" dur="5.4s" begin="-1.1s" values="0;1;1;0" keyTimes="0;0.12;0.88;1" repeatCount="indefinite"/>
-                </circle>
-              </g>
-              <g class="mobility-annotation mobility-localization">
-                <ellipse class="mobility-pose" cx="353" cy="570" rx="63" ry="23"/>
-                <ellipse class="mobility-pose" cx="353" cy="570" rx="75" ry="30" stroke-dasharray="2 5" opacity=".42"/>
-                <path d="M353 570l24 37m-20-3 20 3-2-19M289 572l-23 20h-58"/>
-                <circle class="mobility-node" cx="353" cy="570" r="4"/>
-                <text x="208" y="617">Localization</text>
-              </g>
-              <g class="mobility-annotation mobility-perception">
-                <path d="M400 431h65l36-24h58"/>
-                <path class="mobility-sensor-rays" d="M400 431l125 30m-125-30 147 63m-147-63 107 82M525 461q14 15 22 33t-40 19"/>
-                <circle class="mobility-node" cx="400" cy="431" r="3.2"/>
-                <circle class="mobility-node" cx="525" cy="461" r="2.3"/><circle class="mobility-node" cx="547" cy="494" r="2.3"/><circle class="mobility-node" cx="507" cy="513" r="2.3"/>
-                <text x="501" y="394">Perception</text>
-              </g>
-              <g class="mobility-annotation mobility-planning">
-                <path d="M685 550l14 31h65"/>
-                <circle class="mobility-node" cx="545" cy="624" r="3.1"/><circle class="mobility-node" cx="685" cy="550" r="3.1"/>
-                <circle class="mobility-goal" cx="816" cy="509" r="9"/>
-                <circle class="mobility-node" cx="816" cy="509" r="3.1"/>
-                <text x="665" y="607">Path planning</text>
-              </g>
-            </svg>
-          </div>
+          <img class="mobility-artwork" src="assets/mobility-horse.webp" alt="" width="1920" height="1073" fetchpriority="high">
         </div>
         <div class="shell hero-inner">
           <h1 id="hero-title" data-name>Jongbin Kim</h1>
-          <p id="hero-focus" class="hero-focus">Every path begins with an estimate.</p>
+          <p id="hero-focus" class="hero-focus">I study localization, sensor fusion, and control for mobile robots and autonomous vehicles.</p>
           <ul class="profile-links" aria-label="Contact and professional profiles">
             <li><a data-profile-link="email" href="mailto:kjb121000@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg>Contact</a></li>
             <li><a data-profile-link="github" href="https://github.com/JBin02"><img class="github-icon" src="assets/github-mark.svg" alt="" width="17" height="17">GitHub</a></li>
@@ -81,7 +45,6 @@
           </ul>
         </div>
         <a class="mobility-cue" href="#about" aria-label="Scroll to About"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 5v21m-8-8 8 8 8-8"/></svg></a>
-        <div class="mobility-ending" aria-hidden="true"></div>
       </div>
     </section>
 
@@ -146,7 +109,7 @@
 
   <footer class="site-footer">
     <div class="shell footer-inner"><small class="copyright">© 2026 <span data-name>Jongbin Kim</span></small><a class="text-link" id="contact-link" href="mailto:kjb121000@gmail.com">kjb121000@gmail.com</a></div>
-    <p class="shell mobility-credits">ERNEST rover field test photograph courtesy <a href="https://www.jpl.nasa.gov/images/pia26701-desert-field-test-with-nasa-advanced-rover-prototype/">NASA/JPL-Caltech</a>. Displayed in grayscale with an illustrative navigation overlay.</p>
+    <p class="shell mobility-credits">The opening artwork is <a href="https://www.museum.go.kr/MUSEUM/contents/M0502000000.do?relicId=550&amp;schM=view&amp;searchId=search">Kim Hong-do’s <i>Market Road</i> · National Museum of Korea</a> (<a href="https://www.kogl.or.kr/info/licenseType1.do">KOGL Type 1</a>).</p>
   </footer>
   <noscript><p class="shell content-status">Enable JavaScript to view the research catalog and full profile.</p></noscript>
 </body>

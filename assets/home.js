@@ -141,7 +141,7 @@ function showProjects(projects) {
 }
 
 const portfolioContentReady = Promise.all([
-  readContent('content/profile.json').then(showProfile).catch(() => {
+  readContent('content/profile.json?v=2').then(showProfile).catch(() => {
     document.querySelector('#profile-bio').textContent = 'The full profile could not be loaded. Refresh to try again.';
   }),
   readContent('content/projects.json').then(showProjects).catch(() => {
