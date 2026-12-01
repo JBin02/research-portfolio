@@ -88,10 +88,11 @@
     { "title": "Design", "items": ["CATIA", "AutoCAD", "3D Printing"] }
   ],
   "awards": [
+    { "event": "2026 Keimyung University Student Research Paper Competition", "award": "Excellence Award", "url": "project.html?work=launch-slip-control" },
     { "event": "KAIST Mobility Challenge", "award": "Excellence Award" },
-    { "event": "Keimyung University Student Research Paper Competition", "award": "Excellence Award" },
+    { "event": "2025 Keimyung University Student Research Paper Competition", "award": "Encouragement Award", "url": "project.html?work=v2x-route-planning" },
     { "event": "AWS DeepRacer Championship, Chuncheon", "award": "Excellence Award" },
-    { "event": "Virtual Auto Race", "award": "Excellence Award" },
+    { "event": "Virtual Auto Race", "award": "Excellence Award", "url": "project.html?work=lidar-imu-slam" },
     { "event": "HL aMAP Innovator Championship", "award": "Encouragement Award" },
     { "event": "HL aMAP Stride Championship", "award": "Encouragement Award" }
   ],

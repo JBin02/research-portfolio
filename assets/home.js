@@ -144,8 +144,9 @@ function showProfile(profile) {
   fillTimeline('talk-list', profile.talks);
   renderSkills(document.querySelector('#skills'), profile.skills);
   for (const award of profile.awards) {
-    const item = element('li', '', award.event);
-    item.append(element('span', '', award.award));
+    // An award with a url opens the research page of the work that received it.
+    const item = element('li');
+    item.append(award.url ? makeLink(award.event, award.url) : award.event, element('span', '', award.award));
     document.querySelector('#awards').append(item);
   }
   for (const paper of profile.publications) {
@@ -209,7 +210,7 @@ aboutProfileLinks.classList.add('about-profile-links');
 document.querySelector('.about-overview').append(aboutProfileLinks);
 
 const portfolioContentReady = Promise.all([
-  readContent('content/profile.json?v=8').then(showProfile).catch(() => {
+  readContent('content/profile.json?v=9').then(showProfile).catch(() => {
     document.querySelector('#profile-bio').textContent = 'The full profile could not be loaded. Refresh to try again.';
   }),
   readContent('content/projects.json').then(showProjects).catch(() => {

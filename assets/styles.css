@@ -237,6 +237,8 @@ html:has(.artwork-dialog[open]) { overflow: hidden; }
 .publication-list p { margin-top: .15rem; color: var(--muted); font-size: .92rem; }
 .award-list li { display: flex; justify-content: space-between; align-items: baseline; gap: .55rem 1rem; padding: .54rem 0; border-top: 1px solid var(--line); }
 .award-list span { flex: 0 0 auto; color: var(--muted); font-size: .86rem; text-align: right; }
+.award-list a { text-decoration-color: #a0998e; text-underline-offset: .19em; }
+.award-list a:hover { text-decoration-color: currentColor; }
 
 .site-footer { border-top: 1px solid var(--line); background: #201f1c; }
 .footer-inner { min-height: 78px; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
