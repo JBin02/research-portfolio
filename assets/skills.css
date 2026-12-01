@@ -1,6 +1,5 @@
-/* Skills: the groups stand side by side, drawn as a route map. A ribbon of lines runs above the columns; one line
-   leaves it for each group, passes the group's marker and runs down through that group's skills like stations.
-   The lines are placed and coloured by assets/skills.js; --skills-line is the colour of a group's line. */
+/* Skills: the groups stand side by side and are drawn as the layers of one network. The drawing is placed by
+   assets/skills.js behind the lists and never moves them; .is-<style> on the map says which drawing is used. */
 .about-block.skills-block {
   position: relative;
   isolation: isolate;
@@ -16,53 +15,47 @@
 .skills-block > h3 { margin-bottom: .6rem; }
 
 .skills-map {
-  --skills-line: #dfae6e;
+  --skills-line: #d9b27c;
+  --skills-bright: #ffdca6;
+  --skills-ground: #24231f;
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(var(--skills-columns, 5), minmax(0, 1fr));
   align-items: start;
   gap: .78rem;
-  padding-top: 1.25rem;
+  padding-top: .35rem;
 }
 
 .skills-wiring {
   position: absolute;
+  z-index: -1;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
   fill: none;
-  pointer-events: none;
-}
-.skills-line {
-  stroke: var(--skills-line);
-  stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: opacity .2s ease;
+  pointer-events: none;
 }
-.skills-cap { fill: #24231f; stroke: #ead9bf; stroke-width: 1.5; }
-.skills-map.has-active .skills-line { opacity: .34; }
-.skills-map.has-active .skills-line.is-active { opacity: 1; }
 
 .skills-group {
   position: relative;
   min-width: 0;
   padding: .65rem 0 0 .55rem;
 }
-/* The marker sits on the group's line, level with the heading and above the first skill. */
 .skills-hub {
   position: absolute;
-  top: 1.51rem;
-  left: 1.15rem;
-  width: .7rem;
-  height: .7rem;
-  border: 2px solid var(--skills-line);
+  top: 1.55rem;
+  left: 1.13rem;
+  width: .62rem;
+  height: .62rem;
+  border: 1.5px solid var(--skills-line);
   border-radius: 50%;
-  background: #24231f;
-  transition: background-color .2s ease;
+  background: var(--skills-ground);
+  transition: background-color .2s ease, border-color .2s ease;
 }
-.skills-group.is-active .skills-hub { background: var(--skills-line); }
 .skills-group h4 {
   display: flex;
   align-items: center;
@@ -88,18 +81,18 @@
   line-height: 1.28;
   overflow-wrap: anywhere;
 }
-/* A skill is a station on the line: a light disc with the line's colour round it. */
 .skills-symbol {
   display: grid;
   flex: 0 0 1.9rem;
   width: 1.9rem;
   height: 1.9rem;
   place-items: center;
-  border: 1.5px solid var(--skills-line);
+  border: 1px solid #cfc2ad;
   border-radius: 50%;
   background: #f6f1e7;
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
-.skills-label { min-width: 0; }
+.skills-label { min-width: 0; transition: color .2s ease; }
 .skills-logo { display: block; width: 1.14rem; height: 1.14rem; object-fit: contain; }
 .skills-logo.skills-wordmark { width: 1.57rem; mix-blend-mode: multiply; }
 .skills-icon {
@@ -112,6 +105,57 @@
   stroke-linejoin: round;
 }
 
+/* Dense: fully connected layers (also used by the fully connected end of "e2e"). */
+.skills-link { stroke: var(--skills-line); stroke-width: 1; stroke-opacity: .34; transition: stroke-opacity .2s ease, stroke .2s ease; }
+.skills-link.is-feed { stroke-opacity: .5; }
+.skills-lead { stroke: var(--skills-line); stroke-width: 1.2; stroke-opacity: .42; stroke-dasharray: .1 4.2; transition: stroke-opacity .2s ease; }
+.skills-port { fill: var(--skills-line); transition: fill .2s ease; }
+.skills-output { fill: var(--skills-ground); stroke: var(--skills-line); stroke-width: 1.5; transition: stroke .2s ease; }
+.has-unit .skills-link { stroke-opacity: .13; }
+.has-unit .skills-link.is-active { stroke: var(--skills-bright); stroke-opacity: 1; stroke-width: 1.35; }
+.has-unit .skills-lead.is-active { stroke: var(--skills-bright); stroke-opacity: 1; }
+.has-unit .skills-port.is-active { fill: var(--skills-bright); }
+.has-unit .skills-output.is-active { stroke: var(--skills-bright); }
+.skills-nodes li.is-active .skills-symbol { border-color: var(--skills-bright); box-shadow: 0 0 0 3px #e9b47838; }
+.skills-nodes li.is-active .skills-label { color: #ffe9c4; }
+
+/* Weights: the same network with trained weights. A heavier line is a stronger link; the cool lines are negative. */
+.is-weights .skills-link:not(.is-feed) { stroke-width: var(--weight, 1); stroke-opacity: var(--strength, .34); }
+.is-weights .skills-link.is-minus { stroke: #7fa9c9; }
+.is-weights.has-unit .skills-link:not(.is-feed) { stroke-opacity: .1; }
+.is-weights.has-unit .skills-link.is-active { stroke-opacity: 1; stroke-width: var(--weight, 1.35); }
+.is-weights.has-unit .skills-link.is-minus.is-active { stroke: #a9cdea; }
+
+/* Conv: a stack of feature maps per group, and a kernel that projects onto the next stack (also the first
+   groups of "e2e"). */
+.is-conv, .is-e2e { padding-bottom: 1.3rem; }
+.is-conv .skills-group h4, .is-e2e .skills-group h4 { margin-bottom: .62rem; }
+.skills-plate { fill: #252521; stroke: var(--skills-line); stroke-opacity: .36; stroke-width: 1; transition: stroke-opacity .2s ease; }
+.skills-plate.is-front { fill: #2a2925; stroke-opacity: .66; }
+.skills-window { fill: var(--skills-line); fill-opacity: .16; stroke: var(--skills-bright); stroke-opacity: .9; stroke-width: 1; }
+.skills-cells { stroke: var(--skills-bright); stroke-opacity: .42; stroke-width: .75; }
+.skills-ray { stroke: var(--skills-bright); stroke-opacity: .6; stroke-width: .9; }
+.skills-pixel { fill: var(--skills-bright); }
+.has-active .skills-plate.is-active { stroke-opacity: .95; }
+.skills-group.is-stack .skills-hub {
+  top: 1.5rem;
+  left: 1.02rem;
+  width: .58rem;
+  height: .58rem;
+  border-radius: 2px;
+  box-shadow: 3.5px 3.5px 0 -1.5px var(--skills-ground), 3.5px 3.5px 0 0 #d9b27c99;
+}
+
+/* Blocks: a group is one layer, a block for its units and a flat volume under their names; between two layers
+   the volume changes height in a straight line. */
+.skills-band { fill: var(--skills-line); fill-opacity: .09; transition: fill-opacity .2s ease; }
+.skills-edge { stroke: var(--skills-line); stroke-opacity: .34; stroke-width: 1; transition: stroke-opacity .2s ease; }
+.skills-block-shape { fill: var(--skills-line); fill-opacity: .15; stroke: var(--skills-line); stroke-opacity: .66; stroke-width: 1; transition: fill-opacity .2s ease, stroke-opacity .2s ease; }
+.is-blocks.has-active .skills-band.is-active { fill-opacity: .16; }
+.is-blocks.has-active .skills-edge.is-active { stroke-opacity: .7; }
+.is-blocks.has-active .skills-block-shape.is-active { fill-opacity: .27; stroke-opacity: 1; }
+.is-blocks .skills-hub { top: 1.42rem; left: 1.2rem; width: .48rem; height: .88rem; border-radius: .24rem; background: #d9b27c40; }
+
 @media (max-width: 900px) {
   .skills-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -121,21 +165,18 @@
 }
 
 @media (max-width: 480px) {
-  .skills-map { grid-template-columns: 1fr; gap: .7rem; padding-top: .35rem; }
+  .skills-map { grid-template-columns: 1fr; gap: .7rem; }
   .skills-group { padding-top: .4rem; }
-  .skills-hub { top: 1.05rem; }
+  .skills-hub { top: 1.12rem; }
   .skills-group h4 { min-height: 2rem; }
 }
 
-/* The lines are drawn once, from the ribbon outwards, when the map first comes into view. */
+/* The drawing appears once, from the first group to the last, when the map first comes into view. */
 @media (prefers-reduced-motion: no-preference) {
-  .skills-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .skills-map.is-drawn .skills-line {
-    stroke-dashoffset: 0;
-    transition: stroke-dashoffset .95s cubic-bezier(.3, .62, .2, 1) calc(var(--order, 0) * 70ms), opacity .2s ease;
-  }
+  .skills-wiring > * { opacity: 0; }
+  .skills-map.is-drawn .skills-wiring > * { opacity: 1; transition: opacity .5s ease calc(var(--order, 0) * 80ms); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skills-line, .skills-hub, .skills-group h4 { transition: none; }
+  .skills-wiring *, .skills-hub, .skills-group h4, .skills-symbol, .skills-label { transition: none; }
 }

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Skills 디자인 시안 | Jongbin Kim</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css?v=20">
+  <link rel="stylesheet" href="assets/skills.css?v=12">
+  <style>
+    /* Preview only: the five Skills drawings, one under the other, each in the panel the home page uses. */
+    html { -webkit-user-select: auto; user-select: auto; }
+    .options { padding-block: 2.4rem 4.5rem; word-break: keep-all; }
+    .options-intro h1 { font-size: 1.85rem; line-height: 1.2; letter-spacing: -.03em; }
+    .options-intro p { max-width: 64ch; margin-top: .45rem; color: var(--muted); }
+    .options .module { margin-top: 1.6rem; }
+    .option + .option { margin-top: 2.6rem; }
+    .options .option-title { font-size: 1.14rem; font-weight: 650; line-height: 1.3; letter-spacing: -.01em; }
+    .option-note { max-width: 78ch; margin-top: .2rem; color: var(--muted); font-size: .93rem; }
+    .option .skills-block { margin-top: .85rem; }
+    .option-link { margin-top: .5rem; font-size: .88rem; }
+    .option-link a { color: #e4c79c; text-underline-offset: .2em; }
+  </style>
+</head>
+<body>
+  <main class="shell options" id="main">
+    <div class="options-intro">
+      <h1>Skills 디자인 시안</h1>
+      <p>배치는 지금 그대로 두고 그래픽만 바꾼 다섯 가지입니다. 스킬 위에 마우스를 올리면 그 스킬의 연결이 밝아집니다.</p>
+    </div>
+
+    <section class="module">
+      <section class="option" id="dense" aria-labelledby="dense-title">
+        <h2 class="option-title" id="dense-title">A. 완전연결 신경망</h2>
+        <p class="option-note">스킬 하나가 뉴런 하나입니다. 이웃한 그룹의 스킬끼리 모두 이어지고, 왼쪽에서 들어온 입력이 다섯 층을 지나 오른쪽 출력 하나로 나갑니다.</p>
+        <section class="about-block skills-block"><h3>Skills</h3><div data-skills="dense"></div></section>
+        <p class="option-link"><a href="index.html?skills=dense#skills-section">홈 화면에서 보기</a></p>
+      </section>
+
+      <section class="option" id="weights" aria-labelledby="weights-title">
+        <h2 class="option-title" id="weights-title">B. 학습된 가중치</h2>
+        <p class="option-note">A와 같은 구조에 가중치를 입혔습니다. 선이 굵을수록 강한 연결이고, 푸른 선은 음의 가중치입니다.</p>
+        <section class="about-block skills-block"><h3>Skills</h3><div data-skills="weights"></div></section>
+        <p class="option-link"><a href="index.html?skills=weights#skills-section">홈 화면에서 보기</a></p>
+      </section>
+
+      <section class="option" id="conv" aria-labelledby="conv-title">
+        <h2 class="option-title" id="conv-title">C. CNN 피처맵</h2>
+        <p class="option-note">그룹마다 피처맵이 겹쳐 쌓인 합성곱 층입니다. 겹친 장수가 스킬 개수이고, 작은 커널이 다음 층의 한 점으로 투영됩니다.</p>
+        <section class="about-block skills-block"><h3>Skills</h3><div data-skills="conv"></div></section>
+        <p class="option-link"><a href="index.html?skills=conv#skills-section">홈 화면에서 보기</a></p>
+      </section>
+
+      <section class="option" id="e2e" aria-labelledby="e2e-title">
+        <h2 class="option-title" id="e2e-title">D. End-to-end CNN</h2>
+        <p class="option-note">앞의 세 그룹은 합성곱 층, 뒤의 두 그룹은 완전연결 층이고 끝에 출력이 하나 있습니다. 입력에서 출력까지를 한 장의 네트워크로 그렸습니다.</p>
+        <section class="about-block skills-block"><h3>Skills</h3><div data-skills="e2e"></div></section>
+        <p class="option-link"><a href="index.html?skills=e2e#skills-section">홈 화면에서 보기</a></p>
+      </section>
+
+      <section class="option" id="blocks" aria-labelledby="blocks-title">
+        <h2 class="option-title" id="blocks-title">E. 레이어 블록</h2>
+        <p class="option-note">그룹을 층 블록으로 보고, 층의 크기가 변하는 모양을 직선으로 이은 구조도 스타일입니다. 선이 가장 적고 차분합니다.</p>
+        <section class="about-block skills-block"><h3>Skills</h3><div data-skills="blocks"></div></section>
+        <p class="option-link"><a href="index.html?skills=blocks#skills-section">홈 화면에서 보기</a></p>
+      </section>
+    </section>
+  </main>
+
+  <script src="assets/skills.js?v=12"></script>
+  <script>
+    fetch('content/profile.json?v=10', { cache: 'no-cache' })
+      .then(response => response.json())
+      .then(profile => {
+        for (const holder of document.querySelectorAll('[data-skills]')) renderSkills(holder, profile.skills, holder.dataset.skills);
+      });
+  </script>
+</body>
+</html>
