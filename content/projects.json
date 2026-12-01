@@ -1102,6 +1102,309 @@
     ]
   },
   {
+    "slug": "launch-slip-control",
+    "title": "Launch Slip Control for a Caddy Robot",
+    "cardTitle": "Launch Slip Control",
+    "category": "Mechatronics",
+    "organization": "KMU (AMSL) · IROVA",
+    "organizationLabel": "Collaboration",
+    "period": "2026",
+    "year": "2026",
+    "summary": "Wheel-slip suppression for a golf caddy starting on turf, using only torque commands and wheel encoders.",
+    "keywords": ["Model following control", "Traction control", "Wheel slip", "Differential drive"],
+    "note": "Under review at Mechatronics · Excellence Award, 2026 Keimyung paper competition",
+    "lede": "When the walker sets off again, a person-following caddy asks its wheels for the most torque it ever uses, and on turf a wheel can spin. This controller compares each wheel with a model of a wheel that grips, and takes the difference off the speed reference.",
+    "image": {
+      "src": "assets/slip/overview.webp",
+      "alt": "The golf caddy with an arrow round its drive wheel, beside a sketch: the wheel speed jumps above a no-slip model, and that amount is cut out of the speed reference",
+      "caption": ""
+    },
+    "cover": {
+      "src": "assets/slip/overview-wide.webp",
+      "size": [2320, 910],
+      "narrowSrc": "assets/slip/overview.webp",
+      "narrowSize": [1600, 960],
+      "alt": "The golf caddy, cut out of a field photo, with an arrow round its drive wheel. Beside it a sketch of two plots over time. Top: the wheel speed follows a no-slip model, then jumps above it; the gap is marked slip. Bottom: the speed reference, with the same amount taken off at that moment. Three steps are listed. Model: each drive wheel has a no-slip model that runs on the same torque command. Compare: a wheel that runs ahead of its model is slipping; the fast, positive part is kept. Ease off: that amount comes off the speed reference, and the speed loop lowers the torque.",
+      "caption": "The caddy and the idea: a wheel that runs ahead of its no-slip model is slipping, and that amount is taken off the speed reference. The curves are a sketch, not measured data."
+    },
+    "illustration": "control",
+    "heading": {
+      "people": [{ "name": "Jongbin Kim", "mark": "1" }, { "name": "Junghyun Choi", "mark": "1" }],
+      "affiliations": [{ "mark": "1", "name": "Department of Automotive Engineering, Keimyung University" }],
+      "venue": "Manuscript under review at Mechatronics (Elsevier) · Excellence Award, 2026 Keimyung University Student Research Paper Competition",
+      "actions": [
+        { "label": "Technical approach", "href": "#approach" },
+        { "label": "Turf trials", "href": "#validation" },
+        { "label": "Field test", "href": "#field-test" }
+      ]
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Why the start is the hard part",
+        "short": "Overview",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "A caddy that follows a golfer stops whenever the golfer stops. When the golfer walks on, the gap opens up before the cart has moved, and the speed controller answers with the largest torque it ever asks for. On turf, that is when a drive wheel breaks loose and turns faster than the ground passes under it.",
+              "A spinning wheel costs more than traction. The odometry counts wheel turns, so it reports motion that did not happen. The turf is torn. And the lurch that follows is unsettling for the person walking ahead.",
+              "Many slip controllers need the true ground speed of the vehicle, or a friction model of the surface. This caddy has neither. Its sensors are one 2D LiDAR for the person, an IMU, and an encoder in each of the two drive motors. The method here uses only the torque commands and those encoders. It sits between the person follower and the speed controller the caddy already had, and changes neither."
+            ]
+          },
+          {
+            "src": "assets/slip/platform.webp",
+            "size": [1200, 690],
+            "alt": "The caddy robot carrying a golf bag, with callouts to its 2D LiDAR, battery, main controller, a BLDC drive motor and the non-driven front wheels",
+            "type": "figure",
+            "measure": "medium",
+            "caption": "The platform, paper Fig. 1. Each rear wheel is driven by a 250 W BLDC motor with a built-in encoder. The front wheels are casters."
+          },
+          {
+            "type": "facts",
+            "items": [
+              { "label": "Mass in the trials", "value": "38.4 kg with a 15 kg golf bag" },
+              { "label": "Wheels", "value": "Radius 0.133 m, track 0.58 m" },
+              { "label": "Control period", "value": "0.5 ms on an STM32" },
+              { "label": "Signals the method uses", "value": "Torque commands and wheel encoders" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "approach",
+        "title": "How the slip is found and removed",
+        "short": "Technical approach",
+        "blocks": [
+          {
+            "src": "assets/slip/diagram-loop.svg",
+            "size": [840, 432],
+            "alt": "Block diagram. A person follower sends a speed reference through a summing point to a speed PI controller, a torque split and the two wheels; the measured speed returns to the PI controller. An added layer feeds the same torque command to a no-slip wheel model, subtracts the model speed from the encoder speed, keeps the positive part, high-pass filters it at 0.1 Hz, combines and scales left and right, and subtracts the result from the speed reference.",
+            "type": "figure",
+            "frame": "diagram",
+            "caption": "The control loop, redrawn from the paper’s Figs. 4 and 6. The amber frame is the added layer. Everything outside it is the controller the caddy already had."
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "title": "Run a wheel that grips",
+                "text": "Each drive wheel has a model: a first-order system with the inertia of the wheel plus that wheel’s share of the cart’s mass. It is driven by the same torque command as the real wheel, so it gives the speed the wheel should have while it grips."
+              },
+              {
+                "title": "Compare, and keep what is fast and positive",
+                "text": "A wheel that breaks loose no longer has to pull the cart, so it runs ahead of its model. In the trial without feedback it accelerated up to about four times as fast as the model. The difference is the slip residual. Its negative part is discarded, and a 0.1 Hz high-pass filter removes what changes slowly: slopes, load and model error."
+              },
+              {
+                "title": "Take it off the speed reference",
+                "text": "The residuals of the two wheels are combined into one speed, scaled by a gain and subtracted from the reference that the follower sends down. The speed loop then lowers the torque on its own."
+              },
+              {
+                "title": "Let it fade",
+                "text": "Because the residual passes through the high-pass filter, the correction dies away with a time constant of about 1.6 s and the reference returns to what the follower asked for. No separate recovery logic is needed."
+              }
+            ]
+          },
+          {
+            "type": "formulas",
+            "items": [
+              { "label": "No-slip model of one wheel", "formula": "J_n · dω_m/dt + B_n · ω_m = τ" },
+              { "label": "Slip residual", "formula": "e = ω − ω_m" },
+              { "label": "Slip component of that wheel", "formula": "S = r · HPF[ max(0, e) ]" },
+              { "label": "Corrected reference", "formula": "v_{rc} = v_r − max(0, K_s · φ(S_L, S_R))" }
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "Model-following traction control on electric vehicles subtracts such a residual from the torque command. On this cart a speed loop sits above the torque. Its integrator treats a torque cut as a disturbance and works to put the torque back. A lower reference is a new set point, so the same integrator works toward it instead.",
+              "Only a wheel that runs ahead of the model causes a correction. Whatever holds the wheel back, such as the rolling resistance of turf, an uphill slope or a heavier bag, makes the residual negative, and the negative part is discarded. The paper shows that, while the cart accelerates, this holds as long as the model’s resistance and inertia are no larger than the real ones.",
+              "Three ways of combining the left and right wheel were compared. They share the detector and the speed controller."
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "The three feedback laws, paper Table 3.",
+            "headers": ["Law", "Left and right are combined by", "The reference is corrected by", "Gain"],
+            "rows": [
+              ["AVG", "their average", "subtraction", "2.0"],
+              ["MAX", "the larger one", "subtraction", "2.0"],
+              ["DIV", "their average", "division by 1 + ρ, where ρ grows with the slip", "5.0"]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "validation",
+        "title": "Start-up trials on turf",
+        "short": "Turf trials",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The three laws and the unchanged controller (BASE) were run on the same flat, dry turf with grass about 8 cm long. The cart carried a 15 kg golf bag. A walker set off at a brisk pace from the same point each time, and the cart followed from standstill. Each law was run five or more times with different gains. The plots show one representative start."
+            ]
+          },
+          {
+            "type": "gallery",
+            "columns": 2,
+            "columnsSmall": 1,
+            "items": [
+              {
+                "src": "assets/slip/trial-base.webp",
+                "size": [724, 1054],
+                "alt": "Two plots for the left wheel without slip feedback. Top: near 2 s the encoder speed jumps to 25 rad/s while the model is near 14 rad/s. Bottom: the slip residual peaks at about 10 rad/s.",
+                "title": "Without slip feedback",
+                "text": "Left wheel, paper Fig. 8. Near 2 s the encoder speed (top) jumps above the model, and the slip residual (bottom) reaches about 10 rad/s."
+              },
+              {
+                "src": "assets/slip/trial-max.webp",
+                "size": [724, 1054],
+                "alt": "Two plots for the left wheel with MAX feedback. Top: the encoder speed stays close to the model while both rise. Bottom: the slip residual stays below 4 rad/s.",
+                "title": "With MAX feedback",
+                "text": "Left wheel, paper Fig. 10. The encoder stays near the model, and the residual stays below 4 rad/s. The axis ranges differ from the other plot."
+              }
+            ]
+          },
+          {
+            "type": "gallery",
+            "columns": 2,
+            "columnsSmall": 1,
+            "items": [
+              {
+                "src": "assets/slip/trial-max-reference.webp",
+                "size": [715, 541],
+                "alt": "The speed reference rises to about 3 m/s. The feedback curve has peaks up to about 1.1 m/s, and the corrected reference shows matching notches.",
+                "title": "What reaches the speed loop",
+                "text": "The same MAX start, paper Fig. 10. Reference is what the follower asks for, Feedback is the amount taken off (up to about 1.1 m/s), and Corrected is what the speed loop receives."
+              },
+              {
+                "src": "assets/slip/trial-max-distance.webp",
+                "size": [715, 541],
+                "alt": "The distance between the person and the robot rises from 0.4 m to about 2.2 m and settles near 1.4 m.",
+                "title": "Distance to the walker",
+                "text": "The gap peaks at about 2.2 m as the walker sets off, then settles at 1.3 to 1.5 m."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "One representative start per condition (paper Table 5 and Section 5.2). The residual is the largest positive slip residual of the left wheel during the start. BASE applies no correction, and the paper gives no gap for it.",
+            "headers": ["Condition", "Largest residual, rad/s", "Change from BASE", "Largest correction, m/s", "Widest gap, m"],
+            "rows": [
+              ["BASE", "10.4", "–", "–", "–"],
+              ["AVG", "3.9", "−62%", "≈ 0.5", "≈ 2.3"],
+              ["MAX", "3.8", "−63%", "≈ 1.1", "≈ 2.2"],
+              ["DIV", "2.6", "−75%", "≈ 1.1", "≈ 1.9"]
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "All three laws cut the detected slip. The order among them is not settled. The walker’s start differed from trial to trial (peak references of about 2.4, 2.9 and 2.3 m/s), each law was tuned on its own, and the ranking has not been tested statistically over repeated trials.",
+              "The cart has no independent ground-speed sensor. These numbers are therefore reductions in detected slip, measured by the same residual that the controller feeds back.",
+              "After each correction the reference came back, and neither the gap nor the residual grew again within the 9 s records. Slip and correction did not start to alternate."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "field-test",
+        "title": "On the golf course",
+        "short": "Field test",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "MAX reacts in full when only one wheel slips, and its correction does not depend on how fast the cart is asked to go. It was left running inside the normal following loop for a field test on a golf course: about 2 h and 2.8 km, with 38 starts from standstill."
+            ]
+          },
+          {
+            "type": "gallery",
+            "columns": 2,
+            "columnsSmall": 1,
+            "items": [
+              {
+                "src": "assets/slip/field-distance.webp",
+                "size": [733, 502],
+                "alt": "Following distance over 100 s: steady near 1.6 m, a dip to 1.2 m near 20 s, and a drop to zero after 90 s.",
+                "title": "Following distance",
+                "text": "About 100 s of the 2 h record, paper Fig. 13. The dip near 20 s is a tight turn. The zero at the end is not a distance: the cart had been switched to manual mode."
+              },
+              {
+                "src": "assets/slip/field-speed.webp",
+                "size": [733, 502],
+                "alt": "Cart speed over 100 s: near 1 m/s, a dip to 0.2 m/s near 20 s, and a stop near 90 s.",
+                "title": "Cart speed",
+                "text": "About 1.0 m/s behind a steady walker. Near 90 s the walker stops, and the cart stops behind."
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "While the walker kept a steady pace, the cart held about 1.0 m/s and a gap of 1.5 to 1.7 m. This test had no run without the feedback, and nothing in it was set up to provoke slip. It shows the layer working in ordinary use. It does not show how much slip the layer removed."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "limits",
+        "title": "What is shown and what is not",
+        "short": "Limits",
+        "blocks": [
+          {
+            "type": "columns",
+            "columns": [
+              {
+                "title": "Shown",
+                "items": [
+                  { "title": "Detection without extra sensors", "text": "A slip residual for each wheel, from torque commands and encoders alone." },
+                  { "title": "Less detected slip at the start", "text": "A peak residual 62 to 75% lower than without feedback, in representative starts on turf." },
+                  { "title": "Use inside the following loop", "text": "About 2 h and 2.8 km on a golf course with the MAX law." }
+                ]
+              },
+              {
+                "title": "Still open",
+                "items": [
+                  {
+                    "title": "Other kinds of slip",
+                    "text": "Slip under braking, sideways slip and slip in pivot turns were not tested. The trials were straight starts, on one cart and one turf."
+                  },
+                  {
+                    "title": "Long wheel spin",
+                    "text": "By design the correction fades with a time constant of about 1.6 s. A wheel that keeps spinning is corrected only at first."
+                  },
+                  {
+                    "title": "Low-drag surfaces",
+                    "text": "Where the ground resists less than the model assumes, or the load is lighter, a small false residual can appear. The paper gives its bound."
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "publications",
+        "title": "Paper",
+        "blocks": [
+          {
+            "type": "talks",
+            "items": [
+              {
+                "title": "Velocity-Reference-Based Model Following Control for Suppressing Launch Traction Slip of a Caddie Robot",
+                "people": "Jongbin Kim and Junghyun Choi",
+                "venue": "Manuscript under review at Mechatronics (Elsevier), 2026"
+              },
+              { "title": "Excellence Award, 2026 Keimyung University Student Research Paper Competition", "venue": "Awarded to this study in November 2026" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "slug": "v2x-route-planning",
     "title": "Energy-Efficient V2X Route Planning",
     "cardTitle": "V2X Route Planning",
@@ -1118,7 +1421,7 @@
     "illustration": "route",
     "heading": {
       "people": [{ "name": "Jongbin Kim" }],
-      "venue": "Keimyung University Student Research Paper Competition · 2025",
+      "venue": "Encouragement Award · Keimyung University Student Research Paper Competition · 2025",
       "actions": [
         { "label": "Paper results", "href": "#validation" },
         { "label": "Try the simulation", "href": "#simulation" },
@@ -1205,7 +1508,7 @@
         "title": "Publication",
         "blocks": [
           { "type": "talks", "items": [
-            { "title": "Optimal Trajectory Generation Algorithm based on V2X Communication for Energy-Efficient Autonomous Driving in Urban Multi-Lane Environments", "people": "Jongbin Kim", "venue": "Keimyung University Student Research Paper Competition · 2025", "links": [{ "label": "Original paper (PDF)", "url": "https://jbin02.github.io/papers/Optimal%20Trajectory%20Generation%20Algorithm%20based%20on%20V2X%20Communication%20for%20Energy-Efficient%20Autonomous%20Driving%20in%20Urban%20Multi-Lane%20Environments.pdf" }] }
+            { "title": "Optimal Trajectory Generation Algorithm based on V2X Communication for Energy-Efficient Autonomous Driving in Urban Multi-Lane Environments", "people": "Jongbin Kim", "venue": "Encouragement Award · Keimyung University Student Research Paper Competition · 2025", "links": [{ "label": "Original paper (PDF)", "url": "https://jbin02.github.io/papers/Optimal%20Trajectory%20Generation%20Algorithm%20based%20on%20V2X%20Communication%20for%20Energy-Efficient%20Autonomous%20Driving%20in%20Urban%20Multi-Lane%20Environments.pdf" }] }
           ] }
         ]
       }
