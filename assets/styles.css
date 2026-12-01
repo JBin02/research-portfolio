@@ -28,7 +28,8 @@ img, video { -webkit-touch-callout: none; }
 :focus-visible { outline: 2px solid #f1d4ad; outline-offset: 4px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  html.portfolio-home { scroll-behavior: smooth; }
+  /* In-page links glide to their section: the home navigation, and "On this page" on a project page. */
+  html.portfolio-home, html.portfolio-detail { scroll-behavior: smooth; }
   .home .module:target > .module-heading { animation: section-arrival .62s cubic-bezier(.2, .72, .26, 1); }
   @keyframes section-arrival {
     from { opacity: .58; transform: translateY(14px); }
