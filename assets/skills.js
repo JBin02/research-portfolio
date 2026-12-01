@@ -169,15 +169,15 @@ function renderSkills(container, groups) {
     window.addEventListener('resize', connect);
   }
 
-  // The lines are drawn once, when the map first comes into view.
-  if ('IntersectionObserver' in window) {
-    const arrival = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      container.classList.add('is-drawn');
-      arrival.disconnect();
-    }, { threshold: .3 });
-    arrival.observe(container);
-  } else {
+  // The lines are drawn once, when the top of the map has come well into view.
+  function arrive() {
+    const box = container.getBoundingClientRect();
+    if (box.top > window.innerHeight * .78 || box.bottom < 0) return;
     container.classList.add('is-drawn');
+    window.removeEventListener('scroll', arrive);
+    window.removeEventListener('resize', arrive);
   }
+  window.addEventListener('scroll', arrive, { passive: true });
+  window.addEventListener('resize', arrive);
+  arrive();
 }
