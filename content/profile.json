@@ -84,7 +84,8 @@
     { "title": "Programming & robotics", "items": ["Python", "C", "C++", "ROS 1/2"] },
     { "title": "Perception", "items": ["OpenCV", "PyTorch"] },
     { "title": "Embedded systems", "items": ["STM32", "Arduino"] },
-    { "title": "Simulation", "items": ["MATLAB", "MORAI", "CarSim", "CarMaker", "CARLA"] }
+    { "title": "Simulation", "items": ["MATLAB", "MORAI", "CarSim", "CarMaker", "CARLA"] },
+    { "title": "Design", "items": ["CATIA", "AutoCAD", "3D Printing"] }
   ],
   "awards": [
     { "event": "KAIST Mobility Challenge", "award": "Excellence Award" },
