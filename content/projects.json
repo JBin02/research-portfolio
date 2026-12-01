@@ -1102,9 +1102,9 @@
     ]
   },
   {
-    "slug": "launch-slip-control",
-    "title": "Launch Slip Control for a Caddy Robot",
-    "cardTitle": "Launch Slip Control",
+    "slug": "caddy-traction-control",
+    "title": "Traction Control for a Caddy Robot on Turf",
+    "cardTitle": "Traction Control on Turf",
     "category": "Mechatronics",
     "organization": "KMU (AMSL) · IROVA",
     "organizationLabel": "Collaboration",
