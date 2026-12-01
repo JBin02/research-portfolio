@@ -1113,8 +1113,8 @@
     "keywords": ["V2X", "SPaT", "BSM", "Dijkstra routing", "Eco-routing"],
     "note": "MORAI K-City comparison · interactive signal timing simulation",
     "lede": "A distance-based planner can send an electric vehicle into a series of red lights. This study uses signal timing and connected-vehicle data to reconsider which route the vehicle should take through urban traffic.",
-    "image": { "src": "assets/v2x-study/paper-morai.webp", "alt": "A multilane intersection from the study’s MORAI simulation", "caption": "MORAI simulation · paper Fig. 1" },
-    "cover": { "src": "assets/v2x-study/paper-morai.webp", "size": [864, 486], "alt": "A simulated multilane urban intersection with vehicles and marked lane boundaries in MORAI", "caption": "The simulated urban driving environment in MORAI. Source: Kim (2025), Fig. 1." },
+    "image": { "src": "assets/v2x-study/overview.webp", "alt": "V2X routing overview with a MORAI route plot and a schematic of the planner", "caption": "" },
+    "cover": { "src": "assets/v2x-study/overview.webp", "size": [1000, 600], "alt": "The K-City route selected in MORAI and a schematic showing how SPaT and map data feed route selection", "caption": "MORAI route plot from Kim (2025), Fig. 9, with a simplified signal-aware planning diagram." },
     "illustration": "route",
     "heading": {
       "people": [{ "name": "Jongbin Kim" }],
@@ -1135,7 +1135,10 @@
             "The route with the shortest distance can be slow if the vehicle reaches several intersections when the lights are red or queues are long. The 2025 study asked whether vehicle-to-everything (V2X) messages could improve route selection and reduce the work needed to accelerate again.",
             "The experiment used a 1,970 kg Hyundai Ioniq 5 model in MORAI’s digital K-City environment. A distance-weighted Dijkstra planner and the proposed V2X-weighted planner were compared between the same origin and destination."
           ] },
-          { "type": "figure", "src": "assets/v2x-study/paper-kcity.webp", "size": [864, 486], "alt": "Aerial view of K-City’s road network and test intersections", "caption": "The K-City test facility represented in the MORAI model. Source: Kim (2025), Fig. 2." }
+          { "type": "gallery", "columns": 2, "columnsSmall": 1, "items": [
+            { "src": "assets/v2x-study/paper-morai.webp", "size": [864, 486], "alt": "Simulated multilane intersection with vehicles and marked lane boundaries in MORAI", "title": "MORAI simulation", "text": "The simulated urban driving environment. Kim (2025), Fig. 1." },
+            { "src": "assets/v2x-study/paper-kcity.webp", "size": [864, 486], "alt": "Aerial view of K-City’s road network and test intersections", "title": "K-City test facility", "text": "The site represented in the MORAI model. Kim (2025), Fig. 2." }
+          ] }
         ]
       },
       {
