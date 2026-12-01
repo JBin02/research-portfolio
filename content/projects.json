@@ -1342,24 +1342,91 @@
     "organization": "Keimyung University",
     "period": "January–March 2025",
     "year": "2025",
-    "summary": "Adaptive GPS and inertial fusion for paths through obstructed urban environments.",
-    "keywords": ["GNSS multipath", "Adaptive weighting", "EKF", "Path planning"],
-    "lede": "A vehicle localization approach that adapts to low-quality GPS measurements when buildings or other structures reflect satellite signals.",
-    "image": null,
+    "summary": "Adaptive fusion of RTK-GPS and IMU measurements for path tracking under urban multipath.",
+    "keywords": ["GNSS multipath", "DWCA", "Adaptive Kalman filtering", "Pure Pursuit"],
+    "note": "KSAE Spring 2025 · scale-vehicle trials and original trajectory plots",
+    "lede": "Satellite signals can reflect off buildings and shift a vehicle's estimated position. This study uses GPS quality indicators to decide how strongly each satellite fix should correct an inertial state estimate.",
+    "image": { "src": "assets/gnss-study/overview.webp", "alt": "Urban test route and a comparison of RTK-GPS and DWCA position estimates", "caption": "" },
+    "cover": { "src": "assets/gnss-study/overview.webp", "size": [1000, 600], "alt": "Aerial view of the urban multipath test route beside the original RTK-GPS and DWCA trajectory comparison", "caption": "Urban multipath course and trajectory comparison, from the KSAE 2025 poster." },
     "illustration": "route",
-    "overview": "In a city, reflected satellite signals can pull a position estimate away from the actual trajectory. The project used a low-cost sensor combination to support real-time path planning in areas with inconsistent GPS reception.",
-    "approach": [
-      { "title": "Fuse GPS and inertial data", "text": "An extended Kalman filter combines satellite fixes with measurements from an inertial measurement unit." },
-      { "title": "Adjust the fusion weights", "text": "An adaptive weighting method changes the influence of GPS measurements as their reliability varies." },
-      { "title": "Plan from the fused estimate", "text": "The vehicle uses the updated estimate as a localization input for real-time path planning." }
-    ],
-    "validation": "The method was tested on real vehicles in areas with limited satellite reception and urban multipath. The KSAE paper provides the experimental setup and comparisons.",
-    "results": null,
-    "publications": [
-      { "title": "Implementation of Real-time Path Planning Algorithms in Urban Multipath Environments using Low-Cost Sensor Fusion", "meta": "Jongbin Kim, Bumyeon Lee, Junghyun Choi · KSAE Spring Conference 2025", "url": "https://jbin02.github.io/papers/Implementation%20of%20Real-time%20Path%20Planning%20Algorithms%20in%20Urban%20Multipath%20Enviroments%20using%20Low-Cost%20Sensor%20Fusion.pdf" }
-    ],
-    "video": { "title": "Vehicle trial footage", "url": null },
-    "sourceUrl": "https://jbin02.github.io/"
+    "heading": {
+      "people": [{ "name": "Jongbin Kim", "mark": "1" }, { "name": "Bumyeon Lee", "mark": "2" }, { "name": "Junghyun Choi", "mark": "1" }],
+      "affiliations": [{ "mark": "1", "name": "Department of Automotive Engineering, Keimyung University" }, { "mark": "2", "name": "Department of Mechanical Engineering, Keimyung University" }],
+      "venue": "KSAE Spring Conference · May 2025 · 25SKSAE_J078",
+      "actions": [
+        { "label": "Sensor fusion", "href": "#approach" },
+        { "label": "Trial results", "href": "#validation" },
+        { "label": "Read the paper", "href": "https://jbin02.github.io/papers/Implementation%20of%20Real-time%20Path%20Planning%20Algorithms%20in%20Urban%20Multipath%20Enviroments%20using%20Low-Cost%20Sensor%20Fusion.pdf" }
+      ]
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Localization on a 1/5-scale vehicle",
+        "short": "Overview",
+        "blocks": [
+          { "type": "text", "paragraphs": [
+            "Building reflections can introduce abrupt changes in a satellite-based position estimate. Tree cover or surrounding buildings can also limit satellite reception. These changes matter to a path tracker because each estimate determines which point on the reference path the vehicle aims for next.",
+            "The researchers mounted a u-blox C099-F9P RTK-GPS receiver and an inertial measurement unit (IMU) on a 1/5-scale autonomous vehicle. Their ROS-based implementation used the Dynamic Weight Correction Algorithm (DWCA) to fuse the measurements and supply a position estimate for following a predefined path. The paper reports a 10 ms processing cycle for this implementation."
+          ] }
+        ]
+      },
+      {
+        "id": "approach",
+        "title": "Adaptive GPS and IMU fusion",
+        "short": "Sensor fusion",
+        "blocks": [
+          { "type": "figure", "frame": "diagram", "src": "assets/gnss-study/fusion-flow.svg", "size": [1040, 640], "alt": "GNSS position and signal quality plus IMU acceleration feed the DWCA estimator. The fused position supports Pure Pursuit steering and IMU pitch is used in speed adjustment.", "caption": "Estimator and path-following workflow redrawn from the paper. GPS quality adjusts the position update. IMU acceleration contributes to state estimation, and pitch is used separately in speed adjustment." },
+          { "type": "steps", "items": [
+            { "title": "Predict a planar state.", "text": "The filter estimates x and y position, velocity, and acceleration. Separate observation models use RTK-GPS to update position and the IMU to update acceleration." },
+            { "title": "Adjust trust in GPS.", "text": "Satellite count, signal-to-noise ratio, geometric dilution of precision, and position variance contribute to a confidence score. Lower confidence increases GPS measurement covariance and reduces how strongly a fix corrects the estimate." },
+            { "title": "Track the reference path.", "text": "Pure Pursuit uses the estimated position and a speed-dependent lookahead point to compute steering. The speed controller accounts for path curvature and slope and smooths the resulting speed command." }
+          ] },
+          { "type": "formulas", "items": [
+            { "label": "GPS quality score, paper Eq. 1", "formula": "α = 0.3 sat + 0.3 SNR + 0.2 GDOP + 0.2 VAR" },
+            { "label": "GPS covariance, paper Eq. 2", "formula": "R_{GPS} = R₀ × 10 / max(0.01, α)" },
+            { "label": "Poster examples (R₀ = I)", "formula": "α = 0.2 → 50I · α = 0.5 → 20I · α = 1.0 → 10I" }
+          ] }
+        ]
+      },
+      {
+        "id": "validation",
+        "title": "What changed across the three test settings",
+        "short": "Trial results",
+        "blocks": [
+          { "type": "text", "paragraphs": ["The maps mark the test courses in yellow. The plots compare RTK-GPS (green) with DWCA (red) in UTM coordinates. The paper presents the urban and open-area trials. The poster also shows the shaded route. The comparisons describe trajectory continuity qualitatively."] },
+          { "type": "table", "caption": "Observations reported in the paper and poster.", "headers": ["Test setting", "RTK-GPS baseline", "DWCA estimate"], "rows": [
+            ["Urban multipath", "Abrupt excursions near turns and transitions", "A more continuous trace"],
+            ["Shaded route", "Temporary degradation or loss of position", "A continuous estimate over the shown segment"],
+            ["Open area", "A stable trace", "A stable trace that closely follows the RTK-GPS trace"]
+          ] },
+          { "type": "gallery", "columns": 2, "columnsSmall": 1, "items": [
+            { "src": "assets/gnss-study/experiment-urban-site.webp", "size": [718, 681], "alt": "Aerial map of the urban route between buildings and trees, marked in yellow", "title": "Urban multipath test site", "text": "A route between buildings and trees. KSAE poster." },
+            { "src": "assets/gnss-study/experiment-urban-path.webp", "size": [789, 635], "alt": "UTM trajectory plot showing abrupt RTK-GPS excursions and a smoother DWCA estimate in the urban run", "title": "Urban trajectory comparison", "text": "RTK-GPS shows larger excursions near the bend. Paper Fig. 3, as shown on the poster." }
+          ] },
+          { "type": "gallery", "columns": 2, "columnsSmall": 1, "items": [
+            { "src": "assets/gnss-study/experiment-shaded-site.webp", "size": [800, 771], "alt": "Aerial map of the shaded route beside trees and courts, marked in yellow", "title": "Shaded test site", "text": "A partly covered path alongside trees and buildings. KSAE poster." },
+            { "src": "assets/gnss-study/experiment-shaded-path.webp", "size": [789, 635], "alt": "RTK-GPS and DWCA traces on the shaded course", "title": "Shaded trajectory comparison", "text": "The DWCA trace spans gaps between RTK-GPS samples. KSAE poster." }
+          ] },
+          { "type": "gallery", "columns": 2, "columnsSmall": 1, "items": [
+            { "src": "assets/gnss-study/experiment-open-site.webp", "size": [454, 447], "alt": "Aerial map of the loop used for the open-area run, marked in yellow", "title": "Open-area test site", "text": "The open-sky comparison course. KSAE poster." },
+            { "src": "assets/gnss-study/experiment-open-path.webp", "size": [789, 635], "alt": "Near-overlapping RTK-GPS and DWCA trajectory estimates around the open-area loop", "title": "Open-area trajectory comparison", "text": "The estimates largely overlap with stable reception. Paper Fig. 4, as shown on the poster." }
+          ] }
+        ]
+      },
+      {
+        "id": "publications",
+        "title": "Publication",
+        "blocks": [
+          { "type": "talks", "items": [
+            { "title": "Implementation of Real-time Path Planning Algorithms in Urban Multipath Environments using Low-Cost Sensor Fusion", "people": "Jongbin Kim, Bumyeon Lee, and Junghyun Choi", "venue": "2025 KSAE Spring Conference, pp. 1664–1667, 25SKSAE_J078", "links": [
+              { "label": "KSAE proceedings", "url": "https://ksae.org/journal_list/search_index.php?mode=view&sid=56795" },
+              { "label": "Paper (PDF)", "url": "https://jbin02.github.io/papers/Implementation%20of%20Real-time%20Path%20Planning%20Algorithms%20in%20Urban%20Multipath%20Enviroments%20using%20Low-Cost%20Sensor%20Fusion.pdf" }
+            ] }
+          ] }
+        ]
+      }
+    ]
   },
   {
     "slug": "low-cost-line-tracing",

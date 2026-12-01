@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="640" viewBox="0 0 1040 640" role="img" aria-labelledby="title desc">
+  <title id="title">Adaptive GNSS and inertial fusion for vehicle path tracking</title>
+  <desc id="desc">The GPS receiver provides a position with NTRIP corrections and quality indicators. The IMU provides acceleration and vehicle attitude. The adaptive Kalman filter estimates planar position, velocity, and acceleration. When GPS confidence falls, the filter raises its GPS measurement covariance. Fused position feeds Pure Pursuit steering. IMU pitch and reference path curvature inform speed adjustment.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#eee5d4" stroke-opacity=".065"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#c7b59b"/>
+    </marker>
+    <marker id="pitch-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#a5c8db"/>
+    </marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; }
+      .card { fill: #2a2925; stroke: #7a6c59; stroke-width: 1.3; }
+      .heading { fill: #fff3dd; font-size: 28px; font-weight: 650; }
+      .copy { fill: #ddd3c4; font-size: 20px; }
+      .detail { font-size: 17px; font-weight: 600; }
+      .flow, .pitch { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.5; }
+      .flow { stroke: #c7b59b; marker-end: url(#arrow); }
+      .pitch { stroke: #a5c8db; stroke-dasharray: 6 6; marker-end: url(#pitch-arrow); }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1038" height="638" rx="20" fill="#211f1b" stroke="#615647" stroke-width="2"/>
+  <rect x="2" y="2" width="1036" height="636" rx="19" fill="url(#grid)"/>
+
+  <path class="flow" d="M252 171V191Q252 202 263 202H394Q405 202 405 213V226"/>
+  <path class="flow" d="M788 171V191Q788 202 777 202H646Q635 202 635 213V226"/>
+  <path class="flow" d="M405 407V443Q405 454 394 454H263Q252 454 252 465V484"/>
+  <path class="pitch" d="M952 171H988Q1014 171 1014 197V426Q1014 454 986 454H799Q788 454 788 465V484"/>
+  <text class="detail" x="270" y="443" fill="#e6d9c5">Fused position</text>
+  <text class="detail" x="884" y="443" fill="#a5c8db">IMU pitch</text>
+
+  <g>
+    <rect class="card" x="35" y="36" width="434" height="135" rx="12"/>
+    <path d="M56 37H120" stroke="#9ac8ae" stroke-width="3" stroke-linecap="round"/>
+    <text class="heading" x="59" y="79">RTK-GPS</text>
+    <text class="copy" x="59" y="110">Position with NTRIP corrections</text>
+    <text class="copy" x="59" y="140">Satellites, SNR, GDOP, position variance</text>
+  </g>
+  <g>
+    <rect class="card" x="571" y="36" width="434" height="135" rx="12"/>
+    <path d="M592 37H656" stroke="#a5c8db" stroke-width="3" stroke-linecap="round"/>
+    <text class="heading" x="595" y="79">IMU</text>
+    <text class="copy" x="595" y="110">Acceleration for the filter update</text>
+    <text class="copy" x="595" y="140">Pitch for slope compensation</text>
+  </g>
+
+  <g>
+    <rect x="174" y="228" width="692" height="179" rx="13" fill="#332d22" stroke="#c3a373" stroke-width="1.4"/>
+    <path d="M195 229H274" stroke="#edc691" stroke-width="3" stroke-linecap="round"/>
+    <text class="heading" x="198" y="273">DWCA adaptive Kalman filter</text>
+    <text class="copy" x="198" y="310">Predict planar position, velocity, and acceleration.</text>
+    <text class="copy" x="198" y="341">Raise GPS measurement covariance as confidence falls.</text>
+    <text class="copy" x="198" y="372">Screen position outliers and fuse GPS and IMU updates.</text>
+  </g>
+
+  <g>
+    <rect class="card" x="35" y="486" width="434" height="118" rx="12"/>
+    <text class="heading" x="59" y="532">Pure Pursuit steering</text>
+    <text class="copy" x="59" y="565">Track a look-ahead point on the path.</text>
+  </g>
+  <g>
+    <rect class="card" x="571" y="486" width="434" height="118" rx="12"/>
+    <text class="heading" x="595" y="532">Speed adjustment</text>
+    <text class="copy" x="595" y="565">Use reference path curvature and pitch.</text>
+  </g>
+</svg>
