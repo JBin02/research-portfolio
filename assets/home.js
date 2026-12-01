@@ -204,6 +204,10 @@ function showProjects(projects) {
   status.textContent = 'No projects are listed yet.';
 }
 
+const aboutProfileLinks = document.querySelector('.hero-inner .profile-links').cloneNode(true);
+aboutProfileLinks.classList.add('about-profile-links');
+document.querySelector('.about-overview').append(aboutProfileLinks);
+
 const portfolioContentReady = Promise.all([
   readContent('content/profile.json?v=8').then(showProfile).catch(() => {
     document.querySelector('#profile-bio').textContent = 'The full profile could not be loaded. Refresh to try again.';
