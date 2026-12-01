@@ -822,6 +822,14 @@
             ]
           },
           {
+            "src": "assets/footprint/diagram-turnback.svg",
+            "size": [840, 446],
+            "alt": "Top view of a simulated run. The person walks out, turns round and walks back past the cart. The cart enters the hairpin mode when the trail folds, turns on the spot while the person is out of view and a prediction stands in, sees the person again, and then starts a new trail.",
+            "type": "figure",
+            "frame": "diagram",
+            "caption": "The “Turns back” scenario of the simulation. The hairpin starts while the person is still in view. The prediction covers the 1.3 s in which they are not."
+          },
+          {
             "type": "chart",
             "data": "content/footprint-range.json",
             "label": "Simulated run in which the person outruns the cart: range to the person, position uncertainty and cart speed over 10 seconds",
