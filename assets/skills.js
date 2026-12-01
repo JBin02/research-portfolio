@@ -1,5 +1,5 @@
-// Skills: a top-view drawing of a small autonomous car (in index.html) beside the list of skill groups.
-// Each group is numbered, and the same number sits in a balloon on the part of the car where that group does its work.
+// Skills: the groups stand side by side, drawn as a route map. A ribbon of lines runs above the columns; one line
+// leaves it for each group, passes the group's marker and runs down through that group's skills like stations.
 function renderSkills(container, groups) {
   const svgNamespace = 'http://www.w3.org/2000/svg';
   const logos = {
@@ -27,14 +27,14 @@ function renderSkills(container, groups) {
     'AutoCAD': { color: '#c73354', d: 'M5 19 19 5l2 2L7 21l-2-2Zm4-4 2 2m1-5 2 2m1-5 2 2' },
     '3D Printing': { color: '#7750bc', d: 'M4 4h16v16H4zM4 8h16m-8 0v3m-2 0h4l-2 3-2-3ZM7 17h10' },
   };
-  // Which part of the drawing a group belongs to, by the words in its title.
-  const anchors = [
-    ['computer', /program|software|robotic/i],
-    ['lidar', /percept|vision|sensing/i],
-    ['board', /embedded|firmware|electronic/i],
-    ['twin', /simulat/i],
-    ['body', /design|cad|mechanical/i],
-  ];
+  // One colour per group, in list order. The set was checked on the panel's dark surface: neighbours stay distinct
+  // under the common colour-vision deficiencies. A sixth group and beyond use the stylesheet's default colour.
+  const lineColors = ['#cc9140', '#4f9ae8', '#e6704a', '#3bb091', '#9980ea'];
+  // Geometry of the ribbon, in CSS pixels.
+  const pitch = 5;      // distance between neighbouring lines in the ribbon
+  const turn = 10;      // length of the 45° step where a line leaves the ribbon
+  const lead = 24;      // from the lowest line of the ribbon down to the centre of the group markers
+  const origin = 3.5;   // where the ribbon starts, under its end cap
 
   function drawGlyph(skill) {
     const { color, d } = glyphs[skill] || { color: '#876749', d: 'M12 3 21 12 12 21 3 12Z' };
@@ -62,47 +62,31 @@ function renderSkills(container, groups) {
     return image;
   }
 
-  const sheet = container.closest('.skills-sheet');
-  const drawing = sheet?.querySelector('.skills-drawing');
-  const free = new Map(anchors);
-  const branches = new Map();
+  const wiring = document.createElementNS(svgNamespace, 'svg');
+  wiring.setAttribute('class', 'skills-wiring');
+  wiring.setAttribute('aria-hidden', 'true');
+  wiring.setAttribute('focusable', 'false');
 
-  function highlight(part) {
-    if (!sheet) return;
-    if (part) sheet.dataset.active = part;
-    else delete sheet.dataset.active;
-    for (const [name, branch] of branches) branch.classList.toggle('is-active', name === part);
+  function highlight(index) {
+    container.classList.toggle('has-active', index != null);
+    network.forEach((group, position) => group.branch.classList.toggle('is-active', position === index));
+    for (const line of wiring.querySelectorAll('.skills-line')) line.classList.toggle('is-active', Number(line.dataset.group) === index);
   }
 
-  const sections = groups.map((group, index) => {
+  const network = groups.map((group, index) => {
     const branch = document.createElement('section');
     branch.className = 'skills-group';
+    if (lineColors[index]) branch.style.setProperty('--skills-line', lineColors[index]);
     const heading = document.createElement('h4');
-    const number = document.createElement('span');
-    number.className = 'skills-number';
-    number.setAttribute('aria-hidden', 'true');
-    number.textContent = index + 1;
-    heading.append(number, group.title);
-
-    // Tie the group to its part of the drawing and write the group's number into that balloon.
-    const part = [...free.keys()].find(name => free.get(name).test(group.title));
-    if (part && drawing) {
-      free.delete(part);
-      branches.set(part, branch);
-      const label = drawing.querySelector(`.balloon[data-part="${part}"] text`);
-      if (label) label.textContent = index + 1;
-      branch.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'mouse') highlight(part);
-      });
-      branch.addEventListener('pointerleave', () => highlight(null));
-    } else {
-      number.hidden = true;
-    }
-
+    heading.textContent = group.title;
+    const hub = document.createElement('span');
+    hub.className = 'skills-hub';
+    hub.setAttribute('aria-hidden', 'true');
     const list = document.createElement('ul');
     list.className = 'skills-nodes';
     list.setAttribute('role', 'list');
-    for (const skill of group.items) {
+
+    const badges = group.items.map(skill => {
       const row = document.createElement('li');
       const badge = document.createElement('span');
       const label = document.createElement('span');
@@ -112,22 +96,88 @@ function renderSkills(container, groups) {
       label.textContent = skill;
       row.append(badge, label);
       list.append(row);
-    }
-    branch.append(heading, list);
-    return branch;
+      return badge;
+    });
+    branch.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') highlight(index);
+    });
+    branch.addEventListener('pointerleave', () => highlight(null));
+    branch.append(hub, heading, list);
+    return { branch, hub, badges };
   });
 
-  container.replaceChildren(...sections);
-  if (!drawing) return;
+  container.classList.add('skills-map');
+  container.style.setProperty('--skills-columns', Math.min(network.length, 5));
+  container.replaceChildren(wiring, ...network.map(group => group.branch));
 
-  // A balloon without a group is left out; pointing at a part lights its group in the list.
-  for (const name of free.keys()) drawing.querySelector(`.balloon[data-part="${name}"]`)?.setAttribute('hidden', '');
-  for (const node of drawing.querySelectorAll('[data-part]')) {
-    const part = node.dataset.part;
-    if (!branches.has(part)) continue;
-    node.addEventListener('pointerenter', event => {
-      if (event.pointerType === 'mouse') highlight(part);
+  function draw(tag, attributes) {
+    const node = document.createElementNS(svgNamespace, tag);
+    for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+    return node;
+  }
+
+  function connect() {
+    const bounds = container.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    wiring.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
+
+    function center(node) {
+      const box = node.getBoundingClientRect();
+      return { x: box.left - bounds.left + box.width / 2, y: box.top - bounds.top + box.height / 2 };
+    }
+
+    // Groups that start at the same height form a row. Each row has its own ribbon, so the map also works when
+    // the columns wrap on a narrow screen.
+    const rows = new Map();
+    network.forEach((group, index) => {
+      const top = Math.round(group.branch.getBoundingClientRect().top - bounds.top);
+      if (!rows.has(top)) rows.set(top, []);
+      rows.get(top).push({ index, hub: center(group.hub), end: center(group.badges[group.badges.length - 1] || group.hub) });
     });
-    node.addEventListener('pointerleave', () => highlight(null));
+
+    const lines = [];
+    const caps = [];
+    for (const row of rows.values()) {
+      const base = row[0].hub.y - lead;
+      row.forEach(({ index, hub, end }, order) => {
+        // The line of the first column is the lowest in the ribbon and leaves first, so no two lines cross.
+        const level = base - order * pitch;
+        const route = row.length > 1
+          ? `M ${origin} ${level} H ${hub.x - turn} L ${hub.x} ${level + turn} V ${end.y}`
+          : `M ${hub.x} ${hub.y} V ${end.y}`;
+        const line = draw('path', { d: route, class: 'skills-line', pathLength: 1 });
+        line.dataset.group = index;
+        line.style.setProperty('--order', index);
+        if (lineColors[index]) line.style.stroke = lineColors[index];
+        if (network[index].branch.classList.contains('is-active')) line.classList.add('is-active');
+        lines.push(line);
+      });
+      if (row.length > 1) {
+        const top = base - (row.length - 1) * pitch;
+        caps.push(draw('rect', { class: 'skills-cap', x: 0, y: top - 4.5, width: 7, height: base - top + 9, rx: 3.5 }));
+      }
+    }
+    wiring.replaceChildren(...lines, ...caps);
+  }
+
+  connect();
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(connect);
+    observer.observe(container);
+    for (const group of network) observer.observe(group.branch);
+  } else {
+    window.addEventListener('resize', connect);
+  }
+
+  // The lines are drawn once, when the map first comes into view.
+  if ('IntersectionObserver' in window) {
+    const arrival = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      container.classList.add('is-drawn');
+      arrival.disconnect();
+    }, { threshold: .3 });
+    arrival.observe(container);
+  } else {
+    container.classList.add('is-drawn');
   }
 }

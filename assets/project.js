@@ -544,7 +544,25 @@
     }
 
     const section = document.getElementById(location.hash.slice(1));
-    if (section) section.scrollIntoView({ behavior: 'instant' });
+    if (section) landOn(section);
+  }
+
+  // A page opened with a #section in its address starts at that section, without the glide that in-page links have.
+  // Charts and simulations further up are mounted a moment later and push the section down, so until the page has
+  // settled, or the reader moves, the section is put back under the header.
+  function landOn(section) {
+    const arrive = () => section.scrollIntoView({ behavior: 'instant' });
+    arrive();
+    if (!('ResizeObserver' in window)) return;
+    const settling = new ResizeObserver(arrive);
+    const gestures = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    const stop = () => {
+      settling.disconnect();
+      for (const gesture of gestures) removeEventListener(gesture, stop);
+    };
+    settling.observe(main);
+    for (const gesture of gestures) addEventListener(gesture, stop, { passive: true });
+    setTimeout(stop, 5000);
   }
 
   function showError(title, message) {

@@ -1,102 +1,110 @@
-/* Skills: a drawing sheet. A top-view drawing of a small autonomous car on one side, the skill groups on the other.
-   The number of a group is repeated in a balloon on the part of the car where that group does its work. */
+/* Skills: the groups stand side by side, drawn as a route map. A ribbon of lines runs above the columns; one line
+   leaves it for each group, passes the group's marker and runs down through that group's skills like stations.
+   The lines are placed and coloured by assets/skills.js; --skills-line is the colour of a group's line. */
 .about-block.skills-block {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   margin-top: 1.35rem;
-  padding: clamp(1rem, 2.4vw, 1.6rem);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: #201f1c;
-  container: skills / inline-size;
+  padding: clamp(1rem, 2.4vw, 1.65rem);
+  border: 1px solid #bb9a653b;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 13% 0%, #69513b42, transparent 62%),
+    radial-gradient(ellipse at 94% 100%, #667b781c, transparent 63%), #222320;
+  box-shadow: inset 0 1px #dbc09c1c, 0 15px 28px -23px #0e100d;
 }
-.skills-block > h3 { margin-bottom: .2rem; }
+.skills-block > h3 { margin-bottom: .6rem; }
 
-.skills-sheet {
+.skills-map {
+  --skills-line: #dfae6e;
+  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 1rem clamp(1.2rem, 3vw, 2.4rem);
+  grid-template-columns: repeat(var(--skills-columns, 5), minmax(0, 1fr));
+  align-items: start;
+  gap: .78rem;
+  padding-top: 1.25rem;
 }
 
-.skills-figure { min-width: 0; margin: 0; }
-.skills-figure figcaption { margin-top: .1rem; color: var(--muted); font-size: .8rem; line-height: 1.4; text-align: center; text-wrap: balance; }
-.skills-drawing { display: block; width: 100%; height: auto; overflow: visible; color: #d6cdbd; }
-.skills-drawing .part { stroke: currentColor; transition: opacity .18s ease, color .18s ease; }
-.skills-drawing .solid { stroke-width: 1.5; }
-.skills-drawing .fine { stroke-width: .9; opacity: .72; }
-.skills-drawing .faint { stroke-width: .9; opacity: .42; }
-.skills-drawing .dashed { stroke-dasharray: 3 4; }
-.skills-drawing .body { fill: #292824; }
-.skills-drawing .cover { fill: #201f1c; }
-.skills-drawing .centre { stroke-width: .8; stroke-dasharray: 14 4 2 4; opacity: .38; }
-.skills-drawing .twin { color: #7fd0c2; stroke-width: 1.2; stroke-dasharray: 5 4; opacity: .8; }
-.skills-drawing .dot { fill: currentColor; stroke: none; }
-.skills-drawing .balloon { color: #e9b872; stroke: currentColor; stroke-width: 1.2; transition: opacity .18s ease; }
-.skills-drawing .balloon circle { fill: #201f1c; }
-.skills-drawing .balloon .dot { fill: currentColor; }
-.skills-drawing .balloon text { fill: currentColor; stroke: none; font-size: 14px; font-weight: 650; text-anchor: middle; font-variant-numeric: tabular-nums; }
-/* The inside of an outlined part counts when pointing at it. */
-.skills-drawing [data-part] * { pointer-events: all; }
+.skills-wiring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  pointer-events: none;
+}
+.skills-line {
+  stroke: var(--skills-line);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: opacity .2s ease;
+}
+.skills-cap { fill: #24231f; stroke: #ead9bf; stroke-width: 1.5; }
+.skills-map.has-active .skills-line { opacity: .34; }
+.skills-map.has-active .skills-line.is-active { opacity: 1; }
 
-/* Pointing at a group, or at its part, brings that part forward and lets the rest of the drawing step back. */
-.skills-sheet[data-active] .skills-drawing [data-part] { opacity: .3; }
-.skills-sheet[data-active="computer"] .skills-drawing [data-part="computer"],
-.skills-sheet[data-active="lidar"] .skills-drawing [data-part="lidar"],
-.skills-sheet[data-active="board"] .skills-drawing [data-part="board"],
-.skills-sheet[data-active="twin"] .skills-drawing [data-part="twin"],
-.skills-sheet[data-active="body"] .skills-drawing [data-part="body"] { opacity: 1; }
-.skills-sheet[data-active="computer"] .skills-drawing .part[data-part="computer"],
-.skills-sheet[data-active="lidar"] .skills-drawing .part[data-part="lidar"],
-.skills-sheet[data-active="board"] .skills-drawing .part[data-part="board"],
-.skills-sheet[data-active="body"] .skills-drawing .part[data-part="body"] { color: #ffdca0; }
-
-.skills-list { min-width: 0; columns: 2; column-gap: clamp(1rem, 2.4vw, 1.9rem); }
-.skills-group { break-inside: avoid; padding-bottom: .95rem; }
+.skills-group {
+  position: relative;
+  min-width: 0;
+  padding: .65rem 0 0 .55rem;
+}
+/* The marker sits on the group's line, level with the heading and above the first skill. */
+.skills-hub {
+  position: absolute;
+  top: 1.51rem;
+  left: 1.15rem;
+  width: .7rem;
+  height: .7rem;
+  border: 2px solid var(--skills-line);
+  border-radius: 50%;
+  background: #24231f;
+  transition: background-color .2s ease;
+}
+.skills-group.is-active .skills-hub { background: var(--skills-line); }
 .skills-group h4 {
   display: flex;
   align-items: center;
-  gap: .5rem;
-  margin: 0 0 .4rem;
-  color: var(--ink);
-  font-size: .93rem;
+  min-height: 2.42rem;
+  margin: 0 0 .25rem;
+  padding-left: 2.35rem;
+  color: #e4d2bd;
+  font-size: .91rem;
   font-weight: 650;
   line-height: 1.25;
-  transition: color .18s ease;
+  text-wrap: balance;
+  transition: color .2s ease;
 }
-.skills-number {
-  display: grid;
-  flex: 0 0 1.42rem;
-  width: 1.42rem;
-  height: 1.42rem;
-  place-items: center;
-  border: 1.2px solid #e9b872;
-  border-radius: 50%;
-  color: #e9b872;
-  font-size: .78rem;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-  transition: background-color .18s ease, color .18s ease;
+.skills-group.is-active h4 { color: #fff6e4; }
+.skills-nodes { display: grid; gap: .18rem; margin: 0; padding: 0; list-style: none; }
+.skills-nodes li {
+  display: flex;
+  align-items: center;
+  gap: .46rem;
+  min-height: 2.18rem;
+  color: var(--ink);
+  font-size: .88rem;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
 }
-.skills-group.is-active h4 { color: #ffdca0; }
-.skills-group.is-active .skills-number { background: #e9b872; color: #201f1c; }
-
-.skills-nodes { display: flex; flex-wrap: wrap; gap: .34rem .95rem; margin: 0; padding: 0; list-style: none; }
-.skills-nodes li { display: flex; align-items: center; gap: .42rem; min-height: 1.9rem; color: var(--ink); font-size: .88rem; line-height: 1.28; }
+/* A skill is a station on the line: a light disc with the line's colour round it. */
 .skills-symbol {
   display: grid;
-  flex: 0 0 1.78rem;
-  width: 1.78rem;
-  height: 1.78rem;
+  flex: 0 0 1.9rem;
+  width: 1.9rem;
+  height: 1.9rem;
   place-items: center;
-  border: 1px solid #cfc2ad;
+  border: 1.5px solid var(--skills-line);
   border-radius: 50%;
   background: #f6f1e7;
 }
 .skills-label { min-width: 0; }
-.skills-logo { display: block; width: 1.08rem; height: 1.08rem; object-fit: contain; }
-.skills-logo.skills-wordmark { width: 1.48rem; mix-blend-mode: multiply; }
+.skills-logo { display: block; width: 1.14rem; height: 1.14rem; object-fit: contain; }
+.skills-logo.skills-wordmark { width: 1.57rem; mix-blend-mode: multiply; }
 .skills-icon {
-  width: 1.08rem;
-  height: 1.08rem;
+  width: 1.14rem;
+  height: 1.14rem;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.9;
@@ -104,21 +112,30 @@
   stroke-linejoin: round;
 }
 
-/* The layout follows the width of the block itself, not of the window: the page gives it different shares at different sizes. */
-@container skills (max-width: 940px) {
-  .skills-sheet { grid-template-columns: minmax(0, 1fr); }
-  .skills-figure { width: min(100%, 34rem); margin-inline: auto; }
-  .skills-list { columns: 3; }
+@media (max-width: 900px) {
+  .skills-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-@container skills (max-width: 600px) {
-  .skills-list { columns: 2; }
+@media (max-width: 700px) {
+  .skills-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-@container skills (max-width: 380px) {
-  .skills-list { columns: 1; }
+@media (max-width: 480px) {
+  .skills-map { grid-template-columns: 1fr; gap: .7rem; padding-top: .35rem; }
+  .skills-group { padding-top: .4rem; }
+  .skills-hub { top: 1.05rem; }
+  .skills-group h4 { min-height: 2rem; }
+}
+
+/* The lines are drawn once, from the ribbon outwards, when the map first comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  .skills-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .skills-map.is-drawn .skills-line {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset .95s cubic-bezier(.3, .62, .2, 1) calc(var(--order, 0) * 70ms), opacity .2s ease;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skills-drawing .part, .skills-drawing .balloon, .skills-group h4, .skills-number { transition: none; }
+  .skills-line, .skills-hub, .skills-group h4 { transition: none; }
 }
