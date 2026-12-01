@@ -1,10 +1,18 @@
 (() => {
   const main = document.querySelector('#main-content');
   const template = document.querySelector('#project-template');
-  const slug = new URLSearchParams(location.search).get('work');
+  // A study whose address has changed still opens from its earlier address, which is then corrected in the address bar.
+  const moved = { 'launch-slip-control': 'caddy-traction-control' };
+  const address = new URL(location.href);
+  const requested = address.searchParams.get('work');
+  const slug = moved[requested] || requested;
+  if (slug !== requested) {
+    address.searchParams.set('work', slug);
+    history.replaceState(history.state, '', address);
+  }
   const sampleVideo = 'assets/sample-field-video.mp4';
   const samplePoster = 'assets/sample-field-video.webp';
-  const assetVersion = '7';
+  const assetVersion = '8';
 
   const illustrationLabels = {
     cart: 'Illustration of an autonomous ground robot and its navigation path',
