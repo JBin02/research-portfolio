@@ -525,29 +525,504 @@
     "organization": "IROVA",
     "period": "August 2025–present",
     "year": "2025–26",
-    "summary": "LiDAR pedestrian tracking and waypoint following over uneven ground.",
-    "keywords": ["2D LiDAR", "Pedestrian tracking", "Waypoint following", "Slip compensation"],
-    "lede": "A robotic golf caddy that records where a person walks and follows the recorded route through curves and changes in terrain.",
+    "summary": "A golf caddy that drives where the person walked instead of straight at the person.",
+    "keywords": ["2D LiDAR", "Person tracking", "Pure pursuit", "Kalman filter"],
+    "note": "Field videos · interactive simulation",
+    "lede": "A robotic golf caddy that records where a person walked and drives over those footprints, so it takes each corner the way the person did.",
     "image": {
-      "src": "assets/caddy.webp",
-      "alt": "Concept illustration of a wheeled robotic caddy on a grassy fairway",
-      "caption": "Concept illustration of a robotic golf caddy."
+      "src": "assets/footprint/cover.webp",
+      "alt": "A two-wheeled caddy with a golf bag follows a person round the corner of a lane of orange cones at night",
+      "caption": ""
+    },
+    "cover": {
+      "src": "assets/footprint/cover-wide.webp",
+      "size": [2320, 861],
+      "narrowSrc": "assets/footprint/cover-narrow.webp",
+      "narrowSize": [1600, 1624],
+      "alt": "Two photos of the same corner of a cone lane at night. Left, direct following: the caddy has cut the corner and stands on the inside cones. Right, footprint following: the caddy is inside the lane, behind the person.",
+      "caption": "The same corner of a cone lane in two test runs. The frames are from the field videos further down."
     },
     "illustration": "caddy",
-    "overview": "A golfer can take a curved path, and the ground can change how much a wheel travels per revolution. This project turns a sequence of pedestrian observations into waypoints so the caddy can retrace the person's path.",
-    "approach": [
-      { "title": "Observe the pedestrian", "text": "A 2D LiDAR estimates the person's position relative to the caddy." },
-      { "title": "Record waypoints", "text": "Coordinate transforms put successive observations into a common frame for path generation." },
-      { "title": "Account for wheel slip", "text": "An IMU, wheel encoders, and a state observer support path following, with model-following control to compensate for slip." }
-    ],
-    "validation": "The caddy was evaluated on a real golf course. Tracking error and slip-compensation measurements from that trial can be added when available. The papers below cover related caddy and user-following studies.",
-    "results": null,
-    "publications": [
-      { "title": "A Low-Cost 2D LiDAR-IMU Fusion-Based User Path-Following Algorithm", "meta": "Bumyeon Lee, Jongbin Kim, Junghyun Choi · ICROS 2025 · Related user-following study", "url": "https://jbin02.github.io/papers/A%20Low-Cost%202D%20LiDAR-IMU%20Fusion-Based%20User%20Path-Following%20Algorithm.pdf" },
-      { "title": "A GPS-Free Human-Following Framework for Caddy Robots Based on Safety Corridor Obstacle Avoidance Strategy", "meta": "Jongbin Kim, Bumyeon Lee, Junghyun Choi · IEEJ SAMCON 2026 · Related obstacle-avoidance study", "url": "https://jbin02.github.io/papers/AGPS-Free%20Human-Following%20Framework%20for%20Caddy%20Robots%20Based%20on%20Safety%20Corridor%20Obstacle%20Avoidance%20Strategy.pdf" }
-    ],
-    "video": { "title": "Golf-course trial footage", "url": null },
-    "sourceUrl": "https://jbin02.github.io/"
+    "heading": {
+      "subtitle": "Following the path a person walked, with one 2D LiDAR and wheel odometry",
+      "people": [{ "name": "Jongbin Kim", "mark": "1" }],
+      "affiliations": [{ "mark": "1", "name": "Autonomous Mobility Systems Laboratory (AMSL), Keimyung University" }],
+      "venue": "Firmware and simulation for IROVA’s follow-me golf caddy",
+      "actions": [
+        { "label": "Simulation", "href": "#simulation" },
+        { "label": "Out of view", "href": "#out-of-view" },
+        { "label": "Obstacles", "href": "#obstacles" },
+        { "label": "Field videos", "href": "#field-test" }
+      ]
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "Most follow-me carts steer at the person. On open ground that works. At a corner, the straight line to the person runs through whatever the person has just walked around: the inside of a bend, a post, the edge of a bunker.",
+              "This caddy records the person’s positions as a trail of footprints and drives over them. The following distance is measured along the trail instead of in a straight line, so the cart turns where the person turned."
+            ]
+          },
+          {
+            "src": "assets/footprint/diagram-idea.svg",
+            "size": [840, 372],
+            "alt": "Two top views of the same corner. With direct following the line from the cart to the person crosses the inside of the corner. With footprint following the cart drives over the recorded points and goes round the corner.",
+            "type": "figure",
+            "frame": "diagram",
+            "caption": "Direct following and footprint following at the same corner."
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "This page covers three parts of that work: the path follower that runs on the drive board, what the cart does when the LiDAR can no longer see the person, and how it treats obstacles. A [simulation](#simulation) further down runs the same control law in the browser."
+            ]
+          },
+          {
+            "type": "facts",
+            "items": [
+              { "label": "Sensor", "value": "One 2D LiDAR, front ±90°, 6 m" },
+              { "label": "Following distance", "value": "1.5 m along the trail" },
+              { "label": "Path follower", "value": "100 Hz" },
+              { "label": "Top speed", "value": "2.5 m/s" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "system",
+        "title": "System",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The caddy is a two-wheel differential-drive cart with hub motors. A 2D LiDAR sits 0.68 m ahead of the drive axle and scans 20 times a second. Two STM32F7 boards share the work.",
+              "The perception board reduces each scan to one result: where the person is in the LiDAR’s frame, and whether the tracker matched the person in that scan. The drive board keeps the cart’s pose from the wheel encoders, places each observation in that frame and runs the path follower. Below the path follower, a wheel-speed loop corrects the yaw rate with the IMU’s gyro."
+            ]
+          },
+          {
+            "src": "assets/footprint/diagram-system.svg",
+            "size": [840, 492],
+            "alt": "Block diagram. The LiDAR feeds the perception board, which clusters the scan, tracks the person and checks the stop box. It sends the person position and a valid flag to the drive board 20 times a second. The drive board transforms the position into the odometry frame, runs a Kalman filter on the person, keeps the footprint queue, and runs pure pursuit and the speed law at 100 Hz, followed by wheel speed control at 2 kHz and motor current control at 16 kHz. Wheel encoders feed the odometry and the IMU feeds the wheel speed control. The odometry also goes back to the tracker.",
+            "type": "figure",
+            "frame": "diagram",
+            "caption": "Who computes what. The rates are the loop rates in the firmware. The drive board also sends the cart’s motion back, so the tracker can keep its tracked point on the person while the cart turns."
+          },
+          {
+            "type": "facts",
+            "items": [
+              { "label": "LiDAR", "value": "Slamtec RPLIDAR S3" },
+              { "label": "Wheel track", "value": "0.58 m" },
+              { "label": "Wheel radius", "value": "0.133 m" },
+              { "label": "Controllers", "value": "2 × STM32F7" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tracking",
+        "title": "Finding the person",
+        "short": "Tracking",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "A 2D LiDAR sees a person as a short arc of points, usually the legs. The perception board has to pick that arc out of every scan and must not swap it for a wall or a lamp post."
+            ]
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "title": "Filter and cluster",
+                "text": "Points outside the front ±90° or outside 0.15 to 6 m are dropped. The rest arrive in angle order, and a gap larger than 0.10 m + 0.04 × range starts a new cluster. Clusters with fewer than five points are ignored."
+              },
+              {
+                "title": "Start with whoever stands in front",
+                "text": "Following starts with the person-sized cluster inside a window 1 m deep in front of the cart. If several people stand there, only one standing in the middle of it is taken."
+              },
+              {
+                "title": "Match scan to scan",
+                "text": "Each new scan is matched against a point predicted from the person’s last position and motion. Candidates are scored by distance and by how much their width has changed. The gate is 0.15 m per scan and grows to 0.7 m at most while scans are missed, so the track cannot jump to a wall."
+              },
+              {
+                "title": "Cancel the cart’s own motion",
+                "text": "Between scans the tracked point is moved by the cart’s odometry. Without this the person appears to swing sideways whenever the cart turns, and the match fails in corners."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "footprints",
+        "title": "Recording footprints",
+        "short": "Footprints",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "Each valid observation p_L is placed in the odometry frame: z = q + R(θ)(l + p_L), where q = (x, y, θ) is the cart’s pose and l is the LiDAR’s offset from the axle. A Kalman filter with a constant-velocity model smooths the position and estimates the person’s velocity.",
+              "An observation becomes a footprint when it is at least 0.15 m from the previous one. A jump of more than 0.75 m still updates the filter but is not joined to the trail. Footprints are removed once the cart is within 0.2 m of them or has driven past them, so the queue always holds the stretch between the cart and the person."
+            ]
+          },
+          {
+            "src": "assets/footprint/diagram-geometry.svg",
+            "size": [840, 400],
+            "alt": "Top view of one control step. The cart is at pose q, with the LiDAR 0.68 m ahead of the axle. Footprints run from p0, the oldest, to pn, the person. The path distance is the leg from the cart to p0 plus the length of the trail. The goal g lies a lookahead distance along that line, at an angle alpha from the heading, and the cart drives an arc through it.",
+            "type": "figure",
+            "frame": "diagram",
+            "caption": "One control step. The cart is drawn to scale: the LiDAR is 0.68 m ahead of the point that follows the trail."
+          }
+        ]
+      },
+      {
+        "id": "following",
+        "title": "Following the trail",
+        "short": "Path follower",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The distance to the person is the leg from the cart to the oldest footprint plus the length of the trail. Its error against 1.5 m sets the speed. Steering is pure pursuit toward a goal on the trail, and the lookahead distance to that goal grows with the trail: short when the cart is close and has to follow tightly, longer when it is fast and must not weave."
+            ]
+          },
+          {
+            "type": "formulas",
+            "items": [
+              { "label": "Distance along the trail", "formula": "d_{path} = |p_0 − q| + L_p" },
+              { "label": "Distance error", "formula": "e_d = d_{path} − 1.5 m" },
+              { "label": "Lookahead", "formula": "L_a = clip(0.5 · d_{path}, 0.4 m, 2.5 m)" },
+              { "label": "Curvature toward the goal", "formula": "κ = 2 sin α / d_g" },
+              { "label": "Speed", "formula": "v = (1.2 · e_d + v_{ff}) · cos α" },
+              { "label": "Yaw rate", "formula": "ω = v · κ" }
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "The feed-forward term v_{ff} is half of the speed at which the person is moving away, taken from the Kalman filter. With it the cart starts when the person starts, instead of waiting for the gap to open.",
+              "Two caps keep the speed below what the cart can brake from at 1.5 m/s²: one on the distance error along the trail and one on the straight-line distance to the person. Inside 1.1 m of the person the cart does not drive at all. If the goal is more than 60° off the nose, the cart turns on the spot first. The result passes rate limits of 1 m/s² up and 2 m/s² down before it reaches the wheel-speed loop.",
+              "The lookahead gain is a compromise. On the simulated S-curve a gain of 0.25 lets the cart stray up to 0.9 m from the walked path, and a gain of 1.0 cuts the bends by 0.56 m. The value in use, 0.5, keeps it within 0.12 m."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "simulation",
+        "title": "Simulation",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The simulation runs a JavaScript port of the path follower with the firmware’s parameters. The LiDAR is reduced to line of sight within ±90° and 6 m, with 1 cm of noise on the measured position. Clustering and scan matching are not simulated."
+            ]
+          },
+          {
+            "type": "simulation",
+            "scripts": ["assets/footprint-core.js", "assets/footprint-sim.js"],
+            "api": "FootprintSimulation",
+            "caption": "An illustration, not the cart software. The control law was checked against the development simulation of the firmware controller. The cones are low markers below the LiDAR’s scan plane, so the cart does not react to them."
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "title": "Cone lane",
+                "text": "A course like the one in the field test. The solid cart follows the footprints. The dashed one follows the person directly and knocks over the cones on the inside of each corner."
+              },
+              {
+                "title": "S-curve",
+                "text": "An open course. “Wheel slip” turns the odometry heading by 20° without turning the cart, and “Hide the person” blocks the LiDAR until it is pressed again."
+              },
+              {
+                "title": "Turns back",
+                "text": "The person turns round and walks back past the cart. The trail folds, the cart switches to the hairpin mode, loses sight of the person for about a second and turns toward the prediction until it sees them again."
+              },
+              {
+                "title": "Runs ahead",
+                "text": "The person runs faster than the cart can drive and leaves the 6 m range. The prediction runs out, the cart stops and then hands control back."
+              },
+              {
+                "title": "Narrow gap",
+                "text": "The footprints lead between two posts 0.8 m apart. The stop box is wider than that, so the cart brakes in front of the gap."
+              },
+              {
+                "title": "Walk it yourself",
+                "text": "Click or tap the map and the person walks there. After a stop, stand in the window in front of the cart to start again."
+              }
+            ]
+          },
+          {
+            "type": "chart",
+            "data": "content/footprint-lane.json",
+            "label": "Simulated cone lane: distance of each cart from the path the person walked, over 16 seconds",
+            "xLabel": "Time (s)",
+            "xTicks": [0, 2, 4, 6, 8, 10, 12, 14, 16],
+            "tableStep": 10,
+            "panels": [
+              {
+                "key": "footprint",
+                "title": "Footprint following: distance from the walked path",
+                "short": "footprint",
+                "unit": "m",
+                "ticks": [0, 0.3, 0.6, 0.9]
+              },
+              {
+                "key": "direct",
+                "title": "Direct following: distance from the walked path",
+                "short": "direct",
+                "unit": "m",
+                "ticks": [0, 0.3, 0.6, 0.9]
+              }
+            ],
+            "caption": "The cone lane in numbers. Footprint following stays within 0.11 m of the walked path. Direct following is up to 0.87 m off it at the corners and knocks over 4 of the 26 cones."
+          }
+        ]
+      },
+      {
+        "id": "out-of-view",
+        "title": "When the person leaves the LiDAR’s view",
+        "short": "Out of view",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The LiDAR covers the front half of the cart out to 6 m. A person leaves it by turning back past the cart, by outpacing it, or by stepping behind something. The tracker can also miss scans, for example when the person walks so close to a wall that the two merge into one cluster.",
+              "In those scans the drive board gets no position, only a flag saying that the frame is not valid. What replaces the observation depends on how long that lasts."
+            ]
+          },
+          {
+            "src": "assets/footprint/diagram-fallback.svg",
+            "size": [840, 388],
+            "alt": "State diagram. Observed leads to Predicted after 0.3 s without a valid frame. Predicted leads to No target after 2 s or when the position uncertainty passes 0.8 m. No target leads to Handed back after 3 s without a valid frame. Predicted and No target return to Observed when the person is seen again. A hairpin branch follows the person directly when the person is more than 100 degrees off the nose or the trail has folded by more than 110 degrees.",
+            "type": "figure",
+            "frame": "diagram",
+            "caption": "The fallback chain. Each step gives up a little more of the footprint trail."
+          },
+          {
+            "type": "steps",
+            "items": [
+              { "title": "Up to 0.3 s: nothing changes", "text": "The last observation still counts. A few missed scans do not change the behaviour." },
+              {
+                "title": "Up to 2 s: the prediction stands in",
+                "text": "The Kalman filter keeps moving the person at their last velocity. The cart follows that prediction at half speed, and the end of the trail moves with it. A cart that is standing turns to face the prediction, so that the LiDAR’s front half points at where the person should be. The prediction is dropped after 2 s, or earlier if its position uncertainty passes 0.8 m."
+              },
+              {
+                "title": "Person behind the cart: the hairpin",
+                "text": "When the person is more than 100° off the nose, or the trail has folded back by more than 110°, following the footprints would take the cart away from someone who is coming back. The trail is dropped and the cart turns toward the person directly, at 0.8 m/s at most. Once it has seen the person within ±15° ahead for 1 s, it starts a new trail from where they stand."
+              },
+              { "title": "No target: stop", "text": "Without an observation or a usable prediction, the speed ramps to zero and the cart waits where it is." },
+              {
+                "title": "After 3 s: hand back",
+                "text": "After 3 s without a matched scan the perception board brakes the cart, switches to manual mode and asks the person, by voice, to walk slowly. With direct following the limit is 1 s. Footprint following gets 3 s so that the prediction and the hairpin turn have time to bring the person back into view."
+              }
+            ]
+          },
+          {
+            "type": "chart",
+            "data": "content/footprint-range.json",
+            "label": "Simulated run in which the person outruns the cart: range to the person, position uncertainty and cart speed over 10 seconds",
+            "xLabel": "Time (s)",
+            "xTicks": [0, 2, 4, 6, 8, 10],
+            "tableStep": 5,
+            "panels": [
+              {
+                "key": "range",
+                "title": "Range from the LiDAR to the person",
+                "short": "range",
+                "unit": "m",
+                "ticks": [0, 3, 6, 9, 12],
+                "reference": { "value": 6, "label": "6 m range" }
+              },
+              {
+                "key": "sigma",
+                "title": "Position uncertainty of the person filter",
+                "short": "uncertainty",
+                "unit": "m",
+                "ticks": [0, 0.4, 0.8, 1.2],
+                "reference": { "value": 0.8, "label": "0.8 m limit" }
+              },
+              { "key": "speed", "title": "Cart speed", "short": "speed", "unit": "m/s", "ticks": [0, 1, 2, 3] }
+            ],
+            "caption": "The “Runs ahead” scenario. The person passes 6 m at 6.8 s. The cart follows the prediction at half speed until the uncertainty reaches 0.8 m at 8.4 s, then stops. At 9.7 s, three seconds after the last observation, it hands control back."
+          }
+        ]
+      },
+      {
+        "id": "obstacles",
+        "title": "Obstacles",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "Footprint following already deals with the obstacles the person walked around: the trail goes around them too. Two cases remain. Something can move onto the trail after the person has passed, and the person can walk where the cart does not fit."
+            ]
+          },
+          {
+            "src": "assets/footprint/diagram-obstacle.svg",
+            "size": [840, 396],
+            "alt": "Three top views of the cart. First: a stop box in front of the LiDAR with an object inside it. Second: the person stands inside the box, with a 0.5 m circle around them. Third: the trail goes round the end of a wall, while the straight line from the cart to the person crosses the wall.",
+            "type": "figure",
+            "frame": "diagram",
+            "caption": "The stop box, what is left out of it, and why footprint following does not check the straight line to the person."
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "For both cases the perception board watches a box in front of the LiDAR. It is 0.9 m wide, a little more than the cart, and 1.0 m long plus half a second of travel, so it reaches further at speed. When a cluster has five or more points inside the box for three scans in a row, the cart brakes, switches to manual mode and gives a voice warning. It does not try to steer around the object.",
+              "At a following distance of 1.5 m the person stands about 0.8 m in front of the LiDAR, inside that box. So the tracked cluster is taken out first, together with small clusters within 0.5 m of it, such as a swinging hand or a bag. Those count again only once they are 0.7 m away.",
+              "Direct following also checks a corridor 0.8 m wide along the straight line to the person. Footprint following leaves that check out. At a corner the straight line crosses the inside of the bend. In a test with the check on, the cart stopped with an obstacle warning in the middle of a right turn although its trail was clear.",
+              "Steering around obstacles is studied separately, for direct following, in [Safety Corridor for a Human-Following Caddy](project.html?work=caddy-safety-corridor)."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "slip",
+        "title": "Wheel slip",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The cart’s pose comes from the wheel encoders alone, so a slipping wheel turns the estimated heading without turning the cart. The footprints live in that same frame, and every new one is placed relative to the cart as the odometry believes it to be. A pose error therefore misplaces only the footprints already in the queue, about 2 m of trail, and it leaves with them."
+            ]
+          },
+          {
+            "type": "chart",
+            "data": "content/footprint-slip.json",
+            "label": "Simulated wheel slip on a straight: odometry heading error and distance of the cart from the walked path over 12 seconds",
+            "xLabel": "Time (s)",
+            "xTicks": [0, 2, 4, 6, 8, 10, 12],
+            "tableStep": 5,
+            "panels": [
+              {
+                "key": "heading",
+                "title": "Heading error of the odometry",
+                "short": "heading error",
+                "unit": "°",
+                "ticks": [0, 10, 20]
+              },
+              {
+                "key": "offset",
+                "title": "Distance of the cart from the walked path",
+                "short": "distance",
+                "unit": "m",
+                "ticks": [0, 0.2, 0.4, 0.6]
+              }
+            ],
+            "caption": "A 20° heading error injected between 3.0 and 3.5 s. The cart swings 0.55 m off the path, swings back past it almost as far, and has settled about six seconds after the slip. The heading error itself never goes away."
+          }
+        ]
+      },
+      {
+        "id": "field-test",
+        "title": "Field test",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "Both ways of following were run on the same course: a lane of cones with a right-angle corner, on a paved walkway at night. The person walks down the middle of the lane."
+            ]
+          },
+          {
+            "type": "videos",
+            "layout": "pair",
+            "items": [
+              {
+                "src": "assets/footprint/direct.mp4",
+                "poster": "assets/footprint/direct-poster.webp",
+                "size": [960, 540],
+                "shape": "landscape",
+                "title": "Direct following",
+                "text": "The cart cuts the corner, runs over the inside cones and drags one along under it."
+              },
+              {
+                "src": "assets/footprint/footprint.mp4",
+                "poster": "assets/footprint/footprint-poster.webp",
+                "size": [960, 540],
+                "shape": "landscape",
+                "title": "Footprint following",
+                "text": "The cart drives up to the corner, turns where the person turned and stays inside the lane."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "status",
+        "title": "Status",
+        "blocks": [
+          {
+            "type": "columns",
+            "columns": [
+              {
+                "title": "Shown so far",
+                "items": [
+                  {
+                    "title": "Footprint following on the cart",
+                    "text": "The cart follows a person through a lane of cones with a right-angle corner. Direct following on the same course runs over the inside cones."
+                  },
+                  {
+                    "title": "Fallbacks tuned in simulation",
+                    "text": "Prediction and the hairpin mode run on the drive board. Both were tuned with a simulation of the same controller."
+                  },
+                  {
+                    "title": "Tolerance to odometry errors",
+                    "text": "A 20° heading jump moves the simulated cart 0.55 m off the path for about six seconds. It does not lose the person."
+                  }
+                ]
+              },
+              {
+                "title": "Still open",
+                "items": [
+                  { "title": "Tracking error on the cart", "text": "The distances on this page come from the simulation, not from logged runs on the cart." },
+                  { "title": "Grass and slopes", "text": "The videos here are from flat paving. Grass and slopes bring more wheel slip." },
+                  { "title": "Passing obstacles", "text": "On a trail the cart stops for an obstacle. It does not drive around one." }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "papers",
+        "title": "Related papers",
+        "short": "Papers",
+        "blocks": [
+          {
+            "type": "talks",
+            "items": [
+              {
+                "title": "A Low-Cost 2D LiDAR-IMU Fusion-Based User Path-Following Algorithm",
+                "people": "Bumyeon Lee, Jongbin Kim, Junghyun Choi",
+                "venue": "ICROS 2025",
+                "links": [
+                  {
+                    "label": "Paper (PDF)",
+                    "url": "https://jbin02.github.io/papers/A%20Low-Cost%202D%20LiDAR-IMU%20Fusion-Based%20User%20Path-Following%20Algorithm.pdf"
+                  }
+                ]
+              },
+              {
+                "title": "A GPS-Free Human-Following Framework for Caddy Robots Based on Safety Corridor Obstacle Avoidance Strategy",
+                "people": "Jongbin Kim, Bumyeon Lee, Junghyun Choi",
+                "venue": "IEEJ SAMCON 2026",
+                "links": [
+                  {
+                    "label": "Paper (PDF)",
+                    "url": "https://jbin02.github.io/papers/AGPS-Free%20Human-Following%20Framework%20for%20Caddy%20Robots%20Based%20on%20Safety%20Corridor%20Obstacle%20Avoidance%20Strategy.pdf"
+                  },
+                  { "label": "Project page", "url": "project.html?work=caddy-safety-corridor" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "v2x-route-planning",
