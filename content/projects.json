@@ -1219,28 +1219,95 @@
     "organization": "IROVA",
     "period": "March–November 2025",
     "year": "2025",
-    "summary": "Embedded obstacle avoidance using the LiDAR points between a caddy and its user.",
-    "keywords": ["2D LiDAR", "Safety corridor", "Obstacle avoidance", "Embedded control"],
-    "lede": "A GPS-free following controller that keeps an embedded caddy focused on obstacles in the space it needs to cross.",
-    "image": null,
+    "summary": "GPS-free person following with a LiDAR safety corridor, tested around a wall corner and a tree.",
+    "keywords": ["2D LiDAR", "Safety corridor", "Person following", "STM32"],
+    "note": "IEEJ SAMCON 2026 · outdoor trials and measured trajectories",
+    "lede": "A caddy that steers straight toward a person can cut inside a corner. This controller checks the LiDAR points between the robot and the person and temporarily changes its heading when that corridor is blocked.",
+    "image": { "src": "assets/samcon/overview.webp", "alt": "The experimental caddy robot and its LiDAR safety corridor concept", "caption": "" },
+    "cover": { "src": "assets/samcon/overview.webp", "size": [1000, 600], "alt": "A caddy follows a person on grass, alongside a schematic of the safety corridor and a steering offset around an obstacle", "caption": "Golf-course demonstration from the SAMCON presentation, alongside a schematic of corridor-based avoidance." },
     "illustration": "sensor",
-    "overview": "Direct following can send a caddy toward the inside of a corner or through a gap that is too narrow for the robot. This study adds a local safety corridor to a low-cost following system with a 2D LiDAR and an IMU.",
-    "approach": [
-      { "title": "Recognize and track the user", "text": "Distance-based clustering groups nearby scan points into objects and helps maintain a continuous target estimate across scans." },
-      { "title": "Detect obstacles in the corridor", "text": "The controller checks a virtual strip between the caddy and its user. Restricting the search to this area limits the number of LiDAR points processed." },
-      { "title": "Switch following modes", "text": "The controller redirects the caddy when the corridor is blocked and resumes direct following after it clears." }
-    ],
-    "validation": "The SAMCON paper reports two experiments, a 90° corner and a separate S-curve around an obstacle. The caddy cleared both obstacles and resumed direct following in these trials.",
-    "results": {
-      "caption": "Clearances reported in the SAMCON study",
-      "headers": ["Scenario", "Measurement", "Reported value"],
-      "rows": [["90° corner", "Following distance", "0.8–1.3 m"], ["90° corner", "Wall clearance", "About 0.5 m"], ["S-curve", "Minimum obstacle clearance", "About 0.4 m"]]
+    "heading": {
+      "people": [{ "name": "Jongbin Kim", "mark": "1" }, { "name": "Bumyeon Lee", "mark": "2" }, { "name": "Junghyun Choi", "mark": "1" }],
+      "affiliations": [{ "mark": "1", "name": "Department of Automotive Engineering, Keimyung University" }, { "mark": "2", "name": "Department of Mechanical Engineering, Keimyung University" }],
+      "venue": "IEEJ SAMCON 2026 · Poster P2B-7 · March 2026",
+      "actions": [
+        { "label": "Technical approach", "href": "#approach" },
+        { "label": "Field trial results", "href": "#validation" },
+        { "label": "IEEJ proceedings", "href": "https://ieej.bookpark.ne.jp/products/ieej-samcon2026-p2b-7" }
+      ]
     },
-    "publications": [
-      { "title": "A GPS-Free Human-Following Framework for Caddy Robots Based on Safety Corridor Obstacle Avoidance Strategy", "meta": "Jongbin Kim, Bumyeon Lee, Junghyun Choi · IEEJ SAMCON 2026", "url": "https://jbin02.github.io/papers/AGPS-Free%20Human-Following%20Framework%20for%20Caddy%20Robots%20Based%20on%20Safety%20Corridor%20Obstacle%20Avoidance%20Strategy.pdf" }
-    ],
-    "video": { "title": "Corner and S-curve avoidance trials", "url": null },
-    "sourceUrl": "https://jbin02.github.io/"
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Platform and research goal",
+        "short": "Overview",
+        "blocks": [
+          { "type": "text", "paragraphs": [
+            "The robot follows a person on a golf course using local sensing. When the person walks close to a wall or tree, the line from the robot to the person can pass through the obstacle. The safety corridor checks the space the caddy is about to cross.",
+            "The differential-drive platform uses a 2D LiDAR, an IMU, and wheel encoders. The following and avoidance logic runs on an STM32F7 microcontroller. It uses the position of the tracked person relative to the robot and requires no GPS fix."
+          ] },
+          { "type": "figure", "measure": "medium", "src": "assets/samcon/platform.webp", "size": [900, 397], "alt": "Annotated caddy platform showing the 2D LiDAR, main controller, battery, golf bag and suspension", "caption": "Annotated caddy platform from the English SAMCON poster." }
+        ]
+      },
+      {
+        "id": "approach",
+        "title": "How the safety corridor works",
+        "short": "Technical approach",
+        "blocks": [
+          { "type": "figure", "frame": "diagram", "src": "assets/samcon/corridor-flow.svg", "size": [960, 588], "alt": "LiDAR clustering tracks a person, checks a virtual corridor, and switches between direct following and a heading offset before the velocity commands are rate limited", "caption": "Controller workflow redrawn from the SAMCON paper. The corridor check uses the same LiDAR scan as the person tracker." },
+          { "type": "steps", "items": [
+            { "title": "Track the person.", "text": "The controller clusters nearby returns in the forward LiDAR scan and selects a person-sized cluster using its size and proximity to the previous target estimate." },
+            { "title": "Check the corridor.", "text": "The 1.5 m-wide region extends from the robot to the tracked person. Points within 0.6 m of the person are excluded from obstacle detection. The controller checks the remaining returns for obstacle clusters." },
+            { "title": "Switch following modes.", "text": "With a clear corridor, the robot steers toward the person and regulates the following distance toward 0.85 m. Persistent obstacle detections trigger a 30° heading offset away from the side of the obstacle. The controller returns to direct following after the corridor clears and rate-limits the velocity commands during the transition." }
+          ] }
+        ]
+      },
+      {
+        "id": "validation",
+        "title": "Outdoor field trials",
+        "short": "Field trial results",
+        "blocks": [
+          { "type": "text", "paragraphs": [
+            "In the 90° corner test, the person walked close to a wall and turned. The paper reports that the caddy detected the obstruction about 1 m before the person reached the corner. In the S-curve test, the person continued straight near a tree and the caddy steered around it before returning to direct following."
+          ] },
+          { "type": "gallery", "columns": 2, "columnsSmall": 1, "items": [
+            { "src": "assets/samcon/corner-graph.webp", "size": [1155, 925], "alt": "Measured 90 degree corner trajectories with the human path, direct following trace, and corridor avoidance trace", "title": "90° wall corner", "text": "Original trajectory plot, paper Fig. 6." },
+            { "src": "assets/samcon/obstacle-graph.webp", "size": [1152, 895], "alt": "Measured S-curve trajectories comparing direct following and corridor avoidance near an obstacle", "title": "S-curve near a tree", "text": "Original trajectory plot, paper Fig. 7." }
+          ] },
+          { "type": "table", "caption": "Reported clearances from the paper and route lengths from the English poster.", "headers": ["Scenario", "Clearance with avoidance", "Direct path length", "Avoidance path length"], "rows": [
+            ["90° wall corner", "≈ 0.5 m", "10.085 m", "10.629 m"],
+            ["S-curve near a tree", "≈ 0.4 m minimum", "8.068 m", "8.852 m"]
+          ] },
+          { "type": "text", "paragraphs": [
+            "The paper reports a following distance of 0.8–1.3 m in the corner trial. In both scenarios, the avoidance route was longer than the direct route. The reported measurements describe these two trials."
+          ] },
+          { "type": "figure", "frame": "diagram", "src": "assets/samcon/angular-response.webp", "size": [1144, 818], "alt": "Heading angle and angular velocity over time for direct following and corridor avoidance, with the avoidance period shaded", "caption": "Original steering response plots, paper Fig. 8. The gray area marks the avoidance period. After the maneuver, angular velocity follows a pattern similar to direct following." }
+        ]
+      },
+      {
+        "id": "video",
+        "title": "Outdoor demonstrations from the presentation",
+        "short": "Demonstration photos",
+        "blocks": [
+          { "type": "gallery", "columns": 2, "columnsSmall": 1, "items": [
+            { "src": "assets/samcon/direct-following.webp", "size": [650, 650], "alt": "White caddy following a person among chairs and cones in an outdoor demonstration", "title": "Direct following", "text": "A caddy follows a person through a marked outdoor course. SAMCON presentation, slide 5." },
+            { "src": "assets/samcon/corridor-avoidance.webp", "size": [650, 650], "alt": "Black test caddy steering near chairs and cones in an outdoor demonstration", "title": "Corridor avoidance", "text": "The test chassis maneuvers around obstacles on the same course. SAMCON presentation, slide 5." }
+          ] }
+        ]
+      },
+      {
+        "id": "publications",
+        "title": "Publication",
+        "blocks": [
+          { "type": "talks", "items": [
+            { "title": "A GPS-Free Human-Following Framework for Caddy Robots Based on Safety Corridor Obstacle Avoidance Strategy", "people": "Jongbin Kim, Bumyeon Lee, and Junghyun Choi", "venue": "12th IEEJ International Workshop on Sensing, Actuation, Motion Control, and Optimization (SAMCON 2026), P2B-7", "links": [
+              { "label": "IEEJ proceedings", "url": "https://ieej.bookpark.ne.jp/products/ieej-samcon2026-p2b-7" },
+              { "label": "Paper (PDF)", "url": "https://jbin02.github.io/papers/AGPS-Free%20Human-Following%20Framework%20for%20Caddy%20Robots%20Based%20on%20Safety%20Corridor%20Obstacle%20Avoidance%20Strategy.pdf" }
+            ] }
+          ] }
+        ]
+      }
+    ]
   },
   {
     "slug": "lidar-imu-slam",

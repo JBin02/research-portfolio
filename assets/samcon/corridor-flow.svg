@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="588" viewBox="0 0 960 588" role="img" aria-labelledby="title desc">
+  <title id="title">Safety Corridor controller workflow</title>
+  <desc id="desc">A 2D LiDAR scan is transformed and clustered to track the person. The controller checks for obstacle clusters inside a moving 1.5 meter corridor. With a clear corridor the caddy follows the person directly. When an obstacle is confirmed, the controller steers away from that side, then gradually returns to direct following. The controller sends commands to the left and right wheels.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#ede4d3" stroke-opacity=".07"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#bcae96"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; }
+      .heading { fill: #fff3df; font-size: 25px; font-weight: 650; }
+      .copy { fill: #e3d7c5; font-size: 20px; }
+      .phase { font-size: 18px; font-weight: 650; }
+      .card { fill: #282823; stroke: #716758; stroke-width: 1.15; }
+      .edge { fill: none; stroke: #bcae96; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="586" rx="16" fill="#201f1b" stroke="#615648" stroke-width="2"/>
+  <rect x="2" y="2" width="956" height="584" rx="15" fill="url(#grid)"/>
+
+  <path class="edge" d="M278 74h37"/>
+  <path class="edge" d="M613 74h36"/>
+  <path class="edge" d="M796 118v14q0 10-10 10H490q-10 0-10 10v14"/>
+  <path class="edge" d="M480 280v18q0 10-10 10H257q-10 0-10 10v12"/>
+  <path class="edge" d="M480 280v18q0 10 10 10h213q10 0 10 10v12"/>
+  <path class="edge" d="M247 456v14q0 10 10 10h213q10 0 10 10v12"/>
+  <path class="edge" d="M713 456v14q0 10-10 10H490q-10 0-10 10v12"/>
+
+  <g>
+    <rect class="card" x="28" y="30" width="250" height="88" rx="10"/>
+    <text class="heading" x="47" y="66">2D LiDAR scan</text>
+    <text class="copy" x="47" y="96">Front-facing returns</text>
+  </g>
+  <g>
+    <rect class="card" x="318" y="30" width="295" height="88" rx="10"/>
+    <text class="heading" x="337" y="66">Transform and cluster</text>
+    <text class="copy" x="337" y="96">Group nearby Cartesian points</text>
+  </g>
+  <g>
+    <rect class="card" x="652" y="30" width="280" height="88" rx="10"/>
+    <text class="heading" x="671" y="66">Track the person</text>
+    <text class="copy" x="671" y="96">Update position each scan</text>
+  </g>
+
+  <g>
+    <rect x="145" y="170" width="670" height="110" rx="10" fill="#2e2a21" stroke="#a58b5d" stroke-width="1.25"/>
+    <text class="heading" x="169" y="209">Check the moving Safety Corridor</text>
+    <text class="copy" x="169" y="237">Align a 1.5 m-wide corridor with the tracked person.</text>
+    <text class="copy" x="169" y="262">Look for obstacle clusters inside it, outside the target region.</text>
+  </g>
+
+  <g>
+    <rect x="28" y="334" width="438" height="122" rx="10" fill="#242b25" stroke="#77927c" stroke-width="1.25"/>
+    <text class="phase" x="50" y="361" fill="#b8d7b6">CLEAR</text>
+    <text class="heading" x="50" y="395">Direct following</text>
+    <text class="copy" x="50" y="423">Steer toward the person and regulate speed</text>
+    <text class="copy" x="50" y="446">toward a 0.85 m following distance.</text>
+  </g>
+  <g>
+    <rect x="494" y="334" width="438" height="122" rx="10" fill="#302922" stroke="#a8835f" stroke-width="1.25"/>
+    <text class="phase" x="516" y="361" fill="#f1c59a">OBSTACLE CONFIRMED</text>
+    <text class="heading" x="516" y="395">Avoidance following</text>
+    <text class="copy" x="516" y="423">Steer 30° away from the obstacle’s side.</text>
+    <text class="copy" x="516" y="446">Blend back once the corridor clears.</text>
+  </g>
+
+  <g>
+    <rect class="card" x="241" y="506" width="478" height="55" rx="10"/>
+    <text class="heading" x="480" y="540" text-anchor="middle">Command the left and right wheels</text>
+  </g>
+</svg>
