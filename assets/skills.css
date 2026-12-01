@@ -1,6 +1,6 @@
-/* Skills: the groups stand side by side, drawn as a route map. A ribbon of lines runs above the columns; one line
-   leaves it for each group, passes the group's marker and runs down through that group's skills like stations.
-   The lines are placed and coloured by assets/skills.js; --skills-line is the colour of a group's line. */
+/* Skills: the groups stand side by side and are drawn as the layers of one fully connected network. Every skill is
+   a unit with an output after its name, and every output is linked to every unit of the next group. The drawing
+   is placed by assets/skills.js behind the lists and never moves them. */
 .about-block.skills-block {
   position: relative;
   isolation: isolate;
@@ -16,50 +16,60 @@
 .skills-block > h3 { margin-bottom: .6rem; }
 
 .skills-map {
-  --skills-line: #dfae6e;
+  --skills-line: #d9b27c;
+  --skills-bright: #ffdca6;
+  --skills-ground: #24231f;
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(var(--skills-columns, 5), minmax(0, 1fr));
   align-items: start;
   gap: .78rem;
-  padding-top: 1.25rem;
+  padding-top: .35rem;
 }
 
+/* The drawing lies behind the lists; its lines may run past the map and are cut off by the edge of the panel. */
 .skills-wiring {
   position: absolute;
+  z-index: -1;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
   fill: none;
-  pointer-events: none;
-}
-.skills-line {
-  stroke: var(--skills-line);
-  stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: opacity .2s ease;
+  pointer-events: none;
 }
-.skills-cap { fill: #24231f; stroke: #ead9bf; stroke-width: 1.5; }
-.skills-map.has-active .skills-line { opacity: .34; }
-.skills-map.has-active .skills-line.is-active { opacity: 1; }
+.skills-link { stroke: var(--skills-line); stroke-width: 1; stroke-opacity: .34; transition: stroke-opacity .2s ease, stroke .2s ease; }
+.skills-link.is-feed { stroke-opacity: .5; }
+/* The dotted leader from a name to its output. */
+.skills-lead { stroke: var(--skills-line); stroke-width: 1.2; stroke-opacity: .42; stroke-dasharray: .1 4.2; transition: stroke-opacity .2s ease, stroke .2s ease; }
+.skills-port { fill: var(--skills-line); transition: fill .2s ease; }
+.skills-output { fill: var(--skills-ground); stroke: var(--skills-line); stroke-width: 1.5; transition: stroke .2s ease; }
+
+/* With the pointer on a skill, its own links are lit and the others step back. */
+.skills-map.has-active .skills-link { stroke-opacity: .13; }
+.skills-map.has-active .skills-link.is-active { stroke: var(--skills-bright); stroke-opacity: 1; stroke-width: 1.35; }
+.skills-map.has-active .skills-lead.is-active { stroke: var(--skills-bright); stroke-opacity: 1; }
+.skills-map.has-active .skills-port.is-active { fill: var(--skills-bright); }
+.skills-map.has-active .skills-output.is-active { stroke: var(--skills-bright); }
 
 .skills-group {
   position: relative;
   min-width: 0;
   padding: .65rem 0 0 .55rem;
 }
-/* The marker sits on the group's line, level with the heading and above the first skill. */
+/* The marker of a layer, level with its heading and above its units. */
 .skills-hub {
   position: absolute;
-  top: 1.51rem;
-  left: 1.15rem;
-  width: .7rem;
-  height: .7rem;
-  border: 2px solid var(--skills-line);
+  top: 1.55rem;
+  left: 1.13rem;
+  width: .62rem;
+  height: .62rem;
+  border: 1.5px solid var(--skills-line);
   border-radius: 50%;
-  background: #24231f;
+  background: var(--skills-ground);
   transition: background-color .2s ease;
 }
 .skills-group.is-active .skills-hub { background: var(--skills-line); }
@@ -88,18 +98,21 @@
   line-height: 1.28;
   overflow-wrap: anywhere;
 }
-/* A skill is a station on the line: a light disc with the line's colour round it. */
+/* A skill is a unit of its layer: a light disc with the logo on it. */
 .skills-symbol {
   display: grid;
   flex: 0 0 1.9rem;
   width: 1.9rem;
   height: 1.9rem;
   place-items: center;
-  border: 1.5px solid var(--skills-line);
+  border: 1px solid #cfc2ad;
   border-radius: 50%;
   background: #f6f1e7;
+  transition: border-color .2s ease, box-shadow .2s ease;
 }
-.skills-label { min-width: 0; }
+.skills-label { min-width: 0; transition: color .2s ease; }
+.skills-nodes li.is-active .skills-symbol { border-color: var(--skills-bright); box-shadow: 0 0 0 3px #e9b47838; }
+.skills-nodes li.is-active .skills-label { color: #ffe9c4; }
 .skills-logo { display: block; width: 1.14rem; height: 1.14rem; object-fit: contain; }
 .skills-logo.skills-wordmark { width: 1.57rem; mix-blend-mode: multiply; }
 .skills-icon {
@@ -112,7 +125,9 @@
   stroke-linejoin: round;
 }
 
-@media (max-width: 900px) {
+/* Five columns need room for the links between them; below that the groups wrap and the network goes on in the
+   next row. */
+@media (max-width: 1159px) {
   .skills-map { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
@@ -121,21 +136,27 @@
 }
 
 @media (max-width: 480px) {
-  .skills-map { grid-template-columns: 1fr; gap: .7rem; padding-top: .35rem; }
+  .skills-map { grid-template-columns: 1fr; gap: .7rem; }
   .skills-group { padding-top: .4rem; }
-  .skills-hub { top: 1.05rem; }
+  .skills-hub { top: 1.12rem; }
   .skills-group h4 { min-height: 2rem; }
 }
 
-/* The lines are drawn once, from the ribbon outwards, when the map first comes into view. */
+/* The network is drawn once, from the inputs to the output, when the map first comes into view. */
 @media (prefers-reduced-motion: no-preference) {
-  .skills-line { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .skills-map.is-drawn .skills-line {
+  .skills-wiring > * { opacity: 0; }
+  .skills-link { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .skills-map.is-drawn .skills-wiring > * {
+    opacity: 1;
+    transition: opacity .3s ease calc(var(--stage, 0) * 70ms), stroke-opacity .2s ease, stroke .2s ease, fill .2s ease;
+  }
+  .skills-map.is-drawn .skills-link {
     stroke-dashoffset: 0;
-    transition: stroke-dashoffset .95s cubic-bezier(.3, .62, .2, 1) calc(var(--order, 0) * 70ms), opacity .2s ease;
+    transition: opacity .01s linear calc(var(--stage, 0) * 70ms), stroke-dashoffset .55s cubic-bezier(.3, .62, .2, 1) calc(var(--stage, 0) * 70ms),
+      stroke-opacity .2s ease, stroke .2s ease;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .skills-line, .skills-hub, .skills-group h4 { transition: none; }
+  .skills-wiring > *, .skills-hub, .skills-group h4, .skills-symbol, .skills-label { transition: none; }
 }
