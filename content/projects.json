@@ -1109,28 +1109,104 @@
     "organization": "Keimyung University",
     "period": "July–October 2025",
     "year": "2025",
-    "summary": "Energy-aware route selection from traffic signal timing, map data, and estimated queues.",
-    "keywords": ["V2X", "SPaT", "Dijkstra routing", "Eco-routing"],
-    "lede": "A route planner that uses connected-vehicle data and traffic-signal timing to select a more energy-efficient route on urban multilane roads.",
-    "image": null,
+    "summary": "Signal- and traffic-aware route planning for an electric vehicle, evaluated in MORAI K-City.",
+    "keywords": ["V2X", "SPaT", "BSM", "Dijkstra routing", "Eco-routing"],
+    "note": "MORAI K-City comparison · interactive signal timing simulation",
+    "lede": "A distance-based planner can send an electric vehicle into a series of red lights. This study uses signal timing and connected-vehicle data to reconsider which route the vehicle should take through urban traffic.",
+    "image": { "src": "assets/v2x-study/paper-morai.webp", "alt": "A multilane intersection from the study’s MORAI simulation", "caption": "MORAI simulation · paper Fig. 1" },
+    "cover": { "src": "assets/v2x-study/paper-morai.webp", "size": [864, 486], "alt": "A simulated multilane urban intersection with vehicles and marked lane boundaries in MORAI", "caption": "The simulated urban driving environment in MORAI. Source: Kim (2025), Fig. 1." },
     "illustration": "route",
-    "overview": "A short urban route can pass through a congested series of intersections. This study evaluated whether vehicle-to-everything (V2X) communication could help an autonomous electric vehicle spend less time waiting and use less energy reaccelerating.",
-    "approach": [
-      { "title": "Build the road graph", "text": "A high-definition map describes the road network. Signal Phase and Timing (SPaT) and connected-vehicle information provide estimates of intersection timing and traffic queues." },
-      { "title": "Update costs as traffic changes", "text": "The method assigns time-dependent costs to road segments to account for expected delays and energy demand." },
-      { "title": "Compare with a static baseline", "text": "The study compares dynamically weighted Dijkstra routing with a distance-weighted Dijkstra baseline on the same origin and destination." }
-    ],
-    "validation": "In the reported MORAI K-City simulation, the V2X route reduced travel time by 27.3% and cumulative acceleration energy by 7.0%. Both runs had four full stops. These figures describe the reported simulation scenario.",
-    "results": {
-      "caption": "MORAI K-City simulation comparison",
-      "headers": ["Metric", "Baseline", "V2X"],
-      "rows": [["Trip duration", "330 s", "240 s"], ["Acceleration energy", "516 kJ", "480 kJ"], ["Full stops", "4", "4"]]
+    "heading": {
+      "people": [{ "name": "Jongbin Kim" }],
+      "venue": "Keimyung University Student Research Paper Competition · 2025",
+      "actions": [
+        { "label": "Paper results", "href": "#validation" },
+        { "label": "Try the simulation", "href": "#simulation" },
+        { "label": "Read the paper", "href": "https://jbin02.github.io/papers/Optimal%20Trajectory%20Generation%20Algorithm%20based%20on%20V2X%20Communication%20for%20Energy-Efficient%20Autonomous%20Driving%20in%20Urban%20Multi-Lane%20Environments.pdf" }
+      ]
     },
-    "publications": [
-      { "title": "Optimal Trajectory Generation Algorithm based on V2X Communication for Energy-Efficient Autonomous Driving in Urban Multi-Lane Environments", "meta": "Jongbin Kim · Keimyung University Student Research Paper Competition · 2025", "url": "https://jbin02.github.io/papers/Optimal%20Trajectory%20Generation%20Algorithm%20based%20on%20V2X%20Communication%20for%20Energy-Efficient%20Autonomous%20Driving%20in%20Urban%20Multi-Lane%20Environments.pdf" }
-    ],
-    "video": { "title": "K-City simulation recording", "url": null },
-    "sourceUrl": "https://jbin02.github.io/"
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Study overview",
+        "short": "Overview",
+        "blocks": [
+          { "type": "text", "paragraphs": [
+            "The route with the shortest distance can be slow if the vehicle reaches several intersections when the lights are red or queues are long. The 2025 study asked whether vehicle-to-everything (V2X) messages could improve route selection and reduce the work needed to accelerate again.",
+            "The experiment used a 1,970 kg Hyundai Ioniq 5 model in MORAI’s digital K-City environment. A distance-weighted Dijkstra planner and the proposed V2X-weighted planner were compared between the same origin and destination."
+          ] },
+          { "type": "figure", "src": "assets/v2x-study/paper-kcity.webp", "size": [864, 486], "alt": "Aerial view of K-City’s road network and test intersections", "caption": "The K-City test facility represented in the MORAI model. Source: Kim (2025), Fig. 2." }
+        ]
+      },
+      {
+        "id": "approach",
+        "title": "From V2X messages to a route",
+        "short": "Technical approach",
+        "blocks": [
+          { "type": "figure", "frame": "diagram", "src": "assets/v2x-study/method.svg", "size": [840, 508], "alt": "An HD map, SPaT signal messages, and nearby vehicles’ basic safety messages feed weighted links, Dijkstra routing, and local path tracking", "caption": "Workflow redrawn from the paper. Signal and traffic penalties act on road links before Dijkstra selects the global route." },
+          { "type": "steps", "items": [
+            { "title": "Represent the network.", "text": "The HD map supplies directed road nodes and links. Link distance is the starting point for the route cost." },
+            { "title": "Estimate signal and traffic penalties.", "text": "Signal Phase and Timing (SPaT) messages give the active phase and its remaining time. The planner estimates the signal state at expected arrival. Basic Safety Messages (BSMs) contribute nearby vehicle position and speed for the traffic penalty." },
+            { "title": "Select and follow the route.", "text": "Dijkstra searches the weighted network. The methods section describes converting the global route into local waypoints tracked by a Stanley lateral controller (k = 0.7)." }
+          ] },
+          { "type": "formulas", "items": [
+            { "label": "Weighted road-link cost", "formula": "C = w_{dist}D + w_{tl}P_{TL} + w_{traffic}P_{TR}" }
+          ] },
+          { "type": "text", "paragraphs": ["D is link distance, P_{TL} is the signal penalty, and P_{TR} is the traffic penalty. The paper specifies the cost terms without giving the numeric weights. The acceleration-energy measure is calculated from the resulting trajectory during evaluation."] }
+        ]
+      },
+      {
+        "id": "validation",
+        "title": "Results reported in the paper",
+        "short": "Paper results",
+        "blocks": [
+          { "type": "gallery", "columns": 2, "columnsSmall": 1, "items": [
+            { "src": "assets/v2x-study/paper-baseline-route.webp", "size": [876, 420], "alt": "Green route selected by the distance-based planner on the MORAI K-City map", "title": "Distance-based Dijkstra", "text": "Original route plot, Fig. 5." },
+            { "src": "assets/v2x-study/paper-v2x-route.webp", "size": [876, 405], "alt": "Green route selected by the V2X-weighted planner on the MORAI K-City map", "title": "V2X-weighted Dijkstra", "text": "Original route plot, Fig. 9." }
+          ] },
+          { "type": "table", "caption": "Same origin and destination in the reported MORAI comparison, Fig. 13.", "headers": ["Metric", "Distance baseline", "V2X route", "Change"], "rows": [
+            ["Trip duration", "330 s", "240 s", "−27.3%"],
+            ["Positive acceleration energy", "516 kJ", "480 kJ", "−7.0%"],
+            ["Full stops", "4", "4", "0"]
+          ] },
+          { "type": "text", "paragraphs": [
+            "The energy metric integrates positive inertial power, max(0, m × a × v), over the trip. The model omits rolling resistance, aerodynamic drag, road grade, and regenerative braking. The numbers apply to this MORAI scenario and measure acceleration work only."
+          ] },
+          { "type": "gallery", "columns": 2, "columnsSmall": 1, "caption": "The original paper plots cumulative acceleration energy in kJ against elapsed seconds. Their axis ranges differ. The total values in the table above come from the paper’s comparison table.", "items": [
+            { "src": "assets/v2x-study/paper-baseline-energy.webp", "size": [837, 705], "alt": "Original cumulative acceleration energy trace for the distance-based baseline", "title": "Distance baseline energy", "text": "Paper Fig. 8." },
+            { "src": "assets/v2x-study/paper-v2x-energy.webp", "size": [846, 711], "alt": "Original cumulative acceleration energy trace for the V2X-weighted route", "title": "V2X route energy", "text": "Paper Fig. 12." }
+          ] }
+        ]
+      },
+      {
+        "id": "simulation",
+        "title": "Additional simulation: when does a detour pay off?",
+        "short": "New simulation",
+        "blocks": [
+          { "type": "text", "paragraphs": [
+            "This separate experiment uses two synthetic corridors and varies the departure time. The 500 m direct route and the 590 m alternate route each cross two signals. The distance baseline always takes the direct route. The signal-aware planner uses the known phase schedule and modeled queue to choose the earliest arrival at each departure time.",
+            "The simulation evaluates one departure per second across a 60 s common signal cycle. Both planners travel at 10 m/s and follow the same signal and queue rules. A fixed standing queue clears at 2 s per vehicle once green begins. The model assumes exact timing and omits variable traffic, communication delays, lane changes, acceleration, and energy."
+          ] },
+          { "type": "simulation", "scripts": ["assets/v2x-study/explorer.js"], "api": "V2xExplorer", "data": "assets/v2x-study/simulation.json?v=1", "caption": "Move the slider to compare the two planners at any of the 60 computed departure offsets. Circles mark the modeled signalized junctions. Route geometry is schematic." },
+          { "type": "table", "caption": "Average over all 60 evenly spaced departure offsets.", "headers": ["Metric", "Distance baseline", "Signal-aware"], "rows": [
+            ["Mean trip time", "79.5 s", "66.0 s"],
+            ["Mean signal and queue wait", "29.5 s", "13.0 s"],
+            ["Departures using the alternate route", "0 of 60", "20 of 60"]
+          ] },
+          { "type": "figure", "frame": "diagram", "src": "assets/v2x-study/phase-sweep.svg", "size": [980, 480], "alt": "Travel times over 60 departure offsets, comparing distance-based and earliest-arrival routing; the signal-aware planner is faster in 20 offsets and ties in 40", "caption": "Travel time over the complete departure sweep. The signal-aware model lowered the mean trip time by 13.5 s (17.0%). It improved 20 trials and tied the distance baseline in 40." },
+          { "type": "text", "paragraphs": ["The alternate route adds 9 s at free-flow speed. It pays off when its signal and queue wait is more than 9 s shorter. The model explains a route-selection tradeoff. The MORAI study above has a different network and evaluates acceleration energy as well.", "[Simulation source (Python)](assets/v2x-study/simulate.py) · [Model parameters and all 60 runs (JSON)](assets/v2x-study/simulation.json)"] }
+        ]
+      },
+      {
+        "id": "publications",
+        "title": "Publication",
+        "blocks": [
+          { "type": "talks", "items": [
+            { "title": "Optimal Trajectory Generation Algorithm based on V2X Communication for Energy-Efficient Autonomous Driving in Urban Multi-Lane Environments", "people": "Jongbin Kim", "venue": "Keimyung University Student Research Paper Competition · 2025", "links": [{ "label": "Original paper (PDF)", "url": "https://jbin02.github.io/papers/Optimal%20Trajectory%20Generation%20Algorithm%20based%20on%20V2X%20Communication%20for%20Energy-Efficient%20Autonomous%20Driving%20in%20Urban%20Multi-Lane%20Environments.pdf" }] }
+          ] }
+        ]
+      }
+    ]
   },
   {
     "slug": "caddy-safety-corridor",

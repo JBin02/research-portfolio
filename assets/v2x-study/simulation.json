@@ -1,0 +1,709 @@
+{
+  "model": {
+    "cycleSeconds": 60,
+    "departureStepSeconds": 1,
+    "speedMetersPerSecond": 10,
+    "queueHeadwaySeconds": 2,
+    "routeObjective": "Earliest arrival using perfect knowledge of scheduled signal phases and modeled queues",
+    "baselineObjective": "Shortest distance, with the same signal and queue delays applied after route selection",
+    "assumptions": [
+      "One vehicle departs at every integer phase offset of one common 60 s signal cycle. Each departure is an independent trial.",
+      "Both planners drive at 10 m/s and are subject to identical signal and queue constraints.",
+      "A fixed standing queue is served at 2 s per vehicle from the start of every green. The modeled ego release window starts after that block and ends before red.",
+      "SPaT is assumed to be known exactly. The model omits communications delay, changing traffic, lane changes, acceleration and energy. The geometry and timings are synthetic."
+    ],
+    "routes": [
+      {
+        "id": "direct",
+        "label": "Direct route",
+        "nodes": [
+          "Origin",
+          "D1",
+          "D2",
+          "Destination"
+        ],
+        "linkDistancesMeters": [
+          150,
+          140,
+          210
+        ],
+        "distanceMeters": 500,
+        "freeFlowSeconds": 50.0
+      },
+      {
+        "id": "alternate",
+        "label": "Alternate route",
+        "nodes": [
+          "Origin",
+          "A1",
+          "A2",
+          "Destination"
+        ],
+        "linkDistancesMeters": [
+          170,
+          180,
+          240
+        ],
+        "distanceMeters": 590,
+        "freeFlowSeconds": 59.0
+      }
+    ],
+    "signals": [
+      {
+        "node": "D1",
+        "greenStartSeconds": 4,
+        "greenEndSeconds": 20,
+        "standingQueueVehicles": 3,
+        "usableStartSeconds": 10
+      },
+      {
+        "node": "D2",
+        "greenStartSeconds": 27,
+        "greenEndSeconds": 43,
+        "standingQueueVehicles": 3,
+        "usableStartSeconds": 33
+      },
+      {
+        "node": "A1",
+        "greenStartSeconds": 15,
+        "greenEndSeconds": 44,
+        "standingQueueVehicles": 2,
+        "usableStartSeconds": 19
+      },
+      {
+        "node": "A2",
+        "greenStartSeconds": 32,
+        "greenEndSeconds": 60,
+        "standingQueueVehicles": 2,
+        "usableStartSeconds": 36
+      }
+    ]
+  },
+  "summary": {
+    "trialCount": 60,
+    "baselineMeanSeconds": 79.5,
+    "v2xMeanSeconds": 66.0,
+    "savingsSeconds": 13.5,
+    "savingsPercent": 16.98,
+    "baselineMeanWaitSeconds": 29.5,
+    "v2xMeanWaitSeconds": 13.0,
+    "bestSavingsSeconds": 50.0,
+    "improvedTrials": 20,
+    "unchangedTrials": 40,
+    "alternateRouteTrials": 20
+  },
+  "samples": [
+    {
+      "departureOffsetSeconds": 0,
+      "baseline": {
+        "routeId": "direct",
+        "travelSeconds": 54.0,
+        "waitSeconds": 4.0,
+        "legs": [
+          {
+            "from": "Origin",
+            "to": "D1",
+            "arriveAtNodeSeconds": 0,
+            "leaveNodeSeconds": 0,
+            "arriveAtNextNodeSeconds": 15.0,
+            "waitSeconds": 0
+          },
+          {
+            "from": "D1",
+            "to": "D2",
+            "arriveAtNodeSeconds": 15.0,
+            "leaveNodeSeconds": 15.0,
+            "arriveAtNextNodeSeconds": 29.0,
+            "waitSeconds": 0.0
+          },
+          {
+            "from": "D2",
+            "to": "Destination",
+            "arriveAtNodeSeconds": 29.0,
+            "leaveNodeSeconds": 33.0,
+            "arriveAtNextNodeSeconds": 54.0,
+            "waitSeconds": 4.0
+          }
+        ]
+      },
+      "v2x": {
+        "routeId": "direct",
+        "travelSeconds": 54.0,
+        "waitSeconds": 4.0,
+        "legs": [
+          {
+            "from": "Origin",
+            "to": "D1",
+            "arriveAtNodeSeconds": 0,
+            "leaveNodeSeconds": 0,
+            "arriveAtNextNodeSeconds": 15.0,
+            "waitSeconds": 0
+          },
+          {
+            "from": "D1",
+            "to": "D2",
+            "arriveAtNodeSeconds": 15.0,
+            "leaveNodeSeconds": 15.0,
+            "arriveAtNextNodeSeconds": 29.0,
+            "waitSeconds": 0.0
+          },
+          {
+            "from": "D2",
+            "to": "Destination",
+            "arriveAtNodeSeconds": 29.0,
+            "leaveNodeSeconds": 33.0,
+            "arriveAtNextNodeSeconds": 54.0,
+            "waitSeconds": 4.0
+          }
+        ]
+      }
+    },
+    {
+      "departureOffsetSeconds": 15,
+      "baseline": {
+        "routeId": "direct",
+        "travelSeconds": 99.0,
+        "waitSeconds": 49.0,
+        "legs": [
+          {
+            "from": "Origin",
+            "to": "D1",
+            "arriveAtNodeSeconds": 15,
+            "leaveNodeSeconds": 15,
+            "arriveAtNextNodeSeconds": 30.0,
+            "waitSeconds": 0
+          },
+          {
+            "from": "D1",
+            "to": "D2",
+            "arriveAtNodeSeconds": 30.0,
+            "leaveNodeSeconds": 70.0,
+            "arriveAtNextNodeSeconds": 84.0,
+            "waitSeconds": 40.0
+          },
+          {
+            "from": "D2",
+            "to": "Destination",
+            "arriveAtNodeSeconds": 84.0,
+            "leaveNodeSeconds": 93.0,
+            "arriveAtNextNodeSeconds": 114.0,
+            "waitSeconds": 9.0
+          }
+        ]
+      },
+      "v2x": {
+        "routeId": "alternate",
+        "travelSeconds": 59.0,
+        "waitSeconds": 0.0,
+        "legs": [
+          {
+            "from": "Origin",
+            "to": "A1",
+            "arriveAtNodeSeconds": 15,
+            "leaveNodeSeconds": 15,
+            "arriveAtNextNodeSeconds": 32.0,
+            "waitSeconds": 0
+          },
+          {
+            "from": "A1",
+            "to": "A2",
+            "arriveAtNodeSeconds": 32.0,
+            "leaveNodeSeconds": 32.0,
+            "arriveAtNextNodeSeconds": 50.0,
+            "waitSeconds": 0.0
+          },
+          {
+            "from": "A2",
+            "to": "Destination",
+            "arriveAtNodeSeconds": 50.0,
+            "leaveNodeSeconds": 50.0,
+            "arriveAtNextNodeSeconds": 74.0,
+            "waitSeconds": 0.0
+          }
+        ]
+      }
+    }
+  ],
+  "trials": [
+    {
+      "departureOffsetSeconds": 0,
+      "baselineSeconds": 54.0,
+      "v2xSeconds": 54.0,
+      "baselineWaitSeconds": 4.0,
+      "v2xWaitSeconds": 4.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 1,
+      "baselineSeconds": 53.0,
+      "v2xSeconds": 53.0,
+      "baselineWaitSeconds": 3.0,
+      "v2xWaitSeconds": 3.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 2,
+      "baselineSeconds": 52.0,
+      "v2xSeconds": 52.0,
+      "baselineWaitSeconds": 2.0,
+      "v2xWaitSeconds": 2.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 3,
+      "baselineSeconds": 51.0,
+      "v2xSeconds": 51.0,
+      "baselineWaitSeconds": 1.0,
+      "v2xWaitSeconds": 1.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 4,
+      "baselineSeconds": 50.0,
+      "v2xSeconds": 50.0,
+      "baselineWaitSeconds": 0.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 5,
+      "baselineSeconds": 109.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 59.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 6,
+      "baselineSeconds": 108.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 58.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 7,
+      "baselineSeconds": 107.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 57.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 8,
+      "baselineSeconds": 106.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 56.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 9,
+      "baselineSeconds": 105.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 55.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 10,
+      "baselineSeconds": 104.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 54.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 11,
+      "baselineSeconds": 103.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 53.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 12,
+      "baselineSeconds": 102.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 52.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 13,
+      "baselineSeconds": 101.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 51.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 14,
+      "baselineSeconds": 100.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 50.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 15,
+      "baselineSeconds": 99.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 49.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 16,
+      "baselineSeconds": 98.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 48.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 17,
+      "baselineSeconds": 97.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 47.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 18,
+      "baselineSeconds": 96.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 46.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 19,
+      "baselineSeconds": 95.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 45.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 20,
+      "baselineSeconds": 94.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 44.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 21,
+      "baselineSeconds": 93.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 43.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 22,
+      "baselineSeconds": 92.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 42.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 23,
+      "baselineSeconds": 91.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 41.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 24,
+      "baselineSeconds": 90.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 40.0,
+      "v2xWaitSeconds": 0.0,
+      "v2xRoute": "alternate"
+    },
+    {
+      "departureOffsetSeconds": 25,
+      "baselineSeconds": 89.0,
+      "v2xSeconds": 89.0,
+      "baselineWaitSeconds": 39.0,
+      "v2xWaitSeconds": 39.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 26,
+      "baselineSeconds": 88.0,
+      "v2xSeconds": 88.0,
+      "baselineWaitSeconds": 38.0,
+      "v2xWaitSeconds": 38.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 27,
+      "baselineSeconds": 87.0,
+      "v2xSeconds": 87.0,
+      "baselineWaitSeconds": 37.0,
+      "v2xWaitSeconds": 37.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 28,
+      "baselineSeconds": 86.0,
+      "v2xSeconds": 86.0,
+      "baselineWaitSeconds": 36.0,
+      "v2xWaitSeconds": 36.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 29,
+      "baselineSeconds": 85.0,
+      "v2xSeconds": 85.0,
+      "baselineWaitSeconds": 35.0,
+      "v2xWaitSeconds": 35.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 30,
+      "baselineSeconds": 84.0,
+      "v2xSeconds": 84.0,
+      "baselineWaitSeconds": 34.0,
+      "v2xWaitSeconds": 34.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 31,
+      "baselineSeconds": 83.0,
+      "v2xSeconds": 83.0,
+      "baselineWaitSeconds": 33.0,
+      "v2xWaitSeconds": 33.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 32,
+      "baselineSeconds": 82.0,
+      "v2xSeconds": 82.0,
+      "baselineWaitSeconds": 32.0,
+      "v2xWaitSeconds": 32.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 33,
+      "baselineSeconds": 81.0,
+      "v2xSeconds": 81.0,
+      "baselineWaitSeconds": 31.0,
+      "v2xWaitSeconds": 31.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 34,
+      "baselineSeconds": 80.0,
+      "v2xSeconds": 80.0,
+      "baselineWaitSeconds": 30.0,
+      "v2xWaitSeconds": 30.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 35,
+      "baselineSeconds": 79.0,
+      "v2xSeconds": 79.0,
+      "baselineWaitSeconds": 29.0,
+      "v2xWaitSeconds": 29.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 36,
+      "baselineSeconds": 78.0,
+      "v2xSeconds": 78.0,
+      "baselineWaitSeconds": 28.0,
+      "v2xWaitSeconds": 28.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 37,
+      "baselineSeconds": 77.0,
+      "v2xSeconds": 77.0,
+      "baselineWaitSeconds": 27.0,
+      "v2xWaitSeconds": 27.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 38,
+      "baselineSeconds": 76.0,
+      "v2xSeconds": 76.0,
+      "baselineWaitSeconds": 26.0,
+      "v2xWaitSeconds": 26.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 39,
+      "baselineSeconds": 75.0,
+      "v2xSeconds": 75.0,
+      "baselineWaitSeconds": 25.0,
+      "v2xWaitSeconds": 25.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 40,
+      "baselineSeconds": 74.0,
+      "v2xSeconds": 74.0,
+      "baselineWaitSeconds": 24.0,
+      "v2xWaitSeconds": 24.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 41,
+      "baselineSeconds": 73.0,
+      "v2xSeconds": 73.0,
+      "baselineWaitSeconds": 23.0,
+      "v2xWaitSeconds": 23.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 42,
+      "baselineSeconds": 72.0,
+      "v2xSeconds": 72.0,
+      "baselineWaitSeconds": 22.0,
+      "v2xWaitSeconds": 22.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 43,
+      "baselineSeconds": 71.0,
+      "v2xSeconds": 71.0,
+      "baselineWaitSeconds": 21.0,
+      "v2xWaitSeconds": 21.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 44,
+      "baselineSeconds": 70.0,
+      "v2xSeconds": 70.0,
+      "baselineWaitSeconds": 20.0,
+      "v2xWaitSeconds": 20.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 45,
+      "baselineSeconds": 69.0,
+      "v2xSeconds": 69.0,
+      "baselineWaitSeconds": 19.0,
+      "v2xWaitSeconds": 19.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 46,
+      "baselineSeconds": 68.0,
+      "v2xSeconds": 68.0,
+      "baselineWaitSeconds": 18.0,
+      "v2xWaitSeconds": 18.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 47,
+      "baselineSeconds": 67.0,
+      "v2xSeconds": 67.0,
+      "baselineWaitSeconds": 17.0,
+      "v2xWaitSeconds": 17.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 48,
+      "baselineSeconds": 66.0,
+      "v2xSeconds": 66.0,
+      "baselineWaitSeconds": 16.0,
+      "v2xWaitSeconds": 16.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 49,
+      "baselineSeconds": 65.0,
+      "v2xSeconds": 65.0,
+      "baselineWaitSeconds": 15.0,
+      "v2xWaitSeconds": 15.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 50,
+      "baselineSeconds": 64.0,
+      "v2xSeconds": 64.0,
+      "baselineWaitSeconds": 14.0,
+      "v2xWaitSeconds": 14.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 51,
+      "baselineSeconds": 63.0,
+      "v2xSeconds": 63.0,
+      "baselineWaitSeconds": 13.0,
+      "v2xWaitSeconds": 13.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 52,
+      "baselineSeconds": 62.0,
+      "v2xSeconds": 62.0,
+      "baselineWaitSeconds": 12.0,
+      "v2xWaitSeconds": 12.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 53,
+      "baselineSeconds": 61.0,
+      "v2xSeconds": 61.0,
+      "baselineWaitSeconds": 11.0,
+      "v2xWaitSeconds": 11.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 54,
+      "baselineSeconds": 60.0,
+      "v2xSeconds": 60.0,
+      "baselineWaitSeconds": 10.0,
+      "v2xWaitSeconds": 10.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 55,
+      "baselineSeconds": 59.0,
+      "v2xSeconds": 59.0,
+      "baselineWaitSeconds": 9.0,
+      "v2xWaitSeconds": 9.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 56,
+      "baselineSeconds": 58.0,
+      "v2xSeconds": 58.0,
+      "baselineWaitSeconds": 8.0,
+      "v2xWaitSeconds": 8.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 57,
+      "baselineSeconds": 57.0,
+      "v2xSeconds": 57.0,
+      "baselineWaitSeconds": 7.0,
+      "v2xWaitSeconds": 7.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 58,
+      "baselineSeconds": 56.0,
+      "v2xSeconds": 56.0,
+      "baselineWaitSeconds": 6.0,
+      "v2xWaitSeconds": 6.0,
+      "v2xRoute": "direct"
+    },
+    {
+      "departureOffsetSeconds": 59,
+      "baselineSeconds": 55.0,
+      "v2xSeconds": 55.0,
+      "baselineWaitSeconds": 5.0,
+      "v2xWaitSeconds": 5.0,
+      "v2xRoute": "direct"
+    }
+  ]
+}

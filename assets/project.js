@@ -4,7 +4,7 @@
   const slug = new URLSearchParams(location.search).get('work');
   const sampleVideo = 'assets/sample-field-video.mp4';
   const samplePoster = 'assets/sample-field-video.webp';
-  const assetVersion = '5';
+  const assetVersion = '7';
 
   const illustrationLabels = {
     cart: 'Illustration of an autonomous ground robot and its navigation path',
@@ -279,6 +279,10 @@
       return list;
     },
 
+    table(block) {
+      return makeResultsTable(block);
+    },
+
     // A numbered photo beside the list of parts the numbers point at.
     parts(block) {
       const wrapper = element('div', '', 'story-parts');
@@ -391,8 +395,9 @@
       // A block names its scripts (loaded in order) and the global whose mount() draws it; the default is the L-car run.
       const scripts = block.scripts || ['assets/lcar-sim.js'];
       const ready = scripts.reduce((chain, path) => chain.then(() => loadScript(path)), Promise.resolve());
-      Promise.all([ready, block.route ? readJson(block.route) : null]).then(([, route]) => {
-        window[block.api || 'LcarSimulation'].mount(target, route ? route.points : undefined);
+      const dataPath = block.data || block.route;
+      Promise.all([ready, dataPath ? readJson(dataPath) : null]).then(([, data]) => {
+        window[block.api || 'LcarSimulation'].mount(target, block.data ? data : data?.points);
       }).catch(() => {
         target.replaceChildren(element('p', 'The simulation could not be loaded. Refresh the page to try again.', 'story-note'));
       });
