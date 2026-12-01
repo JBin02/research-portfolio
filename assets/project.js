@@ -4,7 +4,7 @@
   const slug = new URLSearchParams(location.search).get('work');
   const sampleVideo = 'assets/sample-field-video.mp4';
   const samplePoster = 'assets/sample-field-video.webp';
-  const assetVersion = '4';
+  const assetVersion = '5';
 
   const illustrationLabels = {
     cart: 'Illustration of an autonomous ground robot and its navigation path',
@@ -340,6 +340,7 @@
     videos(block) {
       const grid = element('div', '', 'story-videos');
       if (block.layout === 'pair') grid.classList.add('is-pair');
+      if (block.measure) grid.classList.add(`is-${block.measure}`);
       for (const clip of block.items) {
         const figure = element('figure', '', `story-video is-${clip.shape || 'portrait'}`);
         const player = document.createElement('video');

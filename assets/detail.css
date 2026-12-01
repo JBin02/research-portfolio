@@ -80,6 +80,7 @@
 .story-video.is-landscape { grid-column: 1 / -1; }
 .story-videos.is-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .story-videos.is-pair .story-video.is-landscape { grid-column: auto; }
+.story-videos.is-medium { max-width: 43rem; }
 .story-video figcaption { margin-top: .45rem; color: var(--muted); font-size: .86rem; line-height: 1.45; }
 
 /* ---- Talk and paper cards ---- */

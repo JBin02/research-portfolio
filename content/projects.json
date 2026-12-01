@@ -530,17 +530,17 @@
     "note": "Field videos · interactive simulation",
     "lede": "A robotic golf caddy that records where a person walked and drives over those footprints, so it takes each corner the way the person did.",
     "image": {
-      "src": "assets/footprint/cover.webp",
-      "alt": "A two-wheeled caddy with a golf bag follows a person round the corner of a lane of orange cones at night",
+      "src": "assets/footprint/overview.webp",
+      "alt": "The golf caddy beside a top-view sketch: a dotted trail of footprints leads round an obstacle to a person, and the straight line to the person crosses the obstacle",
       "caption": ""
     },
     "cover": {
-      "src": "assets/footprint/cover-wide.webp",
-      "size": [2320, 861],
-      "narrowSrc": "assets/footprint/cover-narrow.webp",
-      "narrowSize": [1600, 1624],
-      "alt": "Two photos of the same corner of a cone lane at night. Left, direct following: the caddy has cut the corner and stands on the inside cones. Right, footprint following: the caddy is inside the lane, behind the person.",
-      "caption": "The same corner of a cone lane in two test runs. The frames are from the field videos further down."
+      "src": "assets/footprint/overview-wide.webp",
+      "size": [2320, 910],
+      "narrowSrc": "assets/footprint/overview.webp",
+      "narrowSize": [1600, 960],
+      "alt": "The golf caddy with a bag of clubs, cut out of a field photo, beside a top-view sketch. A person has walked round a hatched obstacle. Dots mark their footprints from the caddy to the person, and a dashed straight line from the caddy to the person crosses the obstacle. Three steps are listed. Track: one 2D LiDAR picks the person out of every scan, 20 times a second. Remember: each new position is kept as a footprint, one every 0.15 m. Follow: the caddy drives over the footprints, 1.5 m behind the person along the trail.",
+      "caption": "The caddy and its rule: track the person, keep their positions as footprints, and drive over those instead of along the straight line to the person."
     },
     "illustration": "caddy",
     "heading": {
@@ -599,7 +599,20 @@
           {
             "type": "text",
             "paragraphs": [
-              "The caddy is a two-wheel differential-drive cart with hub motors. A 2D LiDAR sits 0.68 m ahead of the drive axle and scans 20 times a second. Two STM32F7 boards share the work.",
+              "The caddy is a two-wheel differential-drive cart with hub motors. A 2D LiDAR sits 0.68 m ahead of the drive axle and scans 20 times a second. Two STM32F7 boards share the work."
+            ]
+          },
+          {
+            "src": "assets/footprint/platform.webp",
+            "size": [1320, 880],
+            "alt": "The caddy standing on a golf course fairway: a folding frame carrying a golf bag, two large rear wheels with knobbly tyres and two small caster wheels at the front",
+            "type": "figure",
+            "measure": "medium",
+            "caption": "The caddy with a bag of clubs. The two large rear wheels are driven. The two at the front are casters."
+          },
+          {
+            "type": "text",
+            "paragraphs": [
               "The perception board reduces each scan to one result: where the person is in the LiDAR’s frame, and whether the tracker matched the person in that scan. The drive board keeps the cart’s pose from the wheel encoders, places each observation in that frame and runs the path follower. Below the path follower, a wheel-speed loop corrects the yaw rate with the IMU’s gyro."
             ]
           },
@@ -960,6 +973,59 @@
         ]
       },
       {
+        "id": "golf-course",
+        "title": "On the golf course",
+        "short": "Golf course",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": ["The caddy has also been out on a golf course with a bag of clubs. The clip and the photos are from one day in June 2026."]
+          },
+          {
+            "type": "videos",
+            "measure": "medium",
+            "items": [
+              {
+                "src": "assets/footprint/course.mp4",
+                "poster": "assets/footprint/course-poster.webp",
+                "size": [720, 576],
+                "shape": "landscape",
+                "title": "On a fairway",
+                "text": "The caddy follows a walker across the turf."
+              }
+            ]
+          },
+          {
+            "type": "gallery",
+            "columns": 2,
+            "columnsSmall": 2,
+            "measure": "medium",
+            "items": [
+              {
+                "src": "assets/footprint/course-path.webp",
+                "size": [840, 1120],
+                "alt": "Seen from behind: the caddy on a paved cart path with a walker under an umbrella a few steps ahead of it, a fairway and wooded hills beyond",
+                "title": "Cart path",
+                "text": "Behind a walker on a paved cart path."
+              },
+              {
+                "src": "assets/footprint/course-fairway.webp",
+                "size": [840, 1120],
+                "alt": "The caddy with a golf bag standing alone on a wide fairway, with hills and a winding cart path in the background",
+                "title": "Fairway",
+                "text": "On a fairway. A cart path winds off in the background."
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "These pictures show the platform on the ground it is built for: turf, slopes and winding paths. They are not a second comparison. Nothing on this page was measured on the course."
+            ]
+          }
+        ]
+      },
+      {
         "id": "status",
         "title": "Status",
         "blocks": [
@@ -987,7 +1053,10 @@
                 "title": "Still open",
                 "items": [
                   { "title": "Tracking error on the cart", "text": "The distances on this page come from the simulation, not from logged runs on the cart." },
-                  { "title": "Grass and slopes", "text": "The videos here are from flat paving. Grass and slopes bring more wheel slip." },
+                  {
+                    "title": "Grass and slopes",
+                    "text": "The comparison was run on flat paving. Turf and slopes bring more wheel slip, and this page has no measurements from the course."
+                  },
                   { "title": "Passing obstacles", "text": "On a trail the cart stops for an obstacle. It does not drive around one." }
                 ]
               }
