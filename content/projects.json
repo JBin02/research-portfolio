@@ -1194,7 +1194,7 @@
             ["Departures using the alternate route", "0 of 60", "20 of 60"]
           ] },
           { "type": "figure", "frame": "diagram", "src": "assets/v2x-study/phase-sweep.svg", "size": [980, 480], "alt": "Travel times over 60 departure offsets, comparing distance-based and earliest-arrival routing; the signal-aware planner is faster in 20 offsets and ties in 40", "caption": "Travel time over the complete departure sweep. The signal-aware model lowered the mean trip time by 13.5 s (17.0%). It improved 20 trials and tied the distance baseline in 40." },
-          { "type": "text", "paragraphs": ["The alternate route adds 9 s at free-flow speed. It pays off when its signal and queue wait is more than 9 s shorter. The model explains a route-selection tradeoff. The MORAI study above has a different network and evaluates acceleration energy as well.", "[Simulation source (Python)](assets/v2x-study/simulate.py) · [Model parameters and all 60 runs (JSON)](assets/v2x-study/simulation.json)"] }
+          { "type": "text", "paragraphs": ["The alternate route adds 9 s at free-flow speed. It pays off when its signal and queue wait is more than 9 s shorter. The model explains a route-selection tradeoff. The MORAI study above has a different network and evaluates acceleration energy as well."] }
         ]
       },
       {
