@@ -12,7 +12,7 @@
   }
   const sampleVideo = 'assets/sample-field-video.mp4';
   const samplePoster = 'assets/sample-field-video.webp';
-  const assetVersion = '9';
+  const assetVersion = '10';
 
   const illustrationLabels = {
     cart: 'Illustration of an autonomous ground robot and its navigation path',
