@@ -12,7 +12,7 @@
   }
   const sampleVideo = 'assets/sample-field-video.mp4';
   const samplePoster = 'assets/sample-field-video.webp';
-  const assetVersion = '8';
+  const assetVersion = '9';
 
   const illustrationLabels = {
     cart: 'Illustration of an autonomous ground robot and its navigation path',
@@ -65,8 +65,51 @@
     if (window.drawPortfolioArt) window.drawPortfolioArt(canvas);
   }
 
+  // A cover can be a YouTube video. Only its still picture loads with the page; the player comes from YouTube when
+  // the reader presses play, and takes the place of the picture.
+  function addVideoCover(figure, cover) {
+    const id = cover.youtube;
+    const stills = ['maxresdefault', 'hqdefault'].map(name => `https://i.ytimg.com/vi/${id}/${name}.jpg`);
+    figure.classList.add('is-video');
+    const frame = element('div', '', 'cover-video');
+    const play = element('button', '', 'cover-video-play');
+    play.type = 'button';
+    play.setAttribute('aria-label', `Play the video: ${cover.title}`);
+    const still = document.createElement('img');
+    still.alt = '';
+    still.decoding = 'async';
+    // If no still can be loaded, the play button stands on the plain dark frame.
+    const nextStill = () => {
+      if (stills.length) still.src = stills.shift();
+      else still.remove();
+    };
+    // YouTube answers a missing large still with a 120 px placeholder instead of an error.
+    still.addEventListener('load', () => {
+      if (still.naturalWidth <= 120) nextStill();
+    });
+    still.addEventListener('error', nextStill);
+    nextStill();
+    const label = element('span', '', 'cover-video-label');
+    label.append(element('strong', cover.title), element('span', cover.meta));
+    play.append(still, element('span', '', 'cover-video-mark'), label);
+    play.addEventListener('click', () => {
+      const player = document.createElement('iframe');
+      player.title = cover.title;
+      player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      play.replaceWith(player);
+      player.focus();
+    }, { once: true });
+    frame.append(play);
+    figure.append(frame, fillRichText(element('figcaption'), cover.caption));
+    return null;
+  }
+
   function addCover(figure, project) {
-    const cover = project.cover || project.image;
+    if (/^[\w-]{11}$/.test(project.cover?.youtube || '')) return addVideoCover(figure, project.cover);
+    const cover = project.cover?.src ? project.cover : project.image;
     const imageUrl = webUrl(cover?.src);
     if (!imageUrl) {
       const canvas = makeDiagram(project.illustration);
@@ -80,7 +123,7 @@
     const caption = element('figcaption', cover.caption);
     let frame = image;
     // A wide cover can name a narrower picture for small screens, and is shown whole instead of cropped.
-    if (project.cover) {
+    if (project.cover && cover === project.cover) {
       figure.classList.add('is-whole');
       if (cover.size) [image.width, image.height] = cover.size;
       const narrowUrl = webUrl(cover.narrowSrc);
