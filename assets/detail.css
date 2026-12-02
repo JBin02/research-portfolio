@@ -16,6 +16,34 @@
 .detail-figure picture { display: block; }
 .detail-figure.is-whole img { height: auto; object-fit: contain; }
 
+/* A video cover: a still with a play button, which the YouTube player replaces when the reader presses play.
+   It is never taller than the window, so on a short screen it is narrower than the page and sits in the middle. */
+.detail-figure.is-video { width: min(100%, (100vh - var(--header-height) - 6.5rem) * 16 / 9); margin-inline: auto; }
+@supports (height: 100svh) {
+  .detail-figure.is-video { width: min(100%, (100svh - var(--header-height) - 6.5rem) * 16 / 9); }
+}
+.cover-video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: #151412; }
+.cover-video-play, .cover-video iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.cover-video-play { padding: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.detail-figure.is-video img { height: 100%; border: 0; border-radius: 0; object-position: center; background: none; }
+.cover-video-play::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #151412e0, #15141200 44%); }
+.cover-video-mark {
+  position: absolute; z-index: 1; left: 50%; top: 50%; width: clamp(3.5rem, 8vw, 5.2rem); aspect-ratio: 1; translate: -50% -50%;
+  border: 1.5px solid #f3eee5d9; border-radius: 50%; background: #1b1a18c7; font-size: clamp(.95rem, 2.1vw, 1.38rem);
+  transition: background-color .16s, border-color .16s;
+}
+.cover-video-mark::before {
+  content: ""; position: absolute; left: 54%; top: 50%; translate: -50% -50%;
+  border-style: solid; border-width: .62em 0 .62em 1.04em; border-color: transparent transparent transparent var(--ink); transition: border-color .16s;
+}
+.cover-video-play:is(:hover, :focus-visible) .cover-video-mark { border-color: #e9b872; background: #e9b872; }
+.cover-video-play:is(:hover, :focus-visible) .cover-video-mark::before { border-left-color: #1d1c1a; }
+.cover-video-play:focus-visible { outline-offset: -5px; }
+.cover-video-label { position: absolute; z-index: 1; inset: auto clamp(.8rem, 2vw, 1.3rem) clamp(.65rem, 1.7vw, 1.05rem); display: grid; gap: .05rem; }
+.cover-video-label strong { font-size: clamp(.95rem, 1.7vw, 1.18rem); font-weight: 650; letter-spacing: -.012em; line-height: 1.3; }
+.cover-video-label span { color: var(--muted); font-size: .84rem; }
+.detail-figure .inline-link { color: #e9b872; font-weight: 600; text-decoration-color: #e9b87288; }
+
 /* ---- Sections ---- */
 .detail-body.is-story { grid-template-columns: minmax(138px, .78fr) minmax(0, 4fr); gap: clamp(1.4rem, 4vw, 3.2rem); }
 .detail-body.is-story .detail-content { min-width: 0; }

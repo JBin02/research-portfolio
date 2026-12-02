@@ -18,7 +18,7 @@
       { "period": "May 2026", "text": "Attended the Korean Society of Automotive Engineers (KSAE) Spring Conference." },
       { "period": "Mar 2026", "text": "Presented a poster at IEEJ SAMCON 2026." },
       { "period": "Feb 2026", "text": "Won third place (Excellence Award) at the KAIST Mobility Challenge." },
-      { "period": "Feb 2026", "text": "Gave an invited talk on IROVA SWIVO at The University of Texas at Austin." }
+      { "period": "Feb 2026", "text": "Gave a research presentation on IROVA SWIVO at The University of Texas at Austin." }
     ]
   },
   "photo": {
@@ -73,7 +73,7 @@
     {
       "period": "Feb 2026",
       "title": "IROVA SWIVO: A Street-Sweeper Worker–Following and Load-Carrying Assist Robot",
-      "description": "Invited talk and research visit at the Mechatronics and Vehicle Systems Laboratory, The University of Texas at Austin.",
+      "description": "Research presentation and visit at the Mechatronics and Vehicle Systems Laboratory, The University of Texas at Austin.",
       "url": "project.html?work=sanitation-cart",
       "links": [
         { "label": "Project page", "url": "project.html?work=sanitation-cart" }
@@ -89,7 +89,7 @@
   ],
   "awards": [
     { "event": "2026 Keimyung University Student Research Paper Competition", "award": "Excellence Award", "url": "project.html?work=caddy-traction-control" },
-    { "event": "KAIST Mobility Challenge", "award": "Excellence Award" },
+    { "event": "KAIST Mobility Challenge", "award": "Excellence Award", "url": "project.html?work=kaist-mobility-challenge" },
     { "event": "2025 Keimyung University Student Research Paper Competition", "award": "Encouragement Award", "url": "project.html?work=v2x-route-planning" },
     { "event": "AWS DeepRacer Championship, Chuncheon", "award": "Excellence Award" },
     { "event": "Virtual Auto Race", "award": "Excellence Award", "url": "project.html?work=lidar-imu-slam" },

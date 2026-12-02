@@ -210,7 +210,7 @@ aboutProfileLinks.classList.add('about-profile-links');
 document.querySelector('.about-overview').append(aboutProfileLinks);
 
 const portfolioContentReady = Promise.all([
-  readContent('content/profile.json?v=10').then(showProfile).catch(() => {
+  readContent('content/profile.json?v=11').then(showProfile).catch(() => {
     document.querySelector('#profile-bio').textContent = 'The full profile could not be loaded. Refresh to try again.';
   }),
   readContent('content/projects.json').then(showProjects).catch(() => {

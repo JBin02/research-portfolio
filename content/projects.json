@@ -508,7 +508,7 @@
               {
                 "title": "IROVA SWIVO: A Street-Sweeper Worker–Following and Load-Carrying Assist Robot",
                 "people": "Jongbin Kim",
-                "venue": "Invited talk and research visit · Mechatronics and Vehicle Systems Laboratory, The University of Texas at Austin · February 2026",
+                "venue": "Research presentation and visit · Mechatronics and Vehicle Systems Laboratory, The University of Texas at Austin · February 2026",
                 "links": [{ "label": "Talk notes", "url": "https://jbin02.github.io/#invited-talk--research-visit" }]
               }
             ]
@@ -1398,6 +1398,442 @@
                 "venue": "Manuscript under review at Mechatronics (Elsevier), 2026"
               },
               { "title": "Excellence Award, 2026 Keimyung University Student Research Paper Competition", "venue": "Awarded to this study in November 2026" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "kaist-mobility-challenge",
+    "title": "Coordinating Four Connected Cars at Intersections",
+    "cardTitle": "Coordinating Connected Cars",
+    "category": "Autonomous driving",
+    "organization": "KAIST Mobility Challenge · Team BISA",
+    "organizationLabel": "Competition",
+    "period": "December 2025–February 2026",
+    "year": "2025–26",
+    "summary": "Four path trackers and one coordinator that take four connected cars through an unsignalled intersection and a roundabout among other traffic, first in simulation and then on small real cars.",
+    "keywords": ["Cooperative driving", "Connected vehicles", "Path tracking", "Collision avoidance", "ROS 2"],
+    "note": "Excellence Award (third place), 2025 KAIST Mobility Challenge",
+    "lede": "Four small cars share an indoor town with two cars that stand in for human drivers. The crossroads has no signals and no rule for who goes first, and the roundabout belongs to whoever is already in it. Team BISA drove all four cars from one computer: a path tracker for each car, and one coordinator that decides who goes, who follows and who waits.",
+    "image": {
+      "src": "assets/kmc/overview.webp",
+      "alt": "Plan of the indoor track with the closed loops of the four cars in four colours. Two cars meet at the four-way intersection, where a ring marks their meeting point, and another reaches the roundabout as a grey car comes round.",
+      "caption": ""
+    },
+    "cover": {
+      "youtube": "X6_6XrGptqQ",
+      "title": "2025 KAIST Mobility Challenge – Team BISA",
+      "meta": "Plays from YouTube · 1 min 44 s",
+      "caption": "Team BISA’s run in the final on 10 February 2026. Video published by the KAIST Control and Intelligent Systems Lab. [Watch on YouTube](https://www.youtube.com/watch?v=X6_6XrGptqQ)"
+    },
+    "illustration": "route",
+    "heading": {
+      "people": [{ "name": "Jongbin Kim", "mark": "1" }],
+      "affiliations": [{ "mark": "1", "name": "Department of Automotive Engineering, Keimyung University" }],
+      "venue": "Team BISA, four members · Excellence Award (third place), 2025 KAIST Mobility Challenge",
+      "actions": [
+        { "label": "Missions and techniques", "href": "#missions" },
+        { "label": "Coordinator", "href": "#coordination" },
+        { "label": "Final run", "href": "#result" }
+      ]
+    },
+    "sections": [
+      {
+        "id": "overview",
+        "title": "The competition",
+        "short": "Overview",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The KAIST Mobility Challenge is a cooperative-driving competition on an indoor track of about 11 m by 5.6 m, with a three-lane ring road, a four-way intersection and a roundabout. The cars are 0.33 m long. Some are the team’s to control, and the organisers call them connected and automated vehicles (CAVs). The others are driven by the organisers and stand in for human drivers (HVs).",
+              "The cars do not find their own way. Cameras on the ceiling follow markers on each car, and this motion-capture system gives the pose of every car, CAV or HV. The team’s software reads the poses and sends each CAV two numbers: a speed and a yaw rate. The road has few rules. The four-way intersection has no signals and no priority rule, cars already in the roundabout go first, and lanes may be changed only on the dashed stretches of the ring road.",
+              "Twelve teams reached the final stage. Until 18 January they worked on four problems in the organisers’ simulator and handed in their code with videos. From 19 January they could tune on the real track at KAIST, and the final was held there on 10 February 2026. Team BISA received the Excellence Award (third place)."
+            ]
+          },
+          {
+            "type": "facts",
+            "items": [
+              { "label": "Cars under control", "value": "4 CAVs, 0.33 × 0.15 m each" },
+              { "label": "Other traffic", "value": "2 HVs in the roundabout" },
+              { "label": "Track", "value": "11.1 × 5.6 m, 63 lane nodes" },
+              { "label": "Command to a car", "value": "Speed and yaw rate" },
+              { "label": "Software", "value": "ROS 2 Foxy, C++ and Python" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "missions",
+        "title": "Four problems, and what was used for each",
+        "short": "Missions",
+        "blocks": [
+          {
+            "type": "table",
+            "caption": "The problems of the simulator stage. The final on the real cars was problem 3.",
+            "headers": ["Problem", "Task", "Technique"],
+            "rows": [
+              [
+                "1-1",
+                "One CAV drives through every marked section and returns to its start.",
+                "A lane map built from the organisers’ waypoints, a route written as a sequence of lane nodes, and a look-ahead path tracker."
+              ],
+              [
+                "1-2",
+                "Two CAVs do the same without colliding with each other.",
+                "A route and a tracker for each car, and a supervisor that limits the speed of each car from their clearance, their time to collision and their right of way."
+              ],
+              [
+                "2",
+                "One CAV laps the three-lane ring road among fast, slow and parked HVs in the shortest time.",
+                "A lane-level planner: one checked lane change, then a speed chosen from the gaps to the HVs at the merge and split points."
+              ],
+              [
+                "3 and the final",
+                "Four CAVs cross the four-way intersection and the roundabout, where HVs circulate, without collisions.",
+                "A closed loop for each car, the same tracker, a simultaneous start, and one coordinator that compares the corridors of all cars."
+              ]
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "Problems 1-1 and 3 use one stack, which is also what ran in the final. The sections below describe it. Problems 1-2 and 2 were led by teammates and are summarised here."
+            ]
+          },
+          {
+            "type": "columns",
+            "columns": [
+              {
+                "title": "Problem 1-2: a speed supervisor",
+                "items": [
+                  { "title": "A limit for each car", "text": "Each car follows its own route. A supervisor reads both poses and publishes a speed limit for each car." },
+                  {
+                    "title": "Four checks, and the lowest limit wins",
+                    "text": "The clearance between the two car outlines. The time to collision while the cars are closing. Extra distance while either car is turning. And an early right of way when the headings cross and the paths ahead intersect."
+                  },
+                  {
+                    "title": "Right of way",
+                    "text": "The car that would reach the meeting point first keeps its speed. The other slows in steps as the distance shrinks and stops before the crossing. A limit is released gradually once the other car has passed."
+                  }
+                ]
+              },
+              {
+                "title": "Problem 2: gaps instead of overtaking",
+                "items": [
+                  {
+                    "title": "Three lanes, two kinds of HV",
+                    "text": "The ring road is stored as three lane centre lines. The HVs are sorted into a fast and a slow group by their measured speed."
+                  },
+                  { "title": "One checked lane change", "text": "The car moves to the next lane once, at the start, when a box beside it in that lane is free of HVs." },
+                  {
+                    "title": "Speed from the gaps",
+                    "text": "At the merge point the car estimates the gaps ahead and behind for the moment it arrives. At the split point it compares its arrival time with that of the nearest fast HV: it yields if it has not entered yet, and keeps going once it is within 2.0 m of the point. Elsewhere it matches the flow of its lane behind another car and runs at its speed limit when the lane is clear."
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "For problem 2 the team first tried to overtake with a planner in Frenet coordinates. It then judged that following the car ahead and timing the gaps was more likely to finish than overtaking, and submitted that."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "system",
+        "title": "One computer drives four cars",
+        "short": "System",
+        "blocks": [
+          {
+            "type": "figure",
+            "frame": "diagram",
+            "src": "assets/kmc/system.svg",
+            "size": [840, 372],
+            "alt": "Block diagram. Ceiling motion-capture cameras give the pose of every car to an infrastructure computer running ROS 2. For each of the four CAVs three blocks run there in a chain: a route as a node sequence on the lane map, a local path covering the next 0.5 m from the nearest point, and a path tracker that outputs speed and yaw rate. A start gate holds the four commands until all four cars are ready. A coordinator takes the four commands, the paths and the poses of the CAVs and the HVs, decides for each car whether it goes, follows or stops, and sends speed and yaw rate to the four cars.",
+            "caption": "The software of problem 3 and the final. All of it ran on the organisers’ infrastructure computer. The cars ran only the organisers’ motor software."
+          },
+          {
+            "type": "steps",
+            "items": [
+              { "title": "Route", "text": "A closed loop for each car, written as a sequence of lane nodes and joined from the lane map." },
+              { "title": "Local path", "text": "The next 50 points of the loop, about 0.5 m, starting at the point nearest to the car. This stage also counts laps." },
+              { "title": "Path tracker", "text": "Turns the local path and the pose of the car into a speed and a yaw rate." },
+              {
+                "title": "Start gate",
+                "text": "Holds the commands of all four cars until every tracker has reported, then releases them together on one service call."
+              },
+              {
+                "title": "Coordinator",
+                "text": "Reads every pose, path and command. For each car it passes the command on, slows it to follow an HV, or replaces it with a stop."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "map",
+        "title": "Lane map and routes",
+        "short": "Map and routes",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The organisers supplied the lane centre lines as waypoint files, one for each stretch between two numbered nodes. A script reads them into a lane map of 63 nodes and 89 links with a point every centimetre, about 215 m of lane in all. A route is a list of nodes. The planner joins the links between consecutive nodes into one path. Where two nodes are not linked, because the car changes lane there, it drops the last 0.3 m and joins straight across to the next node."
+            ]
+          },
+          {
+            "type": "figure",
+            "frame": "diagram",
+            "src": "assets/kmc/map-routes.svg",
+            "size": [840, 512],
+            "alt": "Plan of the track: a ring road with three lanes, a four-way intersection left of the centre and a roundabout right of it. Four closed loops in four colours, one for each CAV, with arrows for the direction of travel. All four pass through the intersection and each takes a quarter of the roundabout. Two HVs circle the outer lane of the roundabout. Eight rings mark the places where two loops come within 0.10 m of each other: four at the intersection and two on each long side of the track.",
+            "caption": "The four loops of problem 3 and the final, drawn from the team’s lane map. A ring marks each place where two loops come within 0.10 m of each other. Those eight places are where the coordinator has to decide."
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "Every loop passes the four-way intersection and takes a quarter of the roundabout. CAV 1 and CAV 2 cross the outer lane of the roundabout to the inner one. CAV 3 and CAV 4 stay on the outer lane, where the two HVs circulate, for about 0.7 m. CAV 3 and CAV 4 never meet each other. Every other pair meets at the intersection or on a long side of the track."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tracking",
+        "title": "Path tracking",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The plan was model predictive control, and the code keeps that vocabulary: weights Q and R, a horizon. What runs is simpler and contains no optimisation. It is a look-ahead tracker, one for each car, which computes a yaw rate from where the path goes next."
+            ]
+          },
+          {
+            "type": "figure",
+            "frame": "diagram",
+            "src": "assets/kmc/tracker.svg",
+            "size": [840, 312],
+            "alt": "CAV 3 entering a right-hand curve of its loop. The next 0.5 m of the loop is its local path. A dashed line of length d runs from the centre of the car to the last point of the local path, the aim point, at an angle α from the heading of the car. A dotted arc shows what the resulting command drives: 1.2 m/s and 1.6 rad/s to the right, bending toward the path.",
+            "caption": "What the tracker looks at, drawn on a curve of CAV 3’s loop. It aims at the end of the local path, at distance d and at angle α from the heading of the car."
+          },
+          {
+            "type": "formulas",
+            "items": [
+              { "label": "Yaw rate asked for", "formula": "ω* = 2 · sin α / d + (k_h / 2) · α" },
+              { "label": "Heading gain, from the weight", "formula": "k_h = clamp(Q_{heading} / 12, 0.5, 2)" },
+              { "label": "Yaw rate sent", "formula": "ω* smoothed, then limited to |ω| ≤ ω_{max}" },
+              { "label": "Speed asked for in the final", "formula": "v = v_{max} = 1.2 m/s" }
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "The first term is the pure-pursuit curvature toward the aim point, used directly as a yaw rate. The second turns the car toward the aim point in proportion to the angle.",
+              "The code can also lower the speed for curvature and for heading error, and applies the more lenient of the two. With a 50-point local path the aim point is its last point, where the curvature term is zero. In the final the tracker therefore asked for the speed limit everywhere, and slowing down was left to the coordinator."
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Loops and tracker settings in the final.",
+            "headers": ["Car", "Loop", "Lane in the roundabout", "Speed limit", "Yaw-rate limit", "Heading gain"],
+            "rows": [
+              ["CAV 1", "21 m", "Inner", "1.2 m/s", "1.8 rad/s", "2.0"],
+              ["CAV 2", "21 m", "Inner", "1.2 m/s", "2.1 rad/s", "2.0"],
+              ["CAV 3", "15.6 m", "Outer, with the HVs", "1.2 m/s", "2.8 rad/s", "0.98"],
+              ["CAV 4", "15.6 m", "Outer, with the HVs", "1.2 m/s", "2.8 rad/s", "0.62"]
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "Two lessons from tuning carried over to the real cars. The yaw-rate limit decides whether a car can hold a tight corner: at 1.2 m/s a turn of radius r needs 1.2 / r rad/s, and a limit below that pushes the car wide. And the local path finds the car again wherever it is. If the car is more than 2.0 m from the stretch of the loop where it was last seen, the whole loop is searched, so a car that is lifted and put down somewhere else carries on from there."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "coordination",
+        "title": "One coordinator for four cars",
+        "short": "Coordinator",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The coordinator is the last stage before the cars. Every 25 ms it looks at the four CAVs and the two HVs and decides, for each CAV, whether its command goes through, is slowed, or becomes a stop. It works on corridors: for each car, the stretch of its own path that it is about to cover."
+            ]
+          },
+          {
+            "type": "figure",
+            "frame": "diagram",
+            "src": "assets/kmc/rules.svg",
+            "size": [840, 432],
+            "alt": "Two scenes on the lane map. Left, at the four-way intersection: CAV 1 comes from the north and CAV 2 from the south-west. Each has a corridor along its path, 0.8 m ahead and 0.4 m behind. The corridors first come within 0.10 m at a meeting point. CAV 1 is 0.35 m from it and CAV 2 is 0.71 m from it, so CAV 1 goes and CAV 2 stops. Right, at the roundabout: CAV 1 is just before its entry. The last 0.35 m of its corridor reaches the outer lane, where the corridor of a circulating HV, from 0.25 m behind it to 1.2 m ahead, passes within 0.15 m. CAV 1 waits.",
+            "caption": "Two decisions, computed with the checks and constants of the final code on the lane map. Left: two CAVs whose corridors meet. Right: a CAV at the roundabout while an HV comes round."
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "title": "Corridors",
+                "text": "A CAV’s corridor is its local path plus the next 30 points of its loop, about 0.8 m ahead, and 0.4 m of path behind it. An HV’s corridor runs from 0.25 m behind it to as far ahead as it travels in one second, kept between 0.98 and 1.45 m."
+              },
+              {
+                "title": "HVs first",
+                "text": "Only the last 0.35 m of a CAV’s corridor is compared with the HVs. Before the car has entered the roundabout, an HV corridor within 0.15 m of that tip means wait. After it has entered, an HV that comes from behind is ignored. If the tip reaches the point 0.25 m behind an HV, the car slows down and follows: 0.3 m/s, or the HV’s own speed once the two are within 0.5 m. If the tip reaches the HV itself or its corridor, the car stops."
+              },
+              {
+                "title": "Then the other CAVs",
+                "text": "The first place where two corridors come within 0.10 m is the meeting point of those two cars. One car goes and the other stops, by the order in the table below."
+              },
+              {
+                "title": "Shaped commands",
+                "text": "A new target speed is not sent as a step. It is spread over a short logistic ramp, about half a second for speeding up and a quarter of a second for a stop. During a stop the yaw rate is held at zero, so the car brakes in a straight line."
+              }
+            ]
+          },
+          {
+            "type": "table",
+            "caption": "Who goes first when two corridors meet. The first line that separates the two cars decides.",
+            "headers": ["Order", "The car that goes"],
+            "rows": [
+              ["1", "is already through the meeting point, which lies in the part of its corridor behind it"],
+              ["2", "is nearer to the meeting point by more than 0.05 m"],
+              ["3", "belongs to the high-priority group, CAV 1 and CAV 2"],
+              ["4", "has more of its lap left"],
+              ["5", "has the lower number"]
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "The decisions use only where the paths are and where the cars are on them. There is no prediction of what another car will do, and no negotiation between cars. A separate command sends all four cars home: they keep driving their loops under the same rules and stop within 0.15 m of where they started."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "track",
+        "title": "From the simulator to the track",
+        "short": "On the track",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "The real cars were available from 19 January, three weeks before the final. These are the changes of those weeks, in the order of the team’s notes."
+            ]
+          },
+          {
+            "type": "steps",
+            "items": [
+              {
+                "title": "The cars slid on step commands",
+                "text": "A speed command that arrived as a step made the cars slide at starts and at stops. The coordinator now shapes every change of speed as a short logistic ramp, and a stop holds the yaw rate at zero. When a car stops from low speed, a reverse command of about 30 ms cancels the last of its roll."
+              },
+              {
+                "title": "A car only ran from its starting node",
+                "text": "The local path now searches the whole loop when the car is far from where it was last seen, so a car can be put down anywhere on its loop."
+              },
+              {
+                "title": "Faster limits were tried and dropped",
+                "text": "In the last week the team tried limits of 1.4 to 1.7 m/s and a longer corridor. The final went back to 1.2 m/s and the earlier corridor, the setting it had noted as its best."
+              },
+              {
+                "title": "One start for all four",
+                "text": "A start gate holds every command until all four trackers have reported and releases them on one service call, so the four cars set off together."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "result",
+        "title": "The final run",
+        "short": "Final run",
+        "blocks": [
+          {
+            "type": "facts",
+            "items": [
+              { "label": "Time", "value": "97 s" },
+              { "label": "Collisions", "value": "1" },
+              { "label": "Human interventions", "value": "1" },
+              { "label": "Result", "value": "Excellence Award (third place)" }
+            ]
+          },
+          {
+            "type": "text",
+            "paragraphs": [
+              "The final was problem 3 on the real cars: four CAVs on their loops while the HVs circulate in the roundabout. The video at the top of this page shows the run. For the simulator, the team’s notes of 14 January record five laps in about 1 min 30 s with the same stack."
+            ]
+          },
+          {
+            "type": "columns",
+            "columns": [
+              {
+                "title": "Shown",
+                "items": [
+                  {
+                    "title": "One stack from simulator to track",
+                    "text": "The lane map, the tracker and the coordinator written for the simulator drove four real cars after three weeks of tuning on site."
+                  },
+                  {
+                    "title": "Decisions from geometry alone",
+                    "text": "Right of way at a crossing without signals and gap-taking at a roundabout, from poses and paths, with no messages between cars."
+                  },
+                  { "title": "Recovery", "text": "A car that is moved by hand finds its place on its loop again and carries on." }
+                ]
+              },
+              {
+                "title": "Still open",
+                "items": [
+                  {
+                    "title": "A clean run",
+                    "text": "The final run had one collision and one human intervention. The team’s notes do not record where, so this page gives no cause for them."
+                  },
+                  {
+                    "title": "Speed for curves",
+                    "text": "The tracker took every curve at the full 1.2 m/s. A speed profile from the curvature of the path would allow a higher limit on the straights."
+                  },
+                  {
+                    "title": "Corridor length",
+                    "text": "The corridor ahead was about 0.8 m at every speed. The code asks for a longer one at speed and in curves, but the 50-point local path it receives caps it."
+                  },
+                  { "title": "A fixed order", "text": "Ties are settled by a fixed order of the cars, not by which car has waited longer." }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "role",
+        "title": "My part",
+        "blocks": [
+          {
+            "type": "text",
+            "paragraphs": [
+              "Team BISA had four members. My part was the stack described on this page: the lane map and the route generator, the path tracker (first in Python, then in C++), its lap counter and tuning tool, and the coordinator (again Python first, then C++), with its tuning on the track. Teammates led the two-car supervisor of problem 1-2 and the lane planner of problem 2."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "award",
+        "title": "Video and award",
+        "blocks": [
+          {
+            "type": "talks",
+            "items": [
+              {
+                "title": "2025 KAIST Mobility Challenge – Team BISA",
+                "people": "Video of the final, 1 min 44 s",
+                "venue": "KAIST Control and Intelligent Systems Lab, YouTube",
+                "links": [{ "label": "Watch on YouTube", "url": "https://www.youtube.com/watch?v=X6_6XrGptqQ" }]
+              },
+              { "title": "Excellence Award (third place), 2025 KAIST Mobility Challenge", "venue": "Final held at KAIST on 10 February 2026" }
             ]
           }
         ]
